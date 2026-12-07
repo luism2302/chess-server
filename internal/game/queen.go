@@ -44,7 +44,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 			break
 		}
 
-		targetSquare := game.board.squares[targetRow][pos.col]
+		targetSquare := game.Board.Squares[targetRow][pos.col]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: pos.col})
@@ -62,7 +62,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 			break
 		}
 
-		targetSquare := game.board.squares[targetRow][pos.col]
+		targetSquare := game.Board.Squares[targetRow][pos.col]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: pos.col})
@@ -79,7 +79,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		if targetCol < 0 {
 			break
 		}
-		targetSquare := game.board.squares[pos.row][targetCol]
+		targetSquare := game.Board.Squares[pos.row][targetCol]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: pos.row, col: targetCol})
@@ -96,7 +96,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		if targetCol > 7 {
 			break
 		}
-		targetSquare := game.board.squares[pos.row][targetCol]
+		targetSquare := game.Board.Squares[pos.row][targetCol]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: pos.row, col: targetCol})
@@ -113,7 +113,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		if targetRow < 0 || targetCol > 7 {
 			break
 		}
-		targetSquare := game.board.squares[targetRow][targetCol]
+		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
@@ -131,7 +131,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		if targetRow > 7 || targetCol > 7 {
 			break
 		}
-		targetSquare := game.board.squares[targetRow][targetCol]
+		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
@@ -149,7 +149,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		if targetRow < 0 || targetCol < 0 {
 			break
 		}
-		targetSquare := game.board.squares[targetRow][targetCol]
+		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
@@ -167,7 +167,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		if targetRow > 7 || targetCol < 0 {
 			break
 		}
-		targetSquare := game.board.squares[targetRow][targetCol]
+		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})

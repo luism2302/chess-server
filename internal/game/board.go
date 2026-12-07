@@ -6,12 +6,12 @@ import (
 	"strings"
 )
 
-type board struct {
-	squares [][]square
+type Board struct {
+	Squares [][]Square
 	coords  map[string]coords
 }
 
-type square struct {
+type Square struct {
 	pieceAt    piece
 	isOccupied bool
 }
@@ -54,6 +54,6 @@ func initializeCoordsMap() map[string]coords {
 	return m
 }
 
-func (s square) String() string {
+func (s Square) String() string {
 	return fmt.Sprintf("Square{pieceAt: %s, isOccupied: %t}", s.pieceAt.String(), s.isOccupied)
 }

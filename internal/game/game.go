@@ -13,7 +13,7 @@ const (
 
 var (
 	ErrInvalidTurn   = errors.New("other player's turn")
-	ErrSelectedEmpty = errors.New("selected an empty square")
+	ErrSelectedEmpty = errors.New("selected an empty Square")
 )
 
 type castlingRights struct {
@@ -21,7 +21,7 @@ type castlingRights struct {
 	canQueenSide bool
 }
 type Game struct {
-	board               board
+	Board               Board
 	blackCastlingRights castlingRights
 	whiteCastlingRights castlingRights
 	enPassantSquare     string
@@ -32,7 +32,7 @@ type Game struct {
 
 func New(fen string) (*Game, error) {
 	game := &Game{
-		board: board{
+		Board: Board{
 			coords: initializeCoordsMap(),
 		},
 	}
@@ -50,11 +50,11 @@ func New(fen string) (*Game, error) {
 func (g *Game) BoardRepr() string {
 	var builder strings.Builder
 	builder.WriteString(border)
-	for i, row := range g.board.squares {
+	for i, row := range g.Board.Squares {
 		builder.WriteString(fmt.Sprintf("%d | ", 8-i))
-		for _, square := range row {
+		for _, Square := range row {
 			builder.WriteString(" ")
-			repr := square.pieceAt.getPieceRune()
+			repr := Square.pieceAt.getPieceRune()
 			builder.WriteRune(repr)
 			builder.WriteString(" ")
 		}
@@ -96,7 +96,7 @@ func (g *Game) Update(move string) error {
 			return err
 		}
 
-		g.board.squares = updatedSquares
+		g.Board.Squares = updatedSquares
 		if g.colorTurn == white {
 			g.colorTurn = black
 		} else {
@@ -185,12 +185,12 @@ func (g *Game) validateMove(move string) (coords, coords, error) {
 		return coords{}, coords{}, ErrInvalidMove
 	}
 
-	startingPosCoords, ok := g.board.coords[startingPos]
+	startingPosCoords, ok := g.Board.coords[startingPos]
 	if !ok {
 		return coords{}, coords{}, ErrInvalidMove
 	}
 
-	endingPosCoords, ok := g.board.coords[endingPos]
+	endingPosCoords, ok := g.Board.coords[endingPos]
 	if !ok {
 		return coords{}, coords{}, ErrInvalidMove
 	}
@@ -199,35 +199,35 @@ func (g *Game) validateMove(move string) (coords, coords, error) {
 }
 
 func (g *Game) getPieceAtCoords(startCoords coords) piece {
-	piece := g.board.squares[startCoords.row][startCoords.col].pieceAt
+	piece := g.Board.Squares[startCoords.row][startCoords.col].pieceAt
 	return piece
 }
 
-func (g *Game) updateBoard(pieceMoved piece, startAt coords, endAt coords) ([][]square, error) {
-	originalSquares := make([][]square, 0, len(g.board.squares))
-	for _, r := range g.board.squares {
+func (g *Game) updateBoard(pieceMoved piece, startAt coords, endAt coords) ([][]Square, error) {
+	originalSquares := make([][]Square, 0, len(g.Board.Squares))
+	for _, r := range g.Board.Squares {
 		originalSquares = append(originalSquares, slices.Clone(r))
 	}
 
-	updatedStartSquare := square{pieceAt: newEmpty(), isOccupied: false}
-	g.board.squares[startAt.row][startAt.col] = updatedStartSquare
+	updatedStartSquare := Square{pieceAt: newEmpty(), isOccupied: false}
+	g.Board.Squares[startAt.row][startAt.col] = updatedStartSquare
 
-	updatedEndSquare := square{pieceAt: pieceMoved, isOccupied: true}
-	g.board.squares[endAt.row][endAt.col] = updatedEndSquare
+	updatedEndSquare := Square{pieceAt: pieceMoved, isOccupied: true}
+	g.Board.Squares[endAt.row][endAt.col] = updatedEndSquare
 
 	switch v := pieceMoved.(type) {
 	case *pawn:
-		if g.enPassantSquare != "" && endAt == g.board.coords[g.enPassantSquare] {
-			updatedEnPassantSquare := square{pieceAt: newEmpty(), isOccupied: false}
+		if g.enPassantSquare != "" && endAt == g.Board.coords[g.enPassantSquare] {
+			updatedEnPassantSquare := Square{pieceAt: newEmpty(), isOccupied: false}
 			updateCoords := g.updatePassantCoords(v, endAt)
-			g.board.squares[updateCoords.row][updateCoords.col] = updatedEnPassantSquare
+			g.Board.Squares[updateCoords.row][updateCoords.col] = updatedEnPassantSquare
 
 		}
 	case *king:
 		if distance(startAt.col, endAt.col) == 2 {
 			err := g.validateCastling(endAt, v)
 			if err != nil {
-				g.board.squares = originalSquares
+				g.Board.Squares = originalSquares
 				return originalSquares, ErrInvalidMove
 			}
 			// starting rook coords
@@ -255,59 +255,59 @@ func (g *Game) updateBoard(pieceMoved piece, startAt coords, endAt coords) ([][]
 			switch v.getPieceColor() {
 			case white:
 				if endAt == c1Coords {
-					updatedEmptyRookSquare := square{pieceAt: newEmpty(), isOccupied: false}
-					updatedRookSquare := square{pieceAt: newRook(white), isOccupied: true}
-					updatedKingSquare := square{pieceAt: newKing(white), isOccupied: true}
-					g.board.squares[a1RookCoords.row][a1RookCoords.col] = updatedEmptyRookSquare
-					g.board.squares[c1Coords.row][c1Coords.col] = updatedKingSquare
-					g.board.squares[d1Coords.row][d1Coords.col] = updatedRookSquare
+					updatedEmptyRookSquare := Square{pieceAt: newEmpty(), isOccupied: false}
+					updatedRookSquare := Square{pieceAt: newRook(white), isOccupied: true}
+					updatedKingSquare := Square{pieceAt: newKing(white), isOccupied: true}
+					g.Board.Squares[a1RookCoords.row][a1RookCoords.col] = updatedEmptyRookSquare
+					g.Board.Squares[c1Coords.row][c1Coords.col] = updatedKingSquare
+					g.Board.Squares[d1Coords.row][d1Coords.col] = updatedRookSquare
 				} else if endAt == g1Coords {
-					updatedEmptyRookSquare := square{pieceAt: newEmpty(), isOccupied: false}
-					updatedRookSquare := square{pieceAt: newRook(white), isOccupied: true}
-					updatedKingSquare := square{pieceAt: newKing(white), isOccupied: true}
-					g.board.squares[h1RookCoords.row][h1RookCoords.col] = updatedEmptyRookSquare
-					g.board.squares[g1Coords.row][g1Coords.col] = updatedKingSquare
-					g.board.squares[f1Coords.row][f1Coords.col] = updatedRookSquare
+					updatedEmptyRookSquare := Square{pieceAt: newEmpty(), isOccupied: false}
+					updatedRookSquare := Square{pieceAt: newRook(white), isOccupied: true}
+					updatedKingSquare := Square{pieceAt: newKing(white), isOccupied: true}
+					g.Board.Squares[h1RookCoords.row][h1RookCoords.col] = updatedEmptyRookSquare
+					g.Board.Squares[g1Coords.row][g1Coords.col] = updatedKingSquare
+					g.Board.Squares[f1Coords.row][f1Coords.col] = updatedRookSquare
 				}
-				updatedEmptyKingSquare := square{pieceAt: newEmpty(), isOccupied: false}
-				g.board.squares[e1Coords.row][e1Coords.col] = updatedEmptyKingSquare
+				updatedEmptyKingSquare := Square{pieceAt: newEmpty(), isOccupied: false}
+				g.Board.Squares[e1Coords.row][e1Coords.col] = updatedEmptyKingSquare
 			case black:
 				if endAt == c8Coords {
-					updatedEmptyRookSquare := square{pieceAt: newEmpty(), isOccupied: false}
-					updatedRookSquare := square{pieceAt: newRook(black), isOccupied: true}
-					updatedKingSquare := square{pieceAt: newKing(black), isOccupied: true}
-					g.board.squares[a8RookCoords.row][a8RookCoords.col] = updatedEmptyRookSquare
-					g.board.squares[c8Coords.row][c8Coords.col] = updatedKingSquare
-					g.board.squares[d8Coords.row][d8Coords.col] = updatedRookSquare
+					updatedEmptyRookSquare := Square{pieceAt: newEmpty(), isOccupied: false}
+					updatedRookSquare := Square{pieceAt: newRook(black), isOccupied: true}
+					updatedKingSquare := Square{pieceAt: newKing(black), isOccupied: true}
+					g.Board.Squares[a8RookCoords.row][a8RookCoords.col] = updatedEmptyRookSquare
+					g.Board.Squares[c8Coords.row][c8Coords.col] = updatedKingSquare
+					g.Board.Squares[d8Coords.row][d8Coords.col] = updatedRookSquare
 				} else if endAt == g8Coords {
-					updatedEmptyRookSquare := square{pieceAt: newEmpty(), isOccupied: false}
-					updatedRookSquare := square{pieceAt: newRook(black), isOccupied: true}
-					updatedKingSquare := square{pieceAt: newKing(black), isOccupied: true}
-					g.board.squares[h8RookCoords.row][h8RookCoords.col] = updatedEmptyRookSquare
-					g.board.squares[g8Coords.row][g8Coords.col] = updatedKingSquare
-					g.board.squares[f8Coords.row][f8Coords.col] = updatedRookSquare
+					updatedEmptyRookSquare := Square{pieceAt: newEmpty(), isOccupied: false}
+					updatedRookSquare := Square{pieceAt: newRook(black), isOccupied: true}
+					updatedKingSquare := Square{pieceAt: newKing(black), isOccupied: true}
+					g.Board.Squares[h8RookCoords.row][h8RookCoords.col] = updatedEmptyRookSquare
+					g.Board.Squares[g8Coords.row][g8Coords.col] = updatedKingSquare
+					g.Board.Squares[f8Coords.row][f8Coords.col] = updatedRookSquare
 				}
-				updatedEmptyKingSquare := square{pieceAt: newEmpty(), isOccupied: false}
-				g.board.squares[e8Coords.row][e8Coords.col] = updatedEmptyKingSquare
+				updatedEmptyKingSquare := Square{pieceAt: newEmpty(), isOccupied: false}
+				g.Board.Squares[e8Coords.row][e8Coords.col] = updatedEmptyKingSquare
 
 			}
 		}
 	}
 
 	// check if move leaves own king in check
-	for r, row := range g.board.squares {
-		for c, square := range row {
-			piece := square.pieceAt
+	for r, row := range g.Board.Squares {
+		for c, Square := range row {
+			piece := Square.pieceAt
 			if piece.getPieceColor() == pieceMoved.getPieceColor() {
 				continue
 			}
 			availableMoves := piece.getAvailableMoves(coords{row: r, col: c}, g)
 			for _, move := range availableMoves {
-				pieceAtPossibleMove := g.board.squares[move.row][move.col].pieceAt
+				pieceAtPossibleMove := g.Board.Squares[move.row][move.col].pieceAt
 				switch v := pieceAtPossibleMove.(type) {
 				case *king:
 					if v.getPieceColor() != piece.getPieceColor() {
-						g.board.squares = originalSquares
+						g.Board.Squares = originalSquares
 						return originalSquares, ErrInvalidMove
 					}
 				}
@@ -315,13 +315,13 @@ func (g *Game) updateBoard(pieceMoved piece, startAt coords, endAt coords) ([][]
 		}
 	}
 
-	return g.board.squares, nil
+	return g.Board.Squares, nil
 }
 
 func (g *Game) coordsToSquareName(c coords) {
-	for squareName, coord := range g.board.coords {
+	for SquareName, coord := range g.Board.coords {
 		if c == coord {
-			g.enPassantSquare = squareName
+			g.enPassantSquare = SquareName
 			return
 		}
 	}
@@ -337,7 +337,7 @@ func (g *Game) updatePassantCoords(pawn *pawn, endingCoords coords) coords {
 }
 
 func (g *Game) validateCastling(endAt coords, king *king) error {
-	// ending squares after castle
+	// ending Squares after castle
 	c1Coords := coords{row: 7, col: 2}
 	g1Coords := coords{row: 7, col: 6}
 	c8Coords := coords{row: 0, col: 2}
@@ -351,13 +351,13 @@ func (g *Game) validateCastling(endAt coords, king *king) error {
 	e1Coords := coords{row: 7, col: 4}
 	e8Coords := coords{row: 0, col: 4}
 
-	for r, row := range g.board.squares {
-		for c, square := range row {
-			pieceAtSquare := square.pieceAt
+	for r, row := range g.Board.Squares {
+		for c, Square := range row {
+			pieceAtSquare := Square.pieceAt
 			if pieceAtSquare.getPieceColor() == king.getPieceColor() {
 				continue
 			}
-			squaresAttacked := pieceAtSquare.getAvailableMoves(coords{row: r, col: c}, g)
+			SquaresAttacked := pieceAtSquare.getAvailableMoves(coords{row: r, col: c}, g)
 			switch pieceAtSquare.(type) {
 			case *pawn:
 				if pieceAtSquare.getPieceColor() == white {
@@ -365,46 +365,46 @@ func (g *Game) validateCastling(endAt coords, king *king) error {
 						break
 					}
 					if c-1 >= 0 {
-						squaresAttacked = append(squaresAttacked, coords{row: r - 1, col: c - 1})
+						SquaresAttacked = append(SquaresAttacked, coords{row: r - 1, col: c - 1})
 					}
 					if c+1 <= 7 {
-						squaresAttacked = append(squaresAttacked, coords{row: r - 1, col: c + 1})
+						SquaresAttacked = append(SquaresAttacked, coords{row: r - 1, col: c + 1})
 					}
 				} else if pieceAtSquare.getPieceColor() == black {
 					if r+1 > 7 {
 						break
 					}
 					if c-1 >= 0 {
-						squaresAttacked = append(squaresAttacked, coords{row: r + 1, col: c - 1})
+						SquaresAttacked = append(SquaresAttacked, coords{row: r + 1, col: c - 1})
 					}
 					if c+1 <= 7 {
-						squaresAttacked = append(squaresAttacked, coords{row: r + 1, col: c + 1})
+						SquaresAttacked = append(SquaresAttacked, coords{row: r + 1, col: c + 1})
 					}
 				}
 			}
 
-			if endAt == c1Coords && slices.Contains(squaresAttacked, d1Coords) {
+			if endAt == c1Coords && slices.Contains(SquaresAttacked, d1Coords) {
 				return ErrInvalidMove
 			}
-			if endAt == c1Coords && slices.Contains(squaresAttacked, e1Coords) {
+			if endAt == c1Coords && slices.Contains(SquaresAttacked, e1Coords) {
 				return ErrInvalidMove
 			}
-			if endAt == g1Coords && slices.Contains(squaresAttacked, f1Coords) {
+			if endAt == g1Coords && slices.Contains(SquaresAttacked, f1Coords) {
 				return ErrInvalidMove
 			}
-			if endAt == g1Coords && slices.Contains(squaresAttacked, e1Coords) {
+			if endAt == g1Coords && slices.Contains(SquaresAttacked, e1Coords) {
 				return ErrInvalidMove
 			}
-			if endAt == c8Coords && slices.Contains(squaresAttacked, d8Coords) {
+			if endAt == c8Coords && slices.Contains(SquaresAttacked, d8Coords) {
 				return ErrInvalidMove
 			}
-			if endAt == c8Coords && slices.Contains(squaresAttacked, e8Coords) {
+			if endAt == c8Coords && slices.Contains(SquaresAttacked, e8Coords) {
 				return ErrInvalidMove
 			}
-			if endAt == g8Coords && slices.Contains(squaresAttacked, f8Coords) {
+			if endAt == g8Coords && slices.Contains(SquaresAttacked, f8Coords) {
 				return ErrInvalidMove
 			}
-			if endAt == g8Coords && slices.Contains(squaresAttacked, e8Coords) {
+			if endAt == g8Coords && slices.Contains(SquaresAttacked, e8Coords) {
 				return ErrInvalidMove
 			}
 

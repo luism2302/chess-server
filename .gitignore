@@ -1,2 +1,6 @@
 debug.log
 coverage.out
+tmp/
+build-errors.log
+package-lock.json
+node_modules/

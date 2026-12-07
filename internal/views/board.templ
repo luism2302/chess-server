@@ -1,0 +1,24 @@
+package views
+
+import "github.com/luism2302/chess-server/internal/game"
+
+templ Board(game *game.Game) {
+	<table>
+		for r, row := range game.Board.Squares {
+			for c, square := range row {
+				if r + c % 2 == 0 {
+					@WhiteSquare(square)
+				} else {
+					@BlackSquare(square)
+				}
+			}
+		}
+	</table>
+}
+
+templ WhiteSquare(square game.Square) {
+	<td></td>
+}
+
+templ BlackSquare(square game.Square) {
+}

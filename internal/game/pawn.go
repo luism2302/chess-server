@@ -43,17 +43,17 @@ func (p *pawn) getAvailableMoves(pos coords, game *Game) []coords {
 	}
 
 	moves := []coords{}
-	upByOneSquare := game.board.squares[pos.row+verticalOffset][pos.col]
+	upByOneSquare := game.Board.Squares[pos.row+verticalOffset][pos.col]
 	upByOneRow := pos.row + verticalOffset
 
 	if !upByOneSquare.isOccupied {
 		moves = append(moves, coords{row: upByOneRow, col: pos.col})
 	}
 
-	// if white and in rank 6 (in the grid, not the board notation) , this the pawn's first move, if black, check rank 1
+	// if white and in rank 6 (in the grid, not the Board notation) , this the pawn's first move, if black, check rank 1
 	if p.color == white {
 		if pos.row == 6 {
-			upByTwoSquare := game.board.squares[pos.row+2*verticalOffset][pos.col]
+			upByTwoSquare := game.Board.Squares[pos.row+2*verticalOffset][pos.col]
 			upByTwoRow := pos.row + 2*verticalOffset
 			if !upByTwoSquare.isOccupied && !upByOneSquare.isOccupied {
 				moves = append(moves, coords{row: upByTwoRow, col: pos.col})
@@ -61,7 +61,7 @@ func (p *pawn) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 	} else {
 		if pos.row == 1 {
-			upByTwoSquare := game.board.squares[pos.row+2*verticalOffset][pos.col]
+			upByTwoSquare := game.Board.Squares[pos.row+2*verticalOffset][pos.col]
 			upByTwoRow := pos.row + 2*verticalOffset
 			if !upByTwoSquare.isOccupied && !upByOneSquare.isOccupied {
 				moves = append(moves, coords{row: upByTwoRow, col: pos.col})
@@ -70,9 +70,9 @@ func (p *pawn) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 	}
 
-	enPassantCoords := game.board.coords[game.enPassantSquare]
+	enPassantCoords := game.Board.coords[game.enPassantSquare]
 	if pos.col+horizontalOffset <= 7 {
-		upRightSquare := game.board.squares[pos.row+verticalOffset][pos.col+horizontalOffset]
+		upRightSquare := game.Board.Squares[pos.row+verticalOffset][pos.col+horizontalOffset]
 		upRightCoords := coords{row: pos.row + verticalOffset, col: pos.col + horizontalOffset}
 		if upRightSquare.isOccupied && upRightSquare.pieceAt.getPieceColor() != p.getPieceColor() {
 			moves = append(moves, coords{row: pos.row + verticalOffset, col: pos.col + horizontalOffset})
@@ -82,7 +82,7 @@ func (p *pawn) getAvailableMoves(pos coords, game *Game) []coords {
 	}
 
 	if pos.col-horizontalOffset >= 0 {
-		upLeftSquare := game.board.squares[pos.row+verticalOffset][pos.col-horizontalOffset]
+		upLeftSquare := game.Board.Squares[pos.row+verticalOffset][pos.col-horizontalOffset]
 		upLeftCoords := coords{row: pos.row + verticalOffset, col: pos.col - horizontalOffset}
 		if upLeftSquare.isOccupied && upLeftSquare.pieceAt.getPieceColor() != p.getPieceColor() {
 			moves = append(moves, coords{row: pos.row + verticalOffset, col: pos.col - horizontalOffset})

@@ -51,15 +51,15 @@ func TestParseFENRank(t *testing.T) {
 	type testCase struct {
 		name         string
 		inputFENRank string
-		expectedRank []square
+		expectedRank []Square
 		expectedErr  bool
 	}
 
 	testCases := []testCase{
 		{
-			name:         "initial board, black",
+			name:         "initial Board, black",
 			inputFENRank: "rnbqkbnr",
-			expectedRank: []square{
+			expectedRank: []Square{
 				{pieceAt: newRook(black), isOccupied: true},
 				{pieceAt: newKnight(black), isOccupied: true},
 				{pieceAt: newBishop(black), isOccupied: true},
@@ -72,9 +72,9 @@ func TestParseFENRank(t *testing.T) {
 			expectedErr: false,
 		},
 		{
-			name:         "initial board, white",
+			name:         "initial Board, white",
 			inputFENRank: "RNBQKBNR",
-			expectedRank: []square{
+			expectedRank: []Square{
 				{pieceAt: newRook(white), isOccupied: true},
 				{pieceAt: newKnight(white), isOccupied: true},
 				{pieceAt: newBishop(white), isOccupied: true},
@@ -89,7 +89,7 @@ func TestParseFENRank(t *testing.T) {
 		{
 			name:         "all empty",
 			inputFENRank: "8",
-			expectedRank: []square{
+			expectedRank: []Square{
 				{pieceAt: newEmpty(), isOccupied: false},
 				{pieceAt: newEmpty(), isOccupied: false},
 				{pieceAt: newEmpty(), isOccupied: false},
@@ -104,25 +104,25 @@ func TestParseFENRank(t *testing.T) {
 		{
 			name:         "invalid pieces",
 			inputFENRank: "rnbqktlo",
-			expectedRank: []square{},
+			expectedRank: []Square{},
 			expectedErr:  true,
 		},
 		{
 			name:         "row too short",
 			inputFENRank: "RNB",
-			expectedRank: []square{},
+			expectedRank: []Square{},
 			expectedErr:  true,
 		},
 		{
 			name:         "row too long",
 			inputFENRank: "RNB8",
-			expectedRank: []square{},
+			expectedRank: []Square{},
 			expectedErr:  true,
 		},
 		{
 			name:         "valid row, rand position",
 			inputFENRank: "pQ1r1nPP",
-			expectedRank: []square{
+			expectedRank: []Square{
 				{pieceAt: newPawn(black), isOccupied: true},
 				{pieceAt: newQueen(white), isOccupied: true},
 				{pieceAt: newEmpty(), isOccupied: false},
@@ -152,15 +152,15 @@ func TestParseFENBoard(t *testing.T) {
 	type testCase struct {
 		name            string
 		inputFENBoard   string
-		expectedSquares [][]square
+		expectedSquares [][]Square
 		expectedErr     bool
 	}
 
 	testCases := []testCase{
 		{
-			name:          "starting board",
+			name:          "starting Board",
 			inputFENBoard: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
-			expectedSquares: [][]square{
+			expectedSquares: [][]Square{
 				{{newRook(black), true}, {newKnight(black), true}, {newBishop(black), true}, {newQueen(black), true}, {newKing(black), true}, {newBishop(black), true}, {newKnight(black), true}, {newRook(black), true}},
 				{{newPawn(black), true}, {newPawn(black), true}, {newPawn(black), true}, {newPawn(black), true}, {newPawn(black), true}, {newPawn(black), true}, {newPawn(black), true}, {newPawn(black), true}},
 				{{newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}},
@@ -175,7 +175,7 @@ func TestParseFENBoard(t *testing.T) {
 		{
 			name:          "random valid position",
 			inputFENBoard: "rp3pk1/8/npq3br/1n1pb3/K1R2PPR/2N2Q2/P4B1N/B2P4",
-			expectedSquares: [][]square{
+			expectedSquares: [][]Square{
 				{{newRook(black), true}, {newPawn(black), true}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newPawn(black), true}, {newKing(black), true}, {newEmpty(), false}},
 				{{newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}},
 				{{newKnight(black), true}, {newPawn(black), true}, {newQueen(black), true}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newBishop(black), true}, {newRook(black), true}},
@@ -190,7 +190,7 @@ func TestParseFENBoard(t *testing.T) {
 		{
 			name:          "random invalid position",
 			inputFENBoard: "rp3pk1/8/npq3br/1n1pb/K1R2PPR/2N2Q2/P4B1N/B2P4",
-			expectedSquares: [][]square{
+			expectedSquares: [][]Square{
 				{{newRook(black), true}, {newPawn(black), true}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newPawn(black), true}, {newKing(black), true}, {newEmpty(), false}},
 				{{newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}},
 				{{newKnight(black), true}, {newPawn(black), true}, {newQueen(black), true}, {newEmpty(), false}, {newEmpty(), false}, {newEmpty(), false}, {newBishop(black), true}, {newRook(black), true}},
@@ -354,34 +354,34 @@ func TestEnPassantFromFEN(t *testing.T) {
 				t.Fatal(err.Error())
 			}
 
-			takeToSquareCoords := game.board.coords[tc.takeSquare]
-			attackerSquareCoords := game.board.coords[tc.attackerPawnSquare]
-			defenderSquareCoords := game.board.coords[tc.defenderPawnSquare]
+			takeToSquareCoords := game.Board.coords[tc.takeSquare]
+			attackerSquareCoords := game.Board.coords[tc.attackerPawnSquare]
+			defenderSquareCoords := game.Board.coords[tc.defenderPawnSquare]
 
-			takeToSquare := game.board.squares[takeToSquareCoords.row][takeToSquareCoords.col]
-			attackerSquare := game.board.squares[attackerSquareCoords.row][attackerSquareCoords.col]
-			defenderSquare := game.board.squares[defenderSquareCoords.row][defenderSquareCoords.col]
+			takeToSquare := game.Board.Squares[takeToSquareCoords.row][takeToSquareCoords.col]
+			attackerSquare := game.Board.Squares[attackerSquareCoords.row][attackerSquareCoords.col]
+			defenderSquare := game.Board.Squares[defenderSquareCoords.row][defenderSquareCoords.col]
 
 			if !tc.validEnPassant { // nothing should happen
-				// square where attacker pawn will end up
-				assert.Equal(t, newEmpty(), takeToSquare.pieceAt, "no enpassant, expected en passant square to be an empty square")
-				assert.False(t, takeToSquare.isOccupied, "no enpassant, expected enpassant ssquare to not be occupied")
-				// square where attacker starts
-				assert.Equal(t, newPawn(tc.turnAfterEnPassant), defenderSquare.pieceAt, "no enpasant, expected defender square to be the same")
-				assert.True(t, defenderSquare.isOccupied, "no enpassant, expected defender square to not be occupied")
+				// Square where attacker pawn will end up
+				assert.Equal(t, newEmpty(), takeToSquare.pieceAt, "no enpassant, expected en passant Square to be an empty Square")
+				assert.False(t, takeToSquare.isOccupied, "no enpassant, expected enpassant sSquare to not be occupied")
+				// Square where attacker starts
+				assert.Equal(t, newPawn(tc.turnAfterEnPassant), defenderSquare.pieceAt, "no enpasant, expected defender Square to be the same")
+				assert.True(t, defenderSquare.isOccupied, "no enpassant, expected defender Square to not be occupied")
 
 			} else {
-				// square where attacker pawn will end up
+				// Square where attacker pawn will end up
 				testColor := white
 				if tc.turnAfterEnPassant == white {
 					testColor = black
 				}
 				assert.Equal(t, newPawn(testColor), takeToSquare.pieceAt)
 				assert.True(t, takeToSquare.isOccupied)
-				// square where attacker starts
+				// Square where attacker starts
 				assert.Equal(t, newEmpty(), attackerSquare.pieceAt)
 				assert.False(t, attackerSquare.isOccupied)
-				// square where defender starts
+				// Square where defender starts
 				assert.Equal(t, newEmpty(), defenderSquare.pieceAt)
 				assert.False(t, defenderSquare.isOccupied)
 				assert.True(t, game.enPassantSquare == "")
@@ -405,7 +405,7 @@ func TestUpdate(t *testing.T) {
 
 	testCases := []testCase{
 		{
-			name:                   "starting empty square",
+			name:                   "starting empty Square",
 			startingFEN:            "rnbqkbnr/pppp2pp/8/5p2/2PQ4/8/PP2PPPP/RNB1KBNR w KQkq f6 0 1",
 			moveToTest:             "e3-e4",
 			expectedEmptySquareErr: true,
@@ -450,7 +450,7 @@ func TestUpdate(t *testing.T) {
 			expectedPass:           false,
 		},
 		{
-			name:                   "pawn move to an occupied square",
+			name:                   "pawn move to an occupied Square",
 			startingFEN:            "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq d6 0 1",
 			moveToTest:             "d4-d5",
 			expectedEmptySquareErr: false,
@@ -477,7 +477,7 @@ func TestUpdate(t *testing.T) {
 			expectedPass:           false,
 		},
 		{
-			name:                   "invalid two square move",
+			name:                   "invalid two Square move",
 			startingFEN:            "rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 1",
 			moveToTest:             "e3-e5",
 			expectedEmptySquareErr: false,
@@ -528,7 +528,7 @@ func TestUpdate(t *testing.T) {
 			expectedEnPassantSquare: "",
 		},
 		{
-			name:                    "valid white 2 square move",
+			name:                    "valid white 2 Square move",
 			startingFEN:             "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
 			moveToTest:              "a2-a4",
 			expectedEmptySquareErr:  false,
@@ -539,7 +539,7 @@ func TestUpdate(t *testing.T) {
 			expectedEnPassantSquare: "a3",
 		},
 		{
-			name:                    "valid black 2 square move",
+			name:                    "valid black 2 Square move",
 			startingFEN:             "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
 			moveToTest:              "e7-e5",
 			expectedEmptySquareErr:  false,
@@ -550,7 +550,7 @@ func TestUpdate(t *testing.T) {
 			expectedEnPassantSquare: "e6",
 		},
 		{
-			name:                   "invalid two square move from white, piece in the middle",
+			name:                   "invalid two Square move from white, piece in the middle",
 			startingFEN:            "rnbqkbnr/ppp1pppp/8/8/5P2/2Pp4/PP1PP1PP/RNBQKBNR w KQkq - 0 1",
 			moveToTest:             "d2-d4",
 			expectedEmptySquareErr: false,
@@ -560,7 +560,7 @@ func TestUpdate(t *testing.T) {
 			expectedPass:           false,
 		},
 		{
-			name:                   "invalid two square move from white, piece at the end",
+			name:                   "invalid two Square move from white, piece at the end",
 			startingFEN:            "rnbqkbnr/pppp1ppp/8/3P4/4p3/8/PPP1PPPP/RNBQKBNR w KQkq - 0 1",
 			moveToTest:             "e2-e4",
 			expectedEmptySquareErr: false,
@@ -570,7 +570,7 @@ func TestUpdate(t *testing.T) {
 			expectedPass:           false,
 		},
 		{
-			name:                   "invalid two square move from black, already moved",
+			name:                   "invalid two Square move from black, already moved",
 			startingFEN:            "rnbqkbnr/ppppp2p/6p1/4Pp2/3P4/8/PPP2PPP/RNBQKBNR b KQkq d3 0 1",
 			moveToTest:             "g6-g4",
 			expectedEmptySquareErr: false,
@@ -600,7 +600,7 @@ func TestUpdate(t *testing.T) {
 			expectedPass:           false,
 		},
 		{
-			name:                   "white pawn pinned diagonally, cant move one square",
+			name:                   "white pawn pinned diagonally, cant move one Square",
 			startingFEN:            "4k3/8/8/8/8/2b5/3P4/4K3 w - - 0 1",
 			moveToTest:             "d2-d3",
 			expectedEmptySquareErr: false,
@@ -610,7 +610,7 @@ func TestUpdate(t *testing.T) {
 			expectedPass:           false,
 		},
 		{
-			name:                   "white pawn pinned diagonally, cant move two squares",
+			name:                   "white pawn pinned diagonally, cant move two Squares",
 			startingFEN:            "4k3/8/8/8/8/2b5/3P4/4K3 w - - 0 1",
 			moveToTest:             "d2-d4",
 			expectedEmptySquareErr: false,
@@ -667,24 +667,24 @@ func TestUpdate(t *testing.T) {
 			if tc.expectedPass {
 				assert.NoError(t, err, "expected a nil error")
 				moveParts := strings.Split(tc.moveToTest, "-")
-				startingCoords := gameToUpdate.board.coords[moveParts[0]]
-				endingCoords := gameToUpdate.board.coords[moveParts[1]]
+				startingCoords := gameToUpdate.Board.coords[moveParts[0]]
+				endingCoords := gameToUpdate.Board.coords[moveParts[1]]
 
 				// piece is at ending
-				assert.Equal(t, gameToUpdate.board.squares[endingCoords.row][endingCoords.col].pieceAt, tc.pieceMoved, "piece moved not at ending coords")
-				assert.True(t, gameToUpdate.board.squares[endingCoords.row][endingCoords.col].isOccupied, "ending coords are empty")
-				// starting square is empty
-				assert.Equal(t, gameToUpdate.board.squares[startingCoords.row][startingCoords.col].pieceAt, newEmpty(), "starting square is not empty")
-				assert.False(t, gameToUpdate.board.squares[startingCoords.row][startingCoords.col].isOccupied, "starting square is occupied")
+				assert.Equal(t, gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col].pieceAt, tc.pieceMoved, "piece moved not at ending coords")
+				assert.True(t, gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col].isOccupied, "ending coords are empty")
+				// starting Square is empty
+				assert.Equal(t, gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col].pieceAt, newEmpty(), "starting Square is not empty")
+				assert.False(t, gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col].isOccupied, "starting Square is occupied")
 				// turn changed
 				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didnt change")
-				// chech enPassant square
-				assert.Equal(t, tc.expectedEnPassantSquare, gameToUpdate.enPassantSquare, "expected different enpassant square")
+				// chech enPassant Square
+				assert.Equal(t, tc.expectedEnPassantSquare, gameToUpdate.enPassantSquare, "expected different enpassant Square")
 
 			} else {
 				assert.Error(t, err, "expected a non nil error")
 				if tc.expectedEmptySquareErr {
-					assert.ErrorIs(t, err, ErrSelectedEmpty, "expected an empty square error")
+					assert.ErrorIs(t, err, ErrSelectedEmpty, "expected an empty Square error")
 					assert.Equal(t, gameToUpdate, gameToCheckAgainst, "expected games to be the same")
 				} else if tc.expectedWrongTurnErr {
 					assert.ErrorIs(t, err, ErrInvalidTurn, "expected a wrong turn error")
@@ -744,7 +744,7 @@ func TestGetMovesKnight(t *testing.T) {
 			expectedAvailableMoves: []coords{{row: 3, col: 3}, {row: 3, col: 7}},
 		},
 		{
-			name:                   "black knight at the edge of board",
+			name:                   "black knight at the edge of Board",
 			startingFen:            "rnbqkb1r/pppppppp/7n/8/5P2/8/PPPPP1PP/RNBQKBNR w KQkq - 0 1",
 			startingCoords:         coords{row: 2, col: 7},
 			expectedAvailableMoves: []coords{{row: 0, col: 6}, {row: 3, col: 5}, {row: 4, col: 6}},
@@ -838,7 +838,7 @@ func TestKnightUpdateGame(t *testing.T) {
 			pieceMoved:  newKnight(white),
 		},
 		{
-			name:        "black knight at edege of board",
+			name:        "black knight at edege of Board",
 			move:        "a1-b3",
 			startingFEN: "r1bqkbnr/pppppppp/8/3P4/8/1P3N2/P2QPPPP/nNB1KB1R b Kkq - 0 1",
 			expectedErr: expectedErr{expected: false},
@@ -922,21 +922,21 @@ func TestKnightUpdateGame(t *testing.T) {
 			} else {
 				assert.NoError(t, err, "expected a nil error")
 				moveParts := strings.Split(tc.move, "-")
-				startingCoords := gameToUpdate.board.coords[moveParts[0]]
-				endingCoords := gameToUpdate.board.coords[moveParts[1]]
+				startingCoords := gameToUpdate.Board.coords[moveParts[0]]
+				endingCoords := gameToUpdate.Board.coords[moveParts[1]]
 				// knight is at ending coords
-				endingSquare := gameToUpdate.board.squares[endingCoords.row][endingCoords.col]
-				assert.True(t, endingSquare.isOccupied, "expected ending square to be occupied")
-				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending square to contain the knight moved")
-				// starting square is empty
-				startingSquare := gameToUpdate.board.squares[startingCoords.row][startingCoords.col]
-				assert.False(t, startingSquare.isOccupied, "expected starting square to be empty")
-				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting square to be an empty square")
+				endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
+				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the knight moved")
+				// starting Square is empty
+				startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
+				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
 				// turn changed
 				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
-				// knight moves always clear enpassant square
-				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant square didn't clear")
+				// knight moves always clear enpassant Square
+				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
 			}
 		})
 	}
@@ -957,7 +957,7 @@ func TestKnightTriesEnPassant(t *testing.T) {
 
 	testCases := []testCase{
 		{
-			name:        "black knight tries capturing enpassant square at b3, invalid",
+			name:        "black knight tries capturing enpassant Square at b3, invalid",
 			move:        "d4-b3",
 			startingFEN: "r1bqkb1r/pppppppp/5n2/8/1PPn4/2N2N2/P2PPPPP/R1BQKB1R b KQkq b3 0 1",
 			pieceMoved:  newKnight(black),
@@ -973,26 +973,26 @@ func TestKnightTriesEnPassant(t *testing.T) {
 			gameToUpdate.Update(tc.move)
 
 			moveParts := strings.Split(tc.move, "-")
-			startingCoords := gameToUpdate.board.coords[moveParts[0]]
-			endingCoords := gameToUpdate.board.coords[moveParts[1]]
+			startingCoords := gameToUpdate.Board.coords[moveParts[0]]
+			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
 			// knight is at ending coords
-			endingSquare := gameToUpdate.board.squares[endingCoords.row][endingCoords.col]
-			assert.True(t, endingSquare.isOccupied, "expected ending square to be occupied")
-			assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending square to contain the knight moved")
-			// starting square is empty
-			startingSquare := gameToUpdate.board.squares[startingCoords.row][startingCoords.col]
-			assert.False(t, startingSquare.isOccupied, "expected starting square to be empty")
-			assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting square to be an empty square")
+			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
+			assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+			assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the knight moved")
+			// starting Square is empty
+			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
+			assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+			assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
 			// turn changed
 			assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
-			// knight moves always clear enpassant square
-			assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant square didn't clear")
-			// pawn still is at enpassant square
-			pawnSquareCoords := gameToUpdate.board.coords["b4"]
-			pawnSquare := gameToUpdate.board.squares[pawnSquareCoords.row][pawnSquareCoords.col]
-			assert.True(t, pawnSquare.isOccupied, "expected pawn square to be occupied")
-			assert.Equal(t, newPawn(white), pawnSquare.pieceAt, "expeted pawn square to contain a pawn")
+			// knight moves always clear enpassant Square
+			assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
+			// pawn still is at enpassant Square
+			pawnSquareCoords := gameToUpdate.Board.coords["b4"]
+			pawnSquare := gameToUpdate.Board.Squares[pawnSquareCoords.row][pawnSquareCoords.col]
+			assert.True(t, pawnSquare.isOccupied, "expected pawn Square to be occupied")
+			assert.Equal(t, newPawn(white), pawnSquare.pieceAt, "expeted pawn Square to contain a pawn")
 		})
 	}
 }
@@ -1129,7 +1129,7 @@ func TestGetAvailableMovesBishop(t *testing.T) {
 				t.Fatalf("error starting game: %s", err.Error())
 			}
 
-			startingCoords := game.board.coords[tc.startingSquare]
+			startingCoords := game.Board.coords[tc.startingSquare]
 			bishop := game.getPieceAtCoords(startingCoords)
 			gotMoves := bishop.getAvailableMoves(startingCoords, game)
 
@@ -1161,7 +1161,7 @@ func TestBishopUpdateGame(t *testing.T) {
 			pieceMoved:  newBishop(white),
 		},
 		{
-			name:        "invalid white bishop move, square is occupied by ally",
+			name:        "invalid white bishop move, Square is occupied by ally",
 			move:        "c3-b2",
 			startingFEN: "3K4/8/3b1N2/8/8/2B5/1P6/3k4 w - - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
@@ -1182,14 +1182,14 @@ func TestBishopUpdateGame(t *testing.T) {
 			pieceMoved:  newBishop(white),
 		},
 		{
-			name:        "invalid black bishop move, no squares available",
+			name:        "invalid black bishop move, no Squares available",
 			move:        "f8-b4",
 			startingFEN: "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
 			pieceMoved:  newBishop(black),
 		},
 		{
-			name:        "invalid black bishop move, square is occuppied by ally",
+			name:        "invalid black bishop move, Square is occuppied by ally",
 			move:        "e8-a4",
 			startingFEN: "4b2k/8/8/8/n7/4B3/8/2K5 b - - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
@@ -1244,19 +1244,19 @@ func TestBishopUpdateGame(t *testing.T) {
 			}
 
 			moveParts := strings.Split(tc.move, "-")
-			startingCoords := gameToUpdate.board.coords[moveParts[0]]
-			startingSquare := gameToUpdate.board.squares[startingCoords.row][startingCoords.col]
-			endingCoords := gameToUpdate.board.coords[moveParts[1]]
-			endingSquare := gameToUpdate.board.squares[endingCoords.row][endingCoords.col]
+			startingCoords := gameToUpdate.Board.coords[moveParts[0]]
+			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
+			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
+			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
-			assert.IsType(t, &bishop{}, startingSquare.pieceAt, "expected a bishop at starting square, before moving")
+			assert.IsType(t, &bishop{}, startingSquare.pieceAt, "expected a bishop at starting Square, before moving")
 			assert.Equal(t, tc.pieceMoved.getPieceColor(), startingSquare.pieceAt.getPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
-			startingCoords = gameToUpdate.board.coords[moveParts[0]]
-			startingSquare = gameToUpdate.board.squares[startingCoords.row][startingCoords.col]
-			endingCoords = gameToUpdate.board.coords[moveParts[1]]
-			endingSquare = gameToUpdate.board.squares[endingCoords.row][endingCoords.col]
+			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
+			startingSquare = gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
+			endingCoords = gameToUpdate.Board.coords[moveParts[1]]
+			endingSquare = gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
 			if tc.expectedErr.expected {
 				assert.Error(t, err, "expected a non nil error")
@@ -1265,16 +1265,16 @@ func TestBishopUpdateGame(t *testing.T) {
 			} else {
 				assert.NoError(t, err, "expected a nil error")
 				// knight is at ending coords
-				assert.True(t, endingSquare.isOccupied, "expected ending square to be occupied")
-				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending square to contain the bishop moved")
-				// starting square is empty
-				assert.False(t, startingSquare.isOccupied, "expected starting square to be empty")
-				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting square to be an empty square")
+				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the bishop moved")
+				// starting Square is empty
+				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
 				// turn changed
 				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
-				// bishop moves always clear enpassant square
-				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant square didn't clear")
+				// bishop moves always clear enpassant Square
+				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
 			}
 		})
 	}
@@ -1394,10 +1394,10 @@ func TestGetAvailableMovesRook(t *testing.T) {
 				t.Fatalf("error starting game: %s", err.Error())
 			}
 
-			startingCoords := game.board.coords[tc.startingSquare]
+			startingCoords := game.Board.coords[tc.startingSquare]
 			r := game.getPieceAtCoords(startingCoords)
 
-			assert.IsType(t, &rook{}, r, "expected a rook as piece in starting square")
+			assert.IsType(t, &rook{}, r, "expected a rook as piece in starting Square")
 			gotMoves := r.getAvailableMoves(startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedMoves, gotMoves, "expected different moves")
@@ -1598,19 +1598,19 @@ func TestRookUpdateGame(t *testing.T) {
 			}
 
 			moveParts := strings.Split(tc.move, "-")
-			startingCoords := gameToUpdate.board.coords[moveParts[0]]
-			startingSquare := gameToUpdate.board.squares[startingCoords.row][startingCoords.col]
-			endingCoords := gameToUpdate.board.coords[moveParts[1]]
-			endingSquare := gameToUpdate.board.squares[endingCoords.row][endingCoords.col]
+			startingCoords := gameToUpdate.Board.coords[moveParts[0]]
+			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
+			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
+			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
-			assert.IsType(t, &rook{}, startingSquare.pieceAt, "expected a rook at starting square, before moving")
+			assert.IsType(t, &rook{}, startingSquare.pieceAt, "expected a rook at starting Square, before moving")
 			assert.Equal(t, tc.pieceMoved.getPieceColor(), startingSquare.pieceAt.getPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
-			startingCoords = gameToUpdate.board.coords[moveParts[0]]
-			startingSquare = gameToUpdate.board.squares[startingCoords.row][startingCoords.col]
-			endingCoords = gameToUpdate.board.coords[moveParts[1]]
-			endingSquare = gameToUpdate.board.squares[endingCoords.row][endingCoords.col]
+			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
+			startingSquare = gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
+			endingCoords = gameToUpdate.Board.coords[moveParts[1]]
+			endingSquare = gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
 			if tc.expectedErr.expected {
 				assert.Error(t, err, "expected a non nil error")
@@ -1619,16 +1619,16 @@ func TestRookUpdateGame(t *testing.T) {
 			} else {
 				assert.NoError(t, err, "expected a nil error")
 				// knight is at ending coords
-				assert.True(t, endingSquare.isOccupied, "expected ending square to be occupied")
-				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending square to contain the rook moved")
-				// starting square is empty
-				assert.False(t, startingSquare.isOccupied, "expected starting square to be empty")
-				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting square to be an empty square")
+				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the rook moved")
+				// starting Square is empty
+				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
 				// turn changed
 				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
-				// rook moves always clear enpassant square
-				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant square didn't clear")
+				// rook moves always clear enpassant Square
+				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
 				// check castling rights
 				assert.Equal(t, tc.expectedWhiteCastlingRights, gameToUpdate.whiteCastlingRights, "expected white castling right to be different")
 				assert.Equal(t, tc.expectedBlackCastlingRights, gameToUpdate.blackCastlingRights, "expected black castling right to be different")
@@ -1772,7 +1772,7 @@ func TestGetAvailableMovesQueen(t *testing.T) {
 			},
 		},
 		{
-			name:           "white queen in the middle, with allies one square in each direction",
+			name:           "white queen in the middle, with allies one Square in each direction",
 			startingFEN:    "8/7k/1N1B1N2/8/1R1Q1R2/8/1N1B1N2/7K w - - 0 1",
 			startingSquare: "d4",
 			expectedMoves: []coords{
@@ -1787,7 +1787,7 @@ func TestGetAvailableMovesQueen(t *testing.T) {
 			},
 		},
 		{
-			name:           "black queen in the middle, with allies one square in each direction",
+			name:           "black queen in the middle, with allies one Square in each direction",
 			startingFEN:    "8/7K/1n1b1n2/8/1r1q1r2/8/1n1b1n2/7k b - - 0 1",
 			startingSquare: "d4",
 			expectedMoves: []coords{
@@ -1810,10 +1810,10 @@ func TestGetAvailableMovesQueen(t *testing.T) {
 				t.Fatalf("error starting game: %s", err.Error())
 			}
 
-			startingCoords := game.board.coords[tc.startingSquare]
+			startingCoords := game.Board.coords[tc.startingSquare]
 			q := game.getPieceAtCoords(startingCoords)
 
-			assert.IsType(t, &queen{}, q, "expected a queen as piece in starting square")
+			assert.IsType(t, &queen{}, q, "expected a queen as piece in starting Square")
 			gotMoves := q.getAvailableMoves(startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedMoves, gotMoves, "expected different moves")
@@ -2113,19 +2113,19 @@ func TestQueenUpdateGame(t *testing.T) {
 			}
 
 			moveParts := strings.Split(tc.move, "-")
-			startingCoords := gameToUpdate.board.coords[moveParts[0]]
-			startingSquare := gameToUpdate.board.squares[startingCoords.row][startingCoords.col]
-			endingCoords := gameToUpdate.board.coords[moveParts[1]]
-			endingSquare := gameToUpdate.board.squares[endingCoords.row][endingCoords.col]
+			startingCoords := gameToUpdate.Board.coords[moveParts[0]]
+			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
+			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
+			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
-			assert.IsType(t, &queen{}, startingSquare.pieceAt, "expected a queen at starting square, before moving")
+			assert.IsType(t, &queen{}, startingSquare.pieceAt, "expected a queen at starting Square, before moving")
 			assert.Equal(t, tc.pieceMoved.getPieceColor(), startingSquare.pieceAt.getPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
-			startingCoords = gameToUpdate.board.coords[moveParts[0]]
-			startingSquare = gameToUpdate.board.squares[startingCoords.row][startingCoords.col]
-			endingCoords = gameToUpdate.board.coords[moveParts[1]]
-			endingSquare = gameToUpdate.board.squares[endingCoords.row][endingCoords.col]
+			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
+			startingSquare = gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
+			endingCoords = gameToUpdate.Board.coords[moveParts[1]]
+			endingSquare = gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
 			if tc.expectedErr.expected {
 				assert.Error(t, err, "expected a non nil error")
@@ -2134,16 +2134,16 @@ func TestQueenUpdateGame(t *testing.T) {
 			} else {
 				assert.NoError(t, err, "expected a nil error")
 				// knight is at ending coords
-				assert.True(t, endingSquare.isOccupied, "expected ending square to be occupied")
-				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending square to contain the queen moved")
-				// starting square is empty
-				assert.False(t, startingSquare.isOccupied, "expected starting square to be empty")
-				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting square to be an empty square")
+				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the queen moved")
+				// starting Square is empty
+				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
 				// turn changed
 				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
-				// queen moves always clear enpassant square
-				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant square didn't clear")
+				// queen moves always clear enpassant Square
+				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
 				// check castling rights
 				assert.Equal(t, tc.expectedWhiteCastlingRights, gameToUpdate.whiteCastlingRights, "expected white castling right to be different")
 				assert.Equal(t, tc.expectedBlackCastlingRights, gameToUpdate.blackCastlingRights, "expected black castling right to be different")
@@ -2345,10 +2345,10 @@ func TestGetAvailableMovesKing(t *testing.T) {
 				t.Fatalf("error starting game: %s", err.Error())
 			}
 
-			startingCoords := game.board.coords[tc.startingSquare]
+			startingCoords := game.Board.coords[tc.startingSquare]
 			k := game.getPieceAtCoords(startingCoords)
 
-			assert.IsType(t, &king{}, k, "expected a king as piece in starting square")
+			assert.IsType(t, &king{}, k, "expected a king as piece in starting Square")
 			gotMoves := k.getAvailableMoves(startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedMoves, gotMoves, "expected different moves")
@@ -2509,7 +2509,7 @@ func TestKingUpdateGame(t *testing.T) {
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
 		{
-			name:                        "white king side castle into attacked square",
+			name:                        "white king side castle into attacked Square",
 			startingFEN:                 "4k3/8/8/8/8/8/6r1/4K2R w K - 0 1",
 			move:                        "e1-g1",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
@@ -2518,7 +2518,7 @@ func TestKingUpdateGame(t *testing.T) {
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
 		{
-			name:                        "black king side castle into attacked square",
+			name:                        "black king side castle into attacked Square",
 			startingFEN:                 "4k2r/6R1/8/8/8/8/8/4K3 b k - 0 1",
 			move:                        "e8-g8",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
@@ -2666,19 +2666,19 @@ func TestKingUpdateGame(t *testing.T) {
 			}
 
 			moveParts := strings.Split(tc.move, "-")
-			startingCoords := gameToUpdate.board.coords[moveParts[0]]
-			startingSquare := gameToUpdate.board.squares[startingCoords.row][startingCoords.col]
-			endingCoords := gameToUpdate.board.coords[moveParts[1]]
-			endingSquare := gameToUpdate.board.squares[endingCoords.row][endingCoords.col]
+			startingCoords := gameToUpdate.Board.coords[moveParts[0]]
+			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
+			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
+			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
-			assert.IsType(t, &king{}, startingSquare.pieceAt, "expected a king at starting square, before moving")
+			assert.IsType(t, &king{}, startingSquare.pieceAt, "expected a king at starting Square, before moving")
 			assert.Equal(t, tc.pieceMoved.getPieceColor(), startingSquare.pieceAt.getPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
-			startingCoords = gameToUpdate.board.coords[moveParts[0]]
-			startingSquare = gameToUpdate.board.squares[startingCoords.row][startingCoords.col]
-			endingCoords = gameToUpdate.board.coords[moveParts[1]]
-			endingSquare = gameToUpdate.board.squares[endingCoords.row][endingCoords.col]
+			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
+			startingSquare = gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
+			endingCoords = gameToUpdate.Board.coords[moveParts[1]]
+			endingSquare = gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
 			if tc.expectedErr.expected {
 				assert.Error(t, err, "expected a non nil error")
@@ -2687,16 +2687,16 @@ func TestKingUpdateGame(t *testing.T) {
 			} else {
 				assert.NoError(t, err, "expected a nil error")
 				// knight is at ending coords
-				assert.True(t, endingSquare.isOccupied, "expected ending square to be occupied")
-				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending square to contain the king moved")
-				// starting square is empty
-				assert.False(t, startingSquare.isOccupied, "expected starting square to be empty")
-				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting square to be an empty square")
+				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the king moved")
+				// starting Square is empty
+				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
 				// turn changed
 				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
-				// king moves always clear enpassant square
-				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant square didn't clear")
+				// king moves always clear enpassant Square
+				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
 				// check castling rights
 				assert.Equal(t, tc.expectedWhiteCastlingRights, gameToUpdate.whiteCastlingRights, "expected white castling right to be different")
 				assert.Equal(t, tc.expectedBlackCastlingRights, gameToUpdate.blackCastlingRights, "expected black castling right to be different")
@@ -2798,25 +2798,25 @@ func TestCastlingMovesRook(t *testing.T) {
 			err = gameToUpdate.Update(tc.move)
 			require.NoError(t, err, "expected a nil error")
 
-			// board is read after Update, squares are copied by value
-			for squareName, expectedPiece := range tc.expectedOccupied {
-				squareCoords, ok := gameToUpdate.board.coords[squareName]
-				require.True(t, ok, "square %s doesn't exist", squareName)
-				square := gameToUpdate.board.squares[squareCoords.row][squareCoords.col]
-				assert.True(t, square.isOccupied, "expected %s to be occupied", squareName)
-				assert.Equal(t, expectedPiece, square.pieceAt, "expected a different piece at %s", squareName)
+			// Board is read after Update, Squares are copied by value
+			for SquareName, expectedPiece := range tc.expectedOccupied {
+				SquareCoords, ok := gameToUpdate.Board.coords[SquareName]
+				require.True(t, ok, "Square %s doesn't exist", SquareName)
+				Square := gameToUpdate.Board.Squares[SquareCoords.row][SquareCoords.col]
+				assert.True(t, Square.isOccupied, "expected %s to be occupied", SquareName)
+				assert.Equal(t, expectedPiece, Square.pieceAt, "expected a different piece at %s", SquareName)
 			}
 
-			for _, squareName := range tc.expectedEmpty {
-				squareCoords, ok := gameToUpdate.board.coords[squareName]
-				require.True(t, ok, "square %s doesn't exist", squareName)
-				square := gameToUpdate.board.squares[squareCoords.row][squareCoords.col]
-				assert.False(t, square.isOccupied, "expected %s to be empty", squareName)
-				assert.Equal(t, newEmpty(), square.pieceAt, "expected an empty square at %s", squareName)
+			for _, SquareName := range tc.expectedEmpty {
+				SquareCoords, ok := gameToUpdate.Board.coords[SquareName]
+				require.True(t, ok, "Square %s doesn't exist", SquareName)
+				Square := gameToUpdate.Board.Squares[SquareCoords.row][SquareCoords.col]
+				assert.False(t, Square.isOccupied, "expected %s to be empty", SquareName)
+				assert.Equal(t, newEmpty(), Square.pieceAt, "expected an empty Square at %s", SquareName)
 			}
 
 			assert.Equal(t, tc.expectedTurn, gameToUpdate.colorTurn, "turn didn't change")
-			assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant square didn't clear")
+			assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
 			assert.Equal(t, tc.expectedWhiteCastlingRights, gameToUpdate.whiteCastlingRights, "expected white castling rights to be different")
 			assert.Equal(t, tc.expectedBlackCastlingRights, gameToUpdate.blackCastlingRights, "expected black castling rights to be different")
 		})

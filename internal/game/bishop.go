@@ -45,7 +45,7 @@ func (b *bishop) getAvailableMoves(pos coords, game *Game) []coords {
 		if targetRow < 0 || targetCol > 7 {
 			break
 		}
-		targetSquare := game.board.squares[targetRow][targetCol]
+		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != b.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
@@ -63,7 +63,7 @@ func (b *bishop) getAvailableMoves(pos coords, game *Game) []coords {
 		if targetRow > 7 || targetCol > 7 {
 			break
 		}
-		targetSquare := game.board.squares[targetRow][targetCol]
+		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != b.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
@@ -81,7 +81,7 @@ func (b *bishop) getAvailableMoves(pos coords, game *Game) []coords {
 		if targetRow < 0 || targetCol < 0 {
 			break
 		}
-		targetSquare := game.board.squares[targetRow][targetCol]
+		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != b.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
@@ -99,7 +99,7 @@ func (b *bishop) getAvailableMoves(pos coords, game *Game) []coords {
 		if targetRow > 7 || targetCol < 0 {
 			break
 		}
-		targetSquare := game.board.squares[targetRow][targetCol]
+		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
 			if targetSquare.pieceAt.getPieceColor() != b.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
