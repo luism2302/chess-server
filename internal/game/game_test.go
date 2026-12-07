@@ -60,14 +60,14 @@ func TestParseFENRank(t *testing.T) {
 			name:         "initial Board, black",
 			inputFENRank: "rnbqkbnr",
 			expectedRank: []Square{
-				{pieceAt: newRook(black), isOccupied: true},
-				{pieceAt: newKnight(black), isOccupied: true},
-				{pieceAt: newBishop(black), isOccupied: true},
-				{pieceAt: newQueen(black), isOccupied: true},
-				{pieceAt: newKing(black), isOccupied: true},
-				{pieceAt: newBishop(black), isOccupied: true},
-				{pieceAt: newKnight(black), isOccupied: true},
-				{pieceAt: newRook(black), isOccupied: true},
+				{PieceAt: newRook(black), isOccupied: true},
+				{PieceAt: newKnight(black), isOccupied: true},
+				{PieceAt: newBishop(black), isOccupied: true},
+				{PieceAt: newQueen(black), isOccupied: true},
+				{PieceAt: newKing(black), isOccupied: true},
+				{PieceAt: newBishop(black), isOccupied: true},
+				{PieceAt: newKnight(black), isOccupied: true},
+				{PieceAt: newRook(black), isOccupied: true},
 			},
 			expectedErr: false,
 		},
@@ -75,14 +75,14 @@ func TestParseFENRank(t *testing.T) {
 			name:         "initial Board, white",
 			inputFENRank: "RNBQKBNR",
 			expectedRank: []Square{
-				{pieceAt: newRook(white), isOccupied: true},
-				{pieceAt: newKnight(white), isOccupied: true},
-				{pieceAt: newBishop(white), isOccupied: true},
-				{pieceAt: newQueen(white), isOccupied: true},
-				{pieceAt: newKing(white), isOccupied: true},
-				{pieceAt: newBishop(white), isOccupied: true},
-				{pieceAt: newKnight(white), isOccupied: true},
-				{pieceAt: newRook(white), isOccupied: true},
+				{PieceAt: newRook(white), isOccupied: true},
+				{PieceAt: newKnight(white), isOccupied: true},
+				{PieceAt: newBishop(white), isOccupied: true},
+				{PieceAt: newQueen(white), isOccupied: true},
+				{PieceAt: newKing(white), isOccupied: true},
+				{PieceAt: newBishop(white), isOccupied: true},
+				{PieceAt: newKnight(white), isOccupied: true},
+				{PieceAt: newRook(white), isOccupied: true},
 			},
 			expectedErr: false,
 		},
@@ -90,19 +90,19 @@ func TestParseFENRank(t *testing.T) {
 			name:         "all empty",
 			inputFENRank: "8",
 			expectedRank: []Square{
-				{pieceAt: newEmpty(), isOccupied: false},
-				{pieceAt: newEmpty(), isOccupied: false},
-				{pieceAt: newEmpty(), isOccupied: false},
-				{pieceAt: newEmpty(), isOccupied: false},
-				{pieceAt: newEmpty(), isOccupied: false},
-				{pieceAt: newEmpty(), isOccupied: false},
-				{pieceAt: newEmpty(), isOccupied: false},
-				{pieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newEmpty(), isOccupied: false},
 			},
 			expectedErr: false,
 		},
 		{
-			name:         "invalid pieces",
+			name:         "invalid Pieces",
 			inputFENRank: "rnbqktlo",
 			expectedRank: []Square{},
 			expectedErr:  true,
@@ -123,14 +123,14 @@ func TestParseFENRank(t *testing.T) {
 			name:         "valid row, rand position",
 			inputFENRank: "pQ1r1nPP",
 			expectedRank: []Square{
-				{pieceAt: newPawn(black), isOccupied: true},
-				{pieceAt: newQueen(white), isOccupied: true},
-				{pieceAt: newEmpty(), isOccupied: false},
-				{pieceAt: newRook(black), isOccupied: true},
-				{pieceAt: newEmpty(), isOccupied: false},
-				{pieceAt: newKnight(black), isOccupied: true},
-				{pieceAt: newPawn(white), isOccupied: true},
-				{pieceAt: newPawn(white), isOccupied: true},
+				{PieceAt: newPawn(black), isOccupied: true},
+				{PieceAt: newQueen(white), isOccupied: true},
+				{PieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newRook(black), isOccupied: true},
+				{PieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newKnight(black), isOccupied: true},
+				{PieceAt: newPawn(white), isOccupied: true},
+				{PieceAt: newPawn(white), isOccupied: true},
 			},
 			expectedErr: false,
 		},
@@ -364,10 +364,10 @@ func TestEnPassantFromFEN(t *testing.T) {
 
 			if !tc.validEnPassant { // nothing should happen
 				// Square where attacker pawn will end up
-				assert.Equal(t, newEmpty(), takeToSquare.pieceAt, "no enpassant, expected en passant Square to be an empty Square")
+				assert.Equal(t, newEmpty(), takeToSquare.PieceAt, "no enpassant, expected en passant Square to be an empty Square")
 				assert.False(t, takeToSquare.isOccupied, "no enpassant, expected enpassant sSquare to not be occupied")
 				// Square where attacker starts
-				assert.Equal(t, newPawn(tc.turnAfterEnPassant), defenderSquare.pieceAt, "no enpasant, expected defender Square to be the same")
+				assert.Equal(t, newPawn(tc.turnAfterEnPassant), defenderSquare.PieceAt, "no enpasant, expected defender Square to be the same")
 				assert.True(t, defenderSquare.isOccupied, "no enpassant, expected defender Square to not be occupied")
 
 			} else {
@@ -376,13 +376,13 @@ func TestEnPassantFromFEN(t *testing.T) {
 				if tc.turnAfterEnPassant == white {
 					testColor = black
 				}
-				assert.Equal(t, newPawn(testColor), takeToSquare.pieceAt)
+				assert.Equal(t, newPawn(testColor), takeToSquare.PieceAt)
 				assert.True(t, takeToSquare.isOccupied)
 				// Square where attacker starts
-				assert.Equal(t, newEmpty(), attackerSquare.pieceAt)
+				assert.Equal(t, newEmpty(), attackerSquare.PieceAt)
 				assert.False(t, attackerSquare.isOccupied)
 				// Square where defender starts
-				assert.Equal(t, newEmpty(), defenderSquare.pieceAt)
+				assert.Equal(t, newEmpty(), defenderSquare.PieceAt)
 				assert.False(t, defenderSquare.isOccupied)
 				assert.True(t, game.enPassantSquare == "")
 			}
@@ -399,7 +399,7 @@ func TestUpdate(t *testing.T) {
 		expectedWrongTurnErr    bool
 		expectedInvalidMoveErr  bool
 		expectedPass            bool
-		pieceMoved              piece
+		PieceMoved              Piece
 		expectedEnPassantSquare string
 	}
 
@@ -432,7 +432,7 @@ func TestUpdate(t *testing.T) {
 			expectedPass:           false,
 		},
 		{
-			name:                   "white tries to caputre same color piece",
+			name:                   "white tries to caputre same color Piece",
 			startingFEN:            "rnbqkbnr/ppp3pp/3p1p2/4P3/5P2/8/PPP1P1PP/RNBQKBNR w KQkq - 0 1",
 			moveToTest:             "f4-e5",
 			expectedEmptySquareErr: false,
@@ -501,7 +501,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr:  false,
 			expectedWrongTurnErr:    false,
 			expectedInvalidMoveErr:  false,
-			pieceMoved:              newPawn(white),
+			PieceMoved:              newPawn(white),
 			expectedPass:            true,
 			expectedEnPassantSquare: "",
 		},
@@ -512,7 +512,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr:  false,
 			expectedWrongTurnErr:    false,
 			expectedInvalidMoveErr:  false,
-			pieceMoved:              newPawn(white),
+			PieceMoved:              newPawn(white),
 			expectedPass:            true,
 			expectedEnPassantSquare: "",
 		},
@@ -523,7 +523,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr:  false,
 			expectedWrongTurnErr:    false,
 			expectedInvalidMoveErr:  false,
-			pieceMoved:              newPawn(black),
+			PieceMoved:              newPawn(black),
 			expectedPass:            true,
 			expectedEnPassantSquare: "",
 		},
@@ -534,7 +534,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr:  false,
 			expectedWrongTurnErr:    false,
 			expectedInvalidMoveErr:  false,
-			pieceMoved:              newPawn(white),
+			PieceMoved:              newPawn(white),
 			expectedPass:            true,
 			expectedEnPassantSquare: "a3",
 		},
@@ -545,28 +545,28 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr:  false,
 			expectedWrongTurnErr:    false,
 			expectedInvalidMoveErr:  false,
-			pieceMoved:              newPawn(black),
+			PieceMoved:              newPawn(black),
 			expectedPass:            true,
 			expectedEnPassantSquare: "e6",
 		},
 		{
-			name:                   "invalid two Square move from white, piece in the middle",
+			name:                   "invalid two Square move from white, Piece in the middle",
 			startingFEN:            "rnbqkbnr/ppp1pppp/8/8/5P2/2Pp4/PP1PP1PP/RNBQKBNR w KQkq - 0 1",
 			moveToTest:             "d2-d4",
 			expectedEmptySquareErr: false,
 			expectedWrongTurnErr:   false,
 			expectedInvalidMoveErr: true,
-			pieceMoved:             newPawn(white),
+			PieceMoved:             newPawn(white),
 			expectedPass:           false,
 		},
 		{
-			name:                   "invalid two Square move from white, piece at the end",
+			name:                   "invalid two Square move from white, Piece at the end",
 			startingFEN:            "rnbqkbnr/pppp1ppp/8/3P4/4p3/8/PPP1PPPP/RNBQKBNR w KQkq - 0 1",
 			moveToTest:             "e2-e4",
 			expectedEmptySquareErr: false,
 			expectedWrongTurnErr:   false,
 			expectedInvalidMoveErr: true,
-			pieceMoved:             newPawn(white),
+			PieceMoved:             newPawn(white),
 			expectedPass:           false,
 		},
 		{
@@ -576,7 +576,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr: false,
 			expectedWrongTurnErr:   false,
 			expectedInvalidMoveErr: true,
-			pieceMoved:             newPawn(black),
+			PieceMoved:             newPawn(black),
 			expectedPass:           false,
 		},
 		{
@@ -586,7 +586,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr: false,
 			expectedWrongTurnErr:   false,
 			expectedInvalidMoveErr: true,
-			pieceMoved:             newPawn(white),
+			PieceMoved:             newPawn(white),
 			expectedPass:           false,
 		},
 		{
@@ -596,7 +596,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr: false,
 			expectedWrongTurnErr:   false,
 			expectedInvalidMoveErr: true,
-			pieceMoved:             newPawn(white),
+			PieceMoved:             newPawn(white),
 			expectedPass:           false,
 		},
 		{
@@ -606,7 +606,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr: false,
 			expectedWrongTurnErr:   false,
 			expectedInvalidMoveErr: true,
-			pieceMoved:             newPawn(white),
+			PieceMoved:             newPawn(white),
 			expectedPass:           false,
 		},
 		{
@@ -616,7 +616,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr: false,
 			expectedWrongTurnErr:   false,
 			expectedInvalidMoveErr: true,
-			pieceMoved:             newPawn(white),
+			PieceMoved:             newPawn(white),
 			expectedPass:           false,
 		},
 		{
@@ -626,7 +626,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr:  false,
 			expectedWrongTurnErr:    false,
 			expectedInvalidMoveErr:  false,
-			pieceMoved:              newPawn(white),
+			PieceMoved:              newPawn(white),
 			expectedPass:            true,
 			expectedEnPassantSquare: "",
 		},
@@ -637,7 +637,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr: false,
 			expectedWrongTurnErr:   false,
 			expectedInvalidMoveErr: true,
-			pieceMoved:             newPawn(white),
+			PieceMoved:             newPawn(white),
 			expectedPass:           false,
 		},
 		{
@@ -647,7 +647,7 @@ func TestUpdate(t *testing.T) {
 			expectedEmptySquareErr: false,
 			expectedWrongTurnErr:   false,
 			expectedInvalidMoveErr: true,
-			pieceMoved:             newPawn(black),
+			PieceMoved:             newPawn(black),
 			expectedPass:           false,
 		},
 	}
@@ -670,14 +670,14 @@ func TestUpdate(t *testing.T) {
 				startingCoords := gameToUpdate.Board.coords[moveParts[0]]
 				endingCoords := gameToUpdate.Board.coords[moveParts[1]]
 
-				// piece is at ending
-				assert.Equal(t, gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col].pieceAt, tc.pieceMoved, "piece moved not at ending coords")
+				// Piece is at ending
+				assert.Equal(t, gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col].PieceAt, tc.PieceMoved, "Piece moved not at ending coords")
 				assert.True(t, gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col].isOccupied, "ending coords are empty")
 				// starting Square is empty
-				assert.Equal(t, gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col].pieceAt, newEmpty(), "starting Square is not empty")
+				assert.Equal(t, gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col].PieceAt, newEmpty(), "starting Square is not empty")
 				assert.False(t, gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col].isOccupied, "starting Square is occupied")
 				// turn changed
-				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didnt change")
+				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didnt change")
 				// chech enPassant Square
 				assert.Equal(t, tc.expectedEnPassantSquare, gameToUpdate.enPassantSquare, "expected different enpassant Square")
 
@@ -777,7 +777,7 @@ func TestKnightUpdateGame(t *testing.T) {
 		startingFEN string
 		move        string
 		expectedErr expectedErr
-		pieceMoved  piece
+		PieceMoved  Piece
 	}
 
 	testCases := []testCase{
@@ -786,119 +786,119 @@ func TestKnightUpdateGame(t *testing.T) {
 			move:        "b1-d2",
 			startingFEN: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "black knight opening move, valid",
 			move:        "g8-f6",
 			startingFEN: "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newKnight(black),
+			PieceMoved:  newKnight(black),
 		},
 		{
 			name:        "white knight takes pawn at d5, valid",
 			move:        "c3-d5",
 			startingFEN: "rnbqkb1r/ppp1pppp/5n2/3p4/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq d6 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "invalid turn",
 			move:        "c3-d5",
 			startingFEN: "r1bqkb1r/ppppppp1/2n2n2/7p/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidTurn},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "wrong formatted move",
 			move:        "f3e4",
 			startingFEN: "rnbqkbnr/ppp2ppp/8/3pp3/8/2N2N2/PPPPPPPP/R1BQKB1R w KQkq e6 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "black knight takes pawn at d4",
 			move:        "c6-d4",
 			startingFEN: "r1bqkbnr/pppppppp/2n5/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newKnight(black),
+			PieceMoved:  newKnight(black),
 		},
 		{
 			name:        "white knight takes pawn at f3",
 			move:        "e5-f3",
 			startingFEN: "rnbqkbnr/pppp2pp/8/4N3/8/2N1Pp2/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "white knight has no moves",
 			move:        "f3-d2",
 			startingFEN: "5b1r/prqkppp1/b1np1n1p/4B1P1/3P3N/1P3N2/P2KPP1P/R4BR1 w - - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "black knight at edege of Board",
 			move:        "a1-b3",
 			startingFEN: "r1bqkbnr/pppppppp/8/3P4/8/1P3N2/P2QPPPP/nNB1KB1R b Kkq - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newKnight(black),
+			PieceMoved:  newKnight(black),
 		},
 		{
 			name:        "black knight takes at h1",
 			move:        "f2-h1",
 			startingFEN: "rnbqkb1r/pppppppp/8/8/4P3/2N2N2/PPPPBnPP/R1BQK2R b KQkq - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newKnight(black),
+			PieceMoved:  newKnight(black),
 		},
 		{
 			name:        "white knight takes at h8",
 			move:        "f7-h8",
 			startingFEN: "r1q1kbnr/pppb1Npp/2np4/4p2Q/4P3/8/PPPP1PPP/RNB1KB1R w KQkq - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "white knight surrounded",
 			move:        "d5-c3",
 			startingFEN: "rnb4r/p1k1pp2/1p3np1/2pN4/1q3b2/1Pp1p2P/P1PPPPP1/R1BQKBNR w KQ - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "black knight surrounded",
 			move:        "e4-g3",
 			startingFEN: "rnbqkb1r/pppppppp/3Q1P2/2B3N1/1P2n3/2P3N1/P2PPP1P/R3KB1R b KQkq - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newKnight(black),
+			PieceMoved:  newKnight(black),
 		},
 		{
-			name:        "white knight surrounded by own pieces",
+			name:        "white knight surrounded by own Pieces",
 			move:        "d3-b4",
 			startingFEN: "rnbqkbnr/pppppp2/6pp/2P1P3/1Q3N2/3N4/PP1P1PPP/1RB1KB1R w Kkq - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "invalid white starting move",
 			move:        "g1-g3",
 			startingFEN: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "white knight pinned on the file",
 			move:        "e2-c3",
 			startingFEN: "4k3/4r3/8/8/8/8/4N3/4K3 w - - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 		{
 			name:        "white knight move doesnt resolve check",
 			move:        "h1-g3",
 			startingFEN: "4k3/8/8/8/8/8/8/r3K2N w - - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newKnight(white),
+			PieceMoved:  newKnight(white),
 		},
 	}
 
@@ -927,13 +927,13 @@ func TestKnightUpdateGame(t *testing.T) {
 				// knight is at ending coords
 				endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
-				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the knight moved")
+				assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the knight moved")
 				// starting Square is empty
 				startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
 				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
-				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
+				assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 				// turn changed
-				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
 				// knight moves always clear enpassant Square
 				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -952,7 +952,7 @@ func TestKnightTriesEnPassant(t *testing.T) {
 		name        string
 		startingFEN string
 		move        string
-		pieceMoved  piece
+		PieceMoved  Piece
 	}
 
 	testCases := []testCase{
@@ -960,7 +960,7 @@ func TestKnightTriesEnPassant(t *testing.T) {
 			name:        "black knight tries capturing enpassant Square at b3, invalid",
 			move:        "d4-b3",
 			startingFEN: "r1bqkb1r/pppppppp/5n2/8/1PPn4/2N2N2/P2PPPPP/R1BQKB1R b KQkq b3 0 1",
-			pieceMoved:  newKnight(black),
+			PieceMoved:  newKnight(black),
 		},
 	}
 
@@ -978,13 +978,13 @@ func TestKnightTriesEnPassant(t *testing.T) {
 			// knight is at ending coords
 			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 			assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
-			assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the knight moved")
+			assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the knight moved")
 			// starting Square is empty
 			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
 			assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
-			assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
+			assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 			// turn changed
-			assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+			assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
 			// knight moves always clear enpassant Square
 			assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -992,7 +992,7 @@ func TestKnightTriesEnPassant(t *testing.T) {
 			pawnSquareCoords := gameToUpdate.Board.coords["b4"]
 			pawnSquare := gameToUpdate.Board.Squares[pawnSquareCoords.row][pawnSquareCoords.col]
 			assert.True(t, pawnSquare.isOccupied, "expected pawn Square to be occupied")
-			assert.Equal(t, newPawn(white), pawnSquare.pieceAt, "expeted pawn Square to contain a pawn")
+			assert.Equal(t, newPawn(white), pawnSquare.PieceAt, "expeted pawn Square to contain a pawn")
 		})
 	}
 }
@@ -1149,7 +1149,7 @@ func TestBishopUpdateGame(t *testing.T) {
 		startingFEN string
 		move        string
 		expectedErr expectedErr
-		pieceMoved  piece
+		PieceMoved  Piece
 	}
 
 	testCases := []testCase{
@@ -1158,77 +1158,77 @@ func TestBishopUpdateGame(t *testing.T) {
 			move:        "c1-f4",
 			startingFEN: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newBishop(white),
+			PieceMoved:  newBishop(white),
 		},
 		{
 			name:        "invalid white bishop move, Square is occupied by ally",
 			move:        "c3-b2",
 			startingFEN: "3K4/8/3b1N2/8/8/2B5/1P6/3k4 w - - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newBishop(white),
+			PieceMoved:  newBishop(white),
 		},
 		{
 			name:        "invalid white bishop move, illegal move",
 			move:        "c1-d3",
 			startingFEN: "rnbqkbnr/pppp1ppp/4p3/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newBishop(white),
+			PieceMoved:  newBishop(white),
 		},
 		{
 			name:        "valid white bishop move, takes at f6",
 			move:        "c3-f6",
 			startingFEN: "3k4/8/5n2/8/8/2B5/8/3K4 w - - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newBishop(white),
+			PieceMoved:  newBishop(white),
 		},
 		{
 			name:        "invalid black bishop move, no Squares available",
 			move:        "f8-b4",
 			startingFEN: "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newBishop(black),
+			PieceMoved:  newBishop(black),
 		},
 		{
 			name:        "invalid black bishop move, Square is occuppied by ally",
 			move:        "e8-a4",
 			startingFEN: "4b2k/8/8/8/n7/4B3/8/2K5 b - - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newBishop(black),
+			PieceMoved:  newBishop(black),
 		},
 		{
 			name:        "invalid black bishop move, illegal move",
 			move:        "e6-d4",
 			startingFEN: "rn1qkb1r/ppp1pp1p/4bn2/3p2p1/8/1PP2N1P/PB1PPPP1/RN1QKB1R b KQkq - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newBishop(black),
+			PieceMoved:  newBishop(black),
 		},
 		{
 			name:        "valid black bishop move, takes at a1",
 			move:        "g7-a1",
 			startingFEN: "rnbqk1nr/ppppppbp/6p1/8/8/1P3N1P/P1PPPPP1/RNBQKB1R b KQkq - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newBishop(black),
+			PieceMoved:  newBishop(black),
 		},
 		{
 			name:        "white bishop pinned, leaves the pin diagonal",
 			move:        "d2-e3",
 			startingFEN: "4k3/8/8/b7/8/8/3B4/4K3 w - - 0 1",
 			expectedErr: expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:  newBishop(white),
+			PieceMoved:  newBishop(white),
 		},
 		{
 			name:        "white bishop pinned, moves along the pin diagonal",
 			move:        "d2-c3",
 			startingFEN: "4k3/8/8/b7/8/8/3B4/4K3 w - - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newBishop(white),
+			PieceMoved:  newBishop(white),
 		},
 		{
 			name:        "white bishop pinned, captures the pinning bishop",
 			move:        "d2-a5",
 			startingFEN: "4k3/8/8/b7/8/8/3B4/4K3 w - - 0 1",
 			expectedErr: expectedErr{expected: false},
-			pieceMoved:  newBishop(white),
+			PieceMoved:  newBishop(white),
 		},
 	}
 
@@ -1249,8 +1249,8 @@ func TestBishopUpdateGame(t *testing.T) {
 			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
 			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
-			assert.IsType(t, &bishop{}, startingSquare.pieceAt, "expected a bishop at starting Square, before moving")
-			assert.Equal(t, tc.pieceMoved.getPieceColor(), startingSquare.pieceAt.getPieceColor())
+			assert.IsType(t, &bishop{}, startingSquare.PieceAt, "expected a bishop at starting Square, before moving")
+			assert.Equal(t, tc.PieceMoved.getPieceColor(), startingSquare.PieceAt.getPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
 			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
@@ -1266,12 +1266,12 @@ func TestBishopUpdateGame(t *testing.T) {
 				assert.NoError(t, err, "expected a nil error")
 				// knight is at ending coords
 				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
-				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the bishop moved")
+				assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the bishop moved")
 				// starting Square is empty
 				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
-				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
+				assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 				// turn changed
-				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
 				// bishop moves always clear enpassant Square
 				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -1397,7 +1397,7 @@ func TestGetAvailableMovesRook(t *testing.T) {
 			startingCoords := game.Board.coords[tc.startingSquare]
 			r := game.getPieceAtCoords(startingCoords)
 
-			assert.IsType(t, &rook{}, r, "expected a rook as piece in starting Square")
+			assert.IsType(t, &rook{}, r, "expected a rook as Piece in starting Square")
 			gotMoves := r.getAvailableMoves(startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedMoves, gotMoves, "expected different moves")
@@ -1416,7 +1416,7 @@ func TestRookUpdateGame(t *testing.T) {
 		startingFEN                 string
 		move                        string
 		expectedErr                 expectedErr
-		pieceMoved                  piece
+		PieceMoved                  Piece
 		expectedWhiteCastlingRights castlingRights
 		expectedBlackCastlingRights castlingRights
 	}
@@ -1427,7 +1427,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "2b5/8/4k3/8/p1R3n1/2r5/8/1K6 w - - 0 1",
 			move:                        "c4-g4",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(white),
+			PieceMoved:                  newRook(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1436,7 +1436,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "2b5/8/4k3/8/p1R3n1/2r5/8/1K6 w - - 0 1",
 			move:                        "c4-a4",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(white),
+			PieceMoved:                  newRook(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1445,7 +1445,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "2b5/8/4k3/8/p1R3n1/2r5/8/1K6 w - - 0 1",
 			move:                        "c4-c8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(white),
+			PieceMoved:                  newRook(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1454,7 +1454,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "2b5/8/4k3/8/p1R3n1/2r5/8/1K6 w - - 0 1",
 			move:                        "c4-c3",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(white),
+			PieceMoved:                  newRook(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1463,7 +1463,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "2P4k/Q1r4N/8/8/8/8/2P5/K7 b - - 0 1",
 			move:                        "c7-h7",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(black),
+			PieceMoved:                  newRook(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1472,7 +1472,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "2P4k/Q1r4N/8/8/8/8/2P5/K7 b - - 0 1",
 			move:                        "c7-a7",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(black),
+			PieceMoved:                  newRook(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1481,7 +1481,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "2P4k/Q1r4N/8/8/8/8/2P5/K7 b - - 0 1",
 			move:                        "c7-c8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(black),
+			PieceMoved:                  newRook(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1490,7 +1490,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "2P4k/Q1r4N/8/8/8/8/2P5/K7 b - - 0 1",
 			move:                        "c7-c2",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(black),
+			PieceMoved:                  newRook(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1499,16 +1499,16 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "8/8/4k3/2n5/8/3R4/1K6/8 w - - 0 1",
 			move:                        "d3-c5",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newRook(white),
+			PieceMoved:                  newRook(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
 		{
-			name:                        "black rook, tries to jump over piece",
+			name:                        "black rook, tries to jump over Piece",
 			startingFEN:                 "8/8/4k3/2n3r1/8/3R2B1/1K6/8 b - - 0 1",
 			move:                        "g5-g2",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newRook(black),
+			PieceMoved:                  newRook(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1517,7 +1517,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "r1bqkbnr/pppp3p/2n1ppp1/8/1P1P4/4P3/P1PN1PPP/R1BQKBNR w KQkq - 0 1",
 			move:                        "a1-b1",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(white),
+			PieceMoved:                  newRook(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -1526,7 +1526,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "r1bqkb1r/ppppn3/2n1ppp1/7p/1P1P4/4PN1P/P1PNBPP1/1RBQK2R b Kkq - 0 1",
 			move:                        "h8-g8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(black),
+			PieceMoved:                  newRook(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: true},
 		},
@@ -1535,7 +1535,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "rnbqkbnr/pppp1ppp/8/4p3/8/7P/PPPPPPP1/RNBQKBNR w KQkq e6 0 2",
 			move:                        "h1-h2",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(white),
+			PieceMoved:                  newRook(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -1544,7 +1544,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "8/3r4/8/8/3R1q2/3K4/8/k7 w - - 0 1",
 			move:                        "d4-f4",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newRook(white),
+			PieceMoved:                  newRook(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -1553,7 +1553,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/4r3/8/8/8/8/8/4RK2 b - - 0 1",
 			move:                        "e7-d7",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newRook(black),
+			PieceMoved:                  newRook(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1562,7 +1562,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/4r3/8/8/8/8/8/4RK2 b - - 0 1",
 			move:                        "e7-e4",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(black),
+			PieceMoved:                  newRook(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1571,7 +1571,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/4r3/8/8/8/8/8/4RK2 b - - 0 1",
 			move:                        "e7-e1",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(black),
+			PieceMoved:                  newRook(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1580,7 +1580,7 @@ func TestRookUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k3/8/8/8/8/8/8/4K3 b q - 0 1",
 			move:                        "a8-a5",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newRook(black),
+			PieceMoved:                  newRook(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1603,8 +1603,8 @@ func TestRookUpdateGame(t *testing.T) {
 			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
 			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
-			assert.IsType(t, &rook{}, startingSquare.pieceAt, "expected a rook at starting Square, before moving")
-			assert.Equal(t, tc.pieceMoved.getPieceColor(), startingSquare.pieceAt.getPieceColor())
+			assert.IsType(t, &rook{}, startingSquare.PieceAt, "expected a rook at starting Square, before moving")
+			assert.Equal(t, tc.PieceMoved.getPieceColor(), startingSquare.PieceAt.getPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
 			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
@@ -1620,12 +1620,12 @@ func TestRookUpdateGame(t *testing.T) {
 				assert.NoError(t, err, "expected a nil error")
 				// knight is at ending coords
 				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
-				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the rook moved")
+				assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the rook moved")
 				// starting Square is empty
 				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
-				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
+				assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 				// turn changed
-				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
 				// rook moves always clear enpassant Square
 				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -1813,7 +1813,7 @@ func TestGetAvailableMovesQueen(t *testing.T) {
 			startingCoords := game.Board.coords[tc.startingSquare]
 			q := game.getPieceAtCoords(startingCoords)
 
-			assert.IsType(t, &queen{}, q, "expected a queen as piece in starting Square")
+			assert.IsType(t, &queen{}, q, "expected a queen as Piece in starting Square")
 			gotMoves := q.getAvailableMoves(startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedMoves, gotMoves, "expected different moves")
@@ -1832,7 +1832,7 @@ func TestQueenUpdateGame(t *testing.T) {
 		startingFEN                 string
 		move                        string
 		expectedErr                 expectedErr
-		pieceMoved                  piece
+		PieceMoved                  Piece
 		expectedWhiteCastlingRights castlingRights
 		expectedBlackCastlingRights castlingRights
 	}
@@ -1843,7 +1843,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "8/2k5/8/8/3Q2n1/8/8/1K6 w - - 0 1",
 			move:                        "d4-g4",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1852,7 +1852,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "8/2k5/8/8/3Q2n1/3r4/8/1K6 w - - 0 1",
 			move:                        "d4-d3",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1861,7 +1861,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "8/2k5/8/8/1p1Q2n1/3r4/8/1K6 w - - 0 1",
 			move:                        "d4-b4",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1870,7 +1870,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3b4/1k6/8/8/1p1Q2n1/3r4/8/1K6 w - - 0 1",
 			move:                        "d4-d8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1879,7 +1879,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3b3r/1k6/8/8/1p1Q2n1/3r4/8/1K6 w - - 0 1",
 			move:                        "d4-h8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1888,7 +1888,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3b3r/qk6/8/8/1p1Q2n1/3r4/8/1K6 w - - 0 1",
 			move:                        "d4-a7",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1897,7 +1897,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3b3r/qk6/8/8/1p1Q2n1/2pr4/8/1K6 w - - 0 1",
 			move:                        "d4-c3",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1906,7 +1906,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3b3r/qk6/8/8/1p1Q2n1/2pr4/8/1K4n1 w - - 0 1",
 			move:                        "d4-g1",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1915,7 +1915,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3b3r/qk6/8/8/1p1Q2n1/2pr4/8/1K4n1 w - - 0 1",
 			move:                        "d4-f5",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1924,7 +1924,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3BQ2R/1k6/8/8/1P1q2N1/2PN4/8/1K4N1 b - - 0 1",
 			move:                        "d4-g4",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1933,7 +1933,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3B1Q1R/1k6/8/8/1P1q2N1/2PN4/8/1K4N1 b - - 0 1",
 			move:                        "d4-d8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1942,7 +1942,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3B1Q1R/1k6/8/8/1P1q2N1/2PN4/8/1K4N1 b - - 0 1",
 			move:                        "d4-b4",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1951,7 +1951,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3B1Q1R/1k6/8/8/1P1q2N1/2PN4/8/1K4N1 b - - 0 1",
 			move:                        "d4-d3",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1960,7 +1960,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3B1Q1R/1k6/8/8/1P1q2N1/2PN4/8/1K4N1 b - - 0 1",
 			move:                        "d4-h8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1969,7 +1969,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3B1Q1R/1k6/8/8/1P1q2N1/2PN4/8/1K4N1 b - - 0 1",
 			move:                        "d4-a7",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1978,7 +1978,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3B1Q1R/1k6/8/8/1P1q2N1/2PN4/8/1K4N1 b - - 0 1",
 			move:                        "d4-c3",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1987,7 +1987,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3B1Q1R/1k6/8/8/1P1q2N1/2PN4/8/1K4N1 b - - 0 1",
 			move:                        "d4-g1",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -1996,16 +1996,16 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "3B1Q1R/1k6/8/8/1P1q2N1/2PN4/8/1K4N1 b - - 0 1",
 			move:                        "d4-b3",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
 		{
-			name:                        "black queen, illegal move, tries to jump over piece",
+			name:                        "black queen, illegal move, tries to jump over Piece",
 			startingFEN:                 "3B3R/Qk6/8/8/1P1q2N1/2PN4/8/1K4N1 b - - 0 1",
 			move:                        "d4-h4",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2014,7 +2014,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "r2qk2r/8/8/8/8/8/8/R2QK2R w KQkq - 0 1",
 			move:                        "d1-d4",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2023,7 +2023,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "r2qk2r/8/8/8/8/8/8/R2QK2R b KQkq - 0 1",
 			move:                        "d8-d5",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2032,7 +2032,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "4k2r/8/8/8/3Q4/8/4K3/8 w k - 0 1",
 			move:                        "d4-h8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2041,7 +2041,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/8/2q5/3P3P/R3K2R b KQkq - 0 1",
 			move:                        "c3-a1",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2050,7 +2050,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/3pP3/8/8/8/3QK3 w - d6 0 1",
 			move:                        "d1-a4",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2059,7 +2059,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/4q3/8/4P3/R3K2R b KQkq - 0 1",
 			move:                        "e4-h1",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2068,7 +2068,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/4p3/8/8/4Q3/8/8/R3K2R w KQkq - 0 1",
 			move:                        "e4-a8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: false},
 		},
@@ -2077,7 +2077,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/3Q4/8/8/R3K2R w KQkq - 0 1",
 			move:                        "d4-h8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(white),
+			PieceMoved:                  newQueen(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: true},
 		},
@@ -2086,7 +2086,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/4q3/8/8/8/8/4RK2 b - - 0 1",
 			move:                        "e6-d5",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2095,7 +2095,7 @@ func TestQueenUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/4q3/8/8/8/8/4RK2 b - - 0 1",
 			move:                        "e6-e2",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newQueen(black),
+			PieceMoved:                  newQueen(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2118,8 +2118,8 @@ func TestQueenUpdateGame(t *testing.T) {
 			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
 			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
-			assert.IsType(t, &queen{}, startingSquare.pieceAt, "expected a queen at starting Square, before moving")
-			assert.Equal(t, tc.pieceMoved.getPieceColor(), startingSquare.pieceAt.getPieceColor())
+			assert.IsType(t, &queen{}, startingSquare.PieceAt, "expected a queen at starting Square, before moving")
+			assert.Equal(t, tc.PieceMoved.getPieceColor(), startingSquare.PieceAt.getPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
 			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
@@ -2135,12 +2135,12 @@ func TestQueenUpdateGame(t *testing.T) {
 				assert.NoError(t, err, "expected a nil error")
 				// knight is at ending coords
 				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
-				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the queen moved")
+				assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the queen moved")
 				// starting Square is empty
 				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
-				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
+				assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 				// turn changed
-				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
 				// queen moves always clear enpassant Square
 				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -2348,7 +2348,7 @@ func TestGetAvailableMovesKing(t *testing.T) {
 			startingCoords := game.Board.coords[tc.startingSquare]
 			k := game.getPieceAtCoords(startingCoords)
 
-			assert.IsType(t, &king{}, k, "expected a king as piece in starting Square")
+			assert.IsType(t, &king{}, k, "expected a king as Piece in starting Square")
 			gotMoves := k.getAvailableMoves(startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedMoves, gotMoves, "expected different moves")
@@ -2367,7 +2367,7 @@ func TestKingUpdateGame(t *testing.T) {
 		startingFEN                 string
 		move                        string
 		expectedErr                 expectedErr
-		pieceMoved                  piece
+		PieceMoved                  Piece
 		expectedWhiteCastlingRights castlingRights
 		expectedBlackCastlingRights castlingRights
 	}
@@ -2378,7 +2378,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
 			move:                        "e1-c1",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2387,7 +2387,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
 			move:                        "e1-g1",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2396,7 +2396,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
 			move:                        "e8-g8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2405,7 +2405,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
 			move:                        "e8-c8",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2414,7 +2414,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "2k5/8/8/8/8/8/r7/3K4 w - - 0 1",
 			move:                        "d1-d2",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2423,7 +2423,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/8/3p4/8/4K3 w - - 0 1",
 			move:                        "e1-e2",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2432,7 +2432,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/8/3p4/8/4K3 w - - 0 1",
 			move:                        "e1-d2",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2441,7 +2441,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/3P4/8/8/8/8/4K3 b - - 0 1",
 			move:                        "e8-e7",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2450,7 +2450,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/3P4/8/8/8/8/4K3 b - - 0 1",
 			move:                        "e8-d7",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2459,7 +2459,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/8/5n2/8/3K4 w - - 0 1",
 			move:                        "d1-e1",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2468,7 +2468,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/8/5n2/8/3K4 w - - 0 1",
 			move:                        "d1-d2",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2477,7 +2477,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/8/5n2/8/3K4 w - - 0 1",
 			move:                        "d1-c1",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2486,7 +2486,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "8/8/8/3k4/8/3K4/8/8 w - - 0 1",
 			move:                        "d3-d4",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2495,7 +2495,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "8/8/8/3k4/8/3K4/8/8 w - - 0 1",
 			move:                        "d3-c2",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2504,7 +2504,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/8/2b5/3r4/4K3 w - - 0 1",
 			move:                        "e1-d2",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2513,7 +2513,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/8/8/6r1/4K2R w K - 0 1",
 			move:                        "e1-g1",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2522,7 +2522,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k2r/6R1/8/8/8/8/8/4K3 b k - 0 1",
 			move:                        "e8-g8",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: false},
 		},
@@ -2531,7 +2531,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/8/8/8/RN2K3 w Q - 0 1",
 			move:                        "e1-c1",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2540,7 +2540,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "rn2k3/8/8/8/8/8/8/4K3 b q - 0 1",
 			move:                        "e8-c8",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: true},
 		},
@@ -2549,7 +2549,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4kb1r/8/8/8/8/8/8/4K3 b k - 0 1",
 			move:                        "e8-g8",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: false},
 		},
@@ -2558,7 +2558,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/3K4/8/8/8 w - - 0 1",
 			move:                        "d4-d5",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2567,7 +2567,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "8/8/8/4k3/8/8/8/4K3 b - - 0 1",
 			move:                        "e5-e6",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2576,7 +2576,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/8/8/3n4/4K3 w - - 0 1",
 			move:                        "e1-d2",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2585,7 +2585,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/3N4/8/8/8/8/8/4K3 b - - 0 1",
 			move:                        "e8-d7",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2594,7 +2594,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "4k3/8/8/8/8/8/8/4K3 b - - 0 1",
 			move:                        "e1-e2",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidTurn},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2603,7 +2603,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
 			move:                        "e1-e2",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2612,7 +2612,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
 			move:                        "e8-e7",
 			expectedErr:                 expectedErr{expected: false},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: false, canQueenSide: false},
 		},
@@ -2621,7 +2621,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/2b5/8/8/R3K2R w KQkq - 0 1",
 			move:                        "e1-g1",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2630,7 +2630,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/6b1/8/8/R3K2R w KQkq - 0 1",
 			move:                        "e1-c1",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(white),
+			PieceMoved:                  newKing(white),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2639,7 +2639,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/8/1B6/8/8/R3K2R b KQkq - 0 1",
 			move:                        "e8-g8",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2648,7 +2648,7 @@ func TestKingUpdateGame(t *testing.T) {
 			startingFEN:                 "r3k2r/8/8/6B1/8/8/8/R3K2R b KQkq - 0 1",
 			move:                        "e8-c8",
 			expectedErr:                 expectedErr{expected: true, errType: ErrInvalidMove},
-			pieceMoved:                  newKing(black),
+			PieceMoved:                  newKing(black),
 			expectedWhiteCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 			expectedBlackCastlingRights: castlingRights{canKingSide: true, canQueenSide: true},
 		},
@@ -2671,8 +2671,8 @@ func TestKingUpdateGame(t *testing.T) {
 			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
 			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
 
-			assert.IsType(t, &king{}, startingSquare.pieceAt, "expected a king at starting Square, before moving")
-			assert.Equal(t, tc.pieceMoved.getPieceColor(), startingSquare.pieceAt.getPieceColor())
+			assert.IsType(t, &king{}, startingSquare.PieceAt, "expected a king at starting Square, before moving")
+			assert.Equal(t, tc.PieceMoved.getPieceColor(), startingSquare.PieceAt.getPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
 			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
@@ -2688,12 +2688,12 @@ func TestKingUpdateGame(t *testing.T) {
 				assert.NoError(t, err, "expected a nil error")
 				// knight is at ending coords
 				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
-				assert.Equal(t, tc.pieceMoved, endingSquare.pieceAt, "expected ending Square to contain the king moved")
+				assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the king moved")
 				// starting Square is empty
 				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
-				assert.Equal(t, newEmpty(), startingSquare.pieceAt, "expected starting Square to be an empty Square")
+				assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 				// turn changed
-				assert.NotEqual(t, tc.pieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
 
 				// king moves always clear enpassant Square
 				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -2724,7 +2724,7 @@ func TestCastlingMovesRook(t *testing.T) {
 		name                        string
 		startingFEN                 string
 		move                        string
-		expectedOccupied            map[string]piece
+		expectedOccupied            map[string]Piece
 		expectedEmpty               []string
 		expectedTurn                color
 		expectedWhiteCastlingRights castlingRights
@@ -2736,7 +2736,7 @@ func TestCastlingMovesRook(t *testing.T) {
 			name:        "white king side castle moves h1 rook to f1",
 			startingFEN: "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
 			move:        "e1-g1",
-			expectedOccupied: map[string]piece{
+			expectedOccupied: map[string]Piece{
 				"g1": newKing(white),
 				"f1": newRook(white),
 				"a1": newRook(white),
@@ -2750,7 +2750,7 @@ func TestCastlingMovesRook(t *testing.T) {
 			name:        "white queen side castle moves a1 rook to d1",
 			startingFEN: "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
 			move:        "e1-c1",
-			expectedOccupied: map[string]piece{
+			expectedOccupied: map[string]Piece{
 				"c1": newKing(white),
 				"d1": newRook(white),
 				"h1": newRook(white),
@@ -2764,7 +2764,7 @@ func TestCastlingMovesRook(t *testing.T) {
 			name:        "black king side castle moves h8 rook to f8",
 			startingFEN: "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
 			move:        "e8-g8",
-			expectedOccupied: map[string]piece{
+			expectedOccupied: map[string]Piece{
 				"g8": newKing(black),
 				"f8": newRook(black),
 				"a8": newRook(black),
@@ -2778,7 +2778,7 @@ func TestCastlingMovesRook(t *testing.T) {
 			name:        "black queen side castle moves a8 rook to d8",
 			startingFEN: "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
 			move:        "e8-c8",
-			expectedOccupied: map[string]piece{
+			expectedOccupied: map[string]Piece{
 				"c8": newKing(black),
 				"d8": newRook(black),
 				"h8": newRook(black),
@@ -2804,7 +2804,7 @@ func TestCastlingMovesRook(t *testing.T) {
 				require.True(t, ok, "Square %s doesn't exist", SquareName)
 				Square := gameToUpdate.Board.Squares[SquareCoords.row][SquareCoords.col]
 				assert.True(t, Square.isOccupied, "expected %s to be occupied", SquareName)
-				assert.Equal(t, expectedPiece, Square.pieceAt, "expected a different piece at %s", SquareName)
+				assert.Equal(t, expectedPiece, Square.PieceAt, "expected a different Piece at %s", SquareName)
 			}
 
 			for _, SquareName := range tc.expectedEmpty {
@@ -2812,7 +2812,7 @@ func TestCastlingMovesRook(t *testing.T) {
 				require.True(t, ok, "Square %s doesn't exist", SquareName)
 				Square := gameToUpdate.Board.Squares[SquareCoords.row][SquareCoords.col]
 				assert.False(t, Square.isOccupied, "expected %s to be empty", SquareName)
-				assert.Equal(t, newEmpty(), Square.pieceAt, "expected an empty Square at %s", SquareName)
+				assert.Equal(t, newEmpty(), Square.PieceAt, "expected an empty Square at %s", SquareName)
 			}
 
 			assert.Equal(t, tc.expectedTurn, gameToUpdate.colorTurn, "turn didn't change")

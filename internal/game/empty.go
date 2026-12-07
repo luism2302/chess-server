@@ -7,14 +7,14 @@ const (
 type empty struct {
 	color     color
 	val       int
-	pieceRune rune
+	PieceRune rune
 }
 
 func newEmpty() *empty {
 	return &empty{
 		color:     noColor,
 		val:       EmptyVal,
-		pieceRune: '\u25AA',
+		PieceRune: '\u25AA',
 	}
 }
 
@@ -31,7 +31,7 @@ func (e *empty) getPieceColor() color {
 }
 
 func (e *empty) getPieceRune() rune {
-	return e.pieceRune
+	return e.PieceRune
 }
 
 func (e *empty) String() string {

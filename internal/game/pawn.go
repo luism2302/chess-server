@@ -11,21 +11,21 @@ const (
 type pawn struct {
 	color     color
 	val       int
-	pieceRune rune
+	PieceRune rune
 }
 
 func newPawn(color color) *pawn {
-	var pieceRune rune
+	var PieceRune rune
 	switch color {
 	case white:
-		pieceRune = '\u2659'
+		PieceRune = '\u2659'
 	case black:
-		pieceRune = '\u265F'
+		PieceRune = '\u265F'
 	}
 	return &pawn{
 		color:     color,
 		val:       PawnVal,
-		pieceRune: pieceRune,
+		PieceRune: PieceRune,
 	}
 }
 
@@ -74,7 +74,7 @@ func (p *pawn) getAvailableMoves(pos coords, game *Game) []coords {
 	if pos.col+horizontalOffset <= 7 {
 		upRightSquare := game.Board.Squares[pos.row+verticalOffset][pos.col+horizontalOffset]
 		upRightCoords := coords{row: pos.row + verticalOffset, col: pos.col + horizontalOffset}
-		if upRightSquare.isOccupied && upRightSquare.pieceAt.getPieceColor() != p.getPieceColor() {
+		if upRightSquare.isOccupied && upRightSquare.PieceAt.getPieceColor() != p.getPieceColor() {
 			moves = append(moves, coords{row: pos.row + verticalOffset, col: pos.col + horizontalOffset})
 		} else if game.enPassantSquare != "" && enPassantCoords == upRightCoords {
 			moves = append(moves, coords{row: pos.row + verticalOffset, col: pos.col + horizontalOffset})
@@ -84,7 +84,7 @@ func (p *pawn) getAvailableMoves(pos coords, game *Game) []coords {
 	if pos.col-horizontalOffset >= 0 {
 		upLeftSquare := game.Board.Squares[pos.row+verticalOffset][pos.col-horizontalOffset]
 		upLeftCoords := coords{row: pos.row + verticalOffset, col: pos.col - horizontalOffset}
-		if upLeftSquare.isOccupied && upLeftSquare.pieceAt.getPieceColor() != p.getPieceColor() {
+		if upLeftSquare.isOccupied && upLeftSquare.PieceAt.getPieceColor() != p.getPieceColor() {
 			moves = append(moves, coords{row: pos.row + verticalOffset, col: pos.col - horizontalOffset})
 		} else if game.enPassantSquare != "" && enPassantCoords == upLeftCoords {
 			moves = append(moves, coords{row: pos.row + verticalOffset, col: pos.col - horizontalOffset})
@@ -105,7 +105,7 @@ func (p *pawn) getPieceColor() color {
 }
 
 func (p *pawn) getPieceRune() rune {
-	return p.pieceRune
+	return p.PieceRune
 }
 
 func (p *pawn) String() string {

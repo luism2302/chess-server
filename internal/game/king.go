@@ -9,22 +9,22 @@ const (
 type king struct {
 	color     color
 	val       int
-	pieceRune rune
+	PieceRune rune
 }
 
 func newKing(color color) *king {
-	var pieceRune rune
+	var PieceRune rune
 	switch color {
 	case white:
-		pieceRune = '\u2654'
+		PieceRune = '\u2654'
 	case black:
-		pieceRune = '\u265A'
+		PieceRune = '\u265A'
 	}
 
 	return &king{
 		color:     color,
 		val:       KingVal,
-		pieceRune: pieceRune,
+		PieceRune: PieceRune,
 	}
 }
 
@@ -40,7 +40,7 @@ func (k *king) getAvailableMoves(pos coords, game *Game) []coords {
 	if pos.row+upOffset >= 0 {
 		targetSquare := game.Board.Squares[pos.row+upOffset][pos.col]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 				moves = append(moves, coords{row: pos.row + upOffset, col: pos.col})
 			}
 		} else {
@@ -52,7 +52,7 @@ func (k *king) getAvailableMoves(pos coords, game *Game) []coords {
 	if pos.row+downOffset <= 7 {
 		targetSquare := game.Board.Squares[pos.row+downOffset][pos.col]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 				moves = append(moves, coords{row: pos.row + downOffset, col: pos.col})
 			}
 		} else {
@@ -64,7 +64,7 @@ func (k *king) getAvailableMoves(pos coords, game *Game) []coords {
 	if pos.col+leftOffset >= 0 {
 		targetSquare := game.Board.Squares[pos.row][pos.col+leftOffset]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 				moves = append(moves, coords{row: pos.row, col: pos.col + leftOffset})
 			}
 		} else {
@@ -76,7 +76,7 @@ func (k *king) getAvailableMoves(pos coords, game *Game) []coords {
 	if pos.col+rightOffset <= 7 {
 		targetSquare := game.Board.Squares[pos.row][pos.col+rightOffset]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 				moves = append(moves, coords{row: pos.row, col: pos.col + rightOffset})
 			}
 		} else {
@@ -88,7 +88,7 @@ func (k *king) getAvailableMoves(pos coords, game *Game) []coords {
 	if pos.col+rightOffset <= 7 && pos.row+upOffset >= 0 {
 		targetSquare := game.Board.Squares[pos.row+upOffset][pos.col+rightOffset]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 				moves = append(moves, coords{row: pos.row + upOffset, col: pos.col + rightOffset})
 			}
 		} else {
@@ -100,7 +100,7 @@ func (k *king) getAvailableMoves(pos coords, game *Game) []coords {
 	if pos.col+rightOffset <= 7 && pos.row+downOffset <= 7 {
 		targetSquare := game.Board.Squares[pos.row+downOffset][pos.col+rightOffset]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 				moves = append(moves, coords{row: pos.row + downOffset, col: pos.col + rightOffset})
 			}
 		} else {
@@ -112,7 +112,7 @@ func (k *king) getAvailableMoves(pos coords, game *Game) []coords {
 	if pos.col+leftOffset >= 0 && pos.row+upOffset >= 0 {
 		targetSquare := game.Board.Squares[pos.row+upOffset][pos.col+leftOffset]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 				moves = append(moves, coords{row: pos.row + upOffset, col: pos.col + leftOffset})
 			}
 		} else {
@@ -124,7 +124,7 @@ func (k *king) getAvailableMoves(pos coords, game *Game) []coords {
 	if pos.col+leftOffset >= 0 && pos.row+downOffset <= 7 {
 		targetSquare := game.Board.Squares[pos.row+downOffset][pos.col+leftOffset]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 				moves = append(moves, coords{row: pos.row + downOffset, col: pos.col + leftOffset})
 			}
 		} else {
@@ -171,7 +171,7 @@ func (k *king) getPieceColor() color {
 }
 
 func (k *king) getPieceRune() rune {
-	return k.pieceRune
+	return k.PieceRune
 }
 
 func (k *king) String() string {

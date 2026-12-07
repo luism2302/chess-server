@@ -9,21 +9,21 @@ const (
 type queen struct {
 	color     color
 	val       int
-	pieceRune rune
+	PieceRune rune
 }
 
 func newQueen(color color) *queen {
-	var pieceRune rune
+	var PieceRune rune
 	switch color {
 	case white:
-		pieceRune = '\u2655'
+		PieceRune = '\u2655'
 	case black:
-		pieceRune = '\u265B'
+		PieceRune = '\u265B'
 	}
 	return &queen{
 		color:     color,
 		val:       QueenVal,
-		pieceRune: pieceRune,
+		PieceRune: PieceRune,
 	}
 }
 
@@ -46,7 +46,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 
 		targetSquare := game.Board.Squares[targetRow][pos.col]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: pos.col})
 			}
 			break
@@ -64,7 +64,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 
 		targetSquare := game.Board.Squares[targetRow][pos.col]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: pos.col})
 			}
 			break
@@ -81,7 +81,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[pos.row][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: pos.row, col: targetCol})
 			}
 			break
@@ -98,7 +98,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[pos.row][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: pos.row, col: targetCol})
 			}
 			break
@@ -115,7 +115,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
 			}
 			break
@@ -133,7 +133,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
 			}
 			break
@@ -151,7 +151,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
 			}
 			break
@@ -169,7 +169,7 @@ func (q *queen) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != q.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != q.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
 			}
 			break
@@ -189,7 +189,7 @@ func (q *queen) getPieceColor() color {
 }
 
 func (q *queen) getPieceRune() rune {
-	return q.pieceRune
+	return q.PieceRune
 }
 
 func (q *queen) String() string {

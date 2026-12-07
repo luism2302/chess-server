@@ -8,7 +8,7 @@ import (
 )
 
 var (
-	ErrInvalidFenPiece = errors.New("invalid fen piece")
+	ErrInvalidFenPiece = errors.New("invalid fen Piece")
 	ErrInvalidFenCode  = errors.New("invalid fen code")
 )
 
@@ -81,34 +81,34 @@ func parseFENRank(rank string) ([]Square, error) {
 		switch {
 		case unicode.IsDigit(ch):
 			val := int(ch - '0')
-			emptySquares := slices.Repeat([]Square{{pieceAt: newEmpty(), isOccupied: false}}, val)
+			emptySquares := slices.Repeat([]Square{{PieceAt: newEmpty(), isOccupied: false}}, val)
 			row = append(row, emptySquares...)
 		case unicode.IsLetter(ch):
 			switch ch {
 			case 'k':
-				row = append(row, Square{pieceAt: newKing(black), isOccupied: true})
+				row = append(row, Square{PieceAt: newKing(black), isOccupied: true})
 			case 'K':
-				row = append(row, Square{pieceAt: newKing(white), isOccupied: true})
+				row = append(row, Square{PieceAt: newKing(white), isOccupied: true})
 			case 'q':
-				row = append(row, Square{pieceAt: newQueen(black), isOccupied: true})
+				row = append(row, Square{PieceAt: newQueen(black), isOccupied: true})
 			case 'Q':
-				row = append(row, Square{pieceAt: newQueen(white), isOccupied: true})
+				row = append(row, Square{PieceAt: newQueen(white), isOccupied: true})
 			case 'r':
-				row = append(row, Square{pieceAt: newRook(black), isOccupied: true})
+				row = append(row, Square{PieceAt: newRook(black), isOccupied: true})
 			case 'R':
-				row = append(row, Square{pieceAt: newRook(white), isOccupied: true})
+				row = append(row, Square{PieceAt: newRook(white), isOccupied: true})
 			case 'b':
-				row = append(row, Square{pieceAt: newBishop(black), isOccupied: true})
+				row = append(row, Square{PieceAt: newBishop(black), isOccupied: true})
 			case 'B':
-				row = append(row, Square{pieceAt: newBishop(white), isOccupied: true})
+				row = append(row, Square{PieceAt: newBishop(white), isOccupied: true})
 			case 'n':
-				row = append(row, Square{pieceAt: newKnight(black), isOccupied: true})
+				row = append(row, Square{PieceAt: newKnight(black), isOccupied: true})
 			case 'N':
-				row = append(row, Square{pieceAt: newKnight(white), isOccupied: true})
+				row = append(row, Square{PieceAt: newKnight(white), isOccupied: true})
 			case 'p':
-				row = append(row, Square{pieceAt: newPawn(black), isOccupied: true})
+				row = append(row, Square{PieceAt: newPawn(black), isOccupied: true})
 			case 'P':
-				row = append(row, Square{pieceAt: newPawn(white), isOccupied: true})
+				row = append(row, Square{PieceAt: newPawn(white), isOccupied: true})
 			default:
 				return []Square{}, ErrInvalidFenPiece
 			}

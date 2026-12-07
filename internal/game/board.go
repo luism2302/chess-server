@@ -12,7 +12,7 @@ type Board struct {
 }
 
 type Square struct {
-	pieceAt    piece
+	PieceAt    Piece
 	isOccupied bool
 }
 
@@ -55,5 +55,5 @@ func initializeCoordsMap() map[string]coords {
 }
 
 func (s Square) String() string {
-	return fmt.Sprintf("Square{pieceAt: %s, isOccupied: %t}", s.pieceAt.String(), s.isOccupied)
+	return fmt.Sprintf("Square{PieceAt: %s, isOccupied: %t}", s.PieceAt.String(), s.isOccupied)
 }

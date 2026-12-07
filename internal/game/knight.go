@@ -9,22 +9,22 @@ const (
 type knight struct {
 	color     color
 	val       int
-	pieceRune rune
+	PieceRune rune
 }
 
 func newKnight(color color) *knight {
-	var pieceRune rune
+	var PieceRune rune
 	switch color {
 	case white:
-		pieceRune = '\u2658'
+		PieceRune = '\u2658'
 	case black:
-		pieceRune = '\u265E'
+		PieceRune = '\u265E'
 	}
 
 	return &knight{
 		color:     color,
 		val:       KnightVal,
-		pieceRune: pieceRune,
+		PieceRune: PieceRune,
 	}
 }
 
@@ -33,56 +33,56 @@ func (k *knight) getAvailableMoves(pos coords, game *Game) []coords {
 	moves := []coords{}
 	if pos.row-2 >= 0 && pos.col-1 >= 0 {
 		targetSquare := game.Board.Squares[pos.row-2][pos.col-1]
-		if !targetSquare.isOccupied || targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+		if !targetSquare.isOccupied || targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 			moves = append(moves, coords{row: pos.row - 2, col: pos.col - 1})
 		}
 	}
 	// two up one right
 	if pos.row-2 >= 0 && pos.col+1 <= 7 {
 		targetSquare := game.Board.Squares[pos.row-2][pos.col+1]
-		if !targetSquare.isOccupied || targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+		if !targetSquare.isOccupied || targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 			moves = append(moves, coords{row: pos.row - 2, col: pos.col + 1})
 		}
 	}
 	// two down one left
 	if pos.row+2 <= 7 && pos.col-1 >= 0 {
 		targetSquare := game.Board.Squares[pos.row+2][pos.col-1]
-		if !targetSquare.isOccupied || targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+		if !targetSquare.isOccupied || targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 			moves = append(moves, coords{row: pos.row + 2, col: pos.col - 1})
 		}
 	}
 	// two down one right
 	if pos.row+2 <= 7 && pos.col+1 <= 7 {
 		targetSquare := game.Board.Squares[pos.row+2][pos.col+1]
-		if !targetSquare.isOccupied || targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+		if !targetSquare.isOccupied || targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 			moves = append(moves, coords{row: pos.row + 2, col: pos.col + 1})
 		}
 	}
 	// one up two left
 	if pos.row-1 >= 0 && pos.col-2 >= 0 {
 		targetSquare := game.Board.Squares[pos.row-1][pos.col-2]
-		if !targetSquare.isOccupied || targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+		if !targetSquare.isOccupied || targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 			moves = append(moves, coords{row: pos.row - 1, col: pos.col - 2})
 		}
 	}
 	// one up two right
 	if pos.row-1 >= 0 && pos.col+2 <= 7 {
 		targetSquare := game.Board.Squares[pos.row-1][pos.col+2]
-		if !targetSquare.isOccupied || targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+		if !targetSquare.isOccupied || targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 			moves = append(moves, coords{row: pos.row - 1, col: pos.col + 2})
 		}
 	}
 	// one down two left
 	if pos.row+1 <= 7 && pos.col-2 >= 0 {
 		targetSquare := game.Board.Squares[pos.row+1][pos.col-2]
-		if !targetSquare.isOccupied || targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+		if !targetSquare.isOccupied || targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 			moves = append(moves, coords{row: pos.row + 1, col: pos.col - 2})
 		}
 	}
 	// one down two right
 	if pos.row+1 <= 7 && pos.col+2 <= 7 {
 		targetSquare := game.Board.Squares[pos.row+1][pos.col+2]
-		if !targetSquare.isOccupied || targetSquare.pieceAt.getPieceColor() != k.getPieceColor() {
+		if !targetSquare.isOccupied || targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
 			moves = append(moves, coords{row: pos.row + 1, col: pos.col + 2})
 		}
 	}
@@ -99,7 +99,7 @@ func (k *knight) getPieceColor() color {
 }
 
 func (k *knight) getPieceRune() rune {
-	return k.pieceRune
+	return k.PieceRune
 }
 
 func (k *knight) String() string {

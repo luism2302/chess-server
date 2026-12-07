@@ -2,23 +2,32 @@ package views
 
 import "github.com/luism2302/chess-server/internal/game"
 
+templ BoardPage(game *game.Game) {
+	@Layout(game) {
+		@Board(game)
+	}
+}
+
 templ Board(game *game.Game) {
-	<table>
+	<div class="grid grid-cols-8 grid-rows-8 gap-0 w-full max-w-[min(90vw,640px)] aspect-square mx-auto">
 		for r, row := range game.Board.Squares {
 			for c, square := range row {
-				if r + c % 2 == 0 {
-					@WhiteSquare(square)
+				if (r + c) % 2 == 0 {
+					@WhiteSquare(square, square.PieceAt)
 				} else {
-					@BlackSquare(square)
+					@BlackSquare(square, square.PieceAt)
 				}
 			}
 		}
-	</table>
+	</div>
 }
 
-templ WhiteSquare(square game.Square) {
-	<td></td>
+templ WhiteSquare(square game.Square, piece game.Piece) {
+	<div class="aspect-square w-full min-w-0 bg-[#F0D9B5]">
+		<div>piece.getPie </div>
+	</div>
 }
 
-templ BlackSquare(square game.Square) {
+templ BlackSquare(square game.Square, piece game.Piece) {
+	<div class="aspect-square w-full min-w-0 bg-[#B58863]"></div>
 }

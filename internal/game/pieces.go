@@ -17,7 +17,7 @@ const (
 	noColor
 )
 
-type piece interface {
+type Piece interface {
 	getAvailableMoves(pos coords, game *Game) []coords
 	getPieceColor() color
 	getPieceVal() int

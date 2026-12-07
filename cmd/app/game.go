@@ -7,7 +7,7 @@ import (
 )
 
 func (app *application) handleRenderBoard(responseWriter http.ResponseWriter, request *http.Request) *customError {
-	err := renderTemplate(responseWriter, request, views.Board(app.game))
+	err := renderTemplate(responseWriter, request, views.BoardPage(app.game), http.StatusOK)
 	if err != nil {
 		return ErrBadRendering
 	}

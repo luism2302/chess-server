@@ -9,21 +9,21 @@ const (
 type rook struct {
 	color     color
 	val       int
-	pieceRune rune
+	PieceRune rune
 }
 
 func newRook(color color) *rook {
-	var pieceRune rune
+	var PieceRune rune
 	switch color {
 	case white:
-		pieceRune = '\u2656'
+		PieceRune = '\u2656'
 	case black:
-		pieceRune = '\u265C'
+		PieceRune = '\u265C'
 	}
 	return &rook{
 		color:     color,
 		val:       RookVal,
-		pieceRune: pieceRune,
+		PieceRune: PieceRune,
 	}
 }
 
@@ -46,7 +46,7 @@ func (r *rook) getAvailableMoves(pos coords, game *Game) []coords {
 
 		targetSquare := game.Board.Squares[targetRow][pos.col]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != r.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != r.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: pos.col})
 			}
 			break
@@ -64,7 +64,7 @@ func (r *rook) getAvailableMoves(pos coords, game *Game) []coords {
 
 		targetSquare := game.Board.Squares[targetRow][pos.col]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != r.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != r.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: pos.col})
 			}
 			break
@@ -81,7 +81,7 @@ func (r *rook) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[pos.row][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != r.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != r.getPieceColor() {
 				moves = append(moves, coords{row: pos.row, col: targetCol})
 			}
 			break
@@ -98,7 +98,7 @@ func (r *rook) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[pos.row][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != r.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != r.getPieceColor() {
 				moves = append(moves, coords{row: pos.row, col: targetCol})
 			}
 			break
@@ -118,7 +118,7 @@ func (r *rook) getPieceColor() color {
 }
 
 func (r *rook) getPieceRune() rune {
-	return r.pieceRune
+	return r.PieceRune
 }
 
 func (r *rook) String() string {

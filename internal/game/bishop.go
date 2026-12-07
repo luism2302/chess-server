@@ -9,22 +9,22 @@ const (
 type bishop struct {
 	color     color
 	val       int
-	pieceRune rune
+	PieceRune rune
 }
 
 func newBishop(color color) *bishop {
-	var pieceRune rune
+	var PieceRune rune
 	switch color {
 	case white:
-		pieceRune = '\u2657'
+		PieceRune = '\u2657'
 	case black:
-		pieceRune = '\u265D'
+		PieceRune = '\u265D'
 	}
 
 	return &bishop{
 		color:     color,
 		val:       BishopVal,
-		pieceRune: pieceRune,
+		PieceRune: PieceRune,
 	}
 }
 
@@ -47,7 +47,7 @@ func (b *bishop) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != b.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != b.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
 			}
 			break
@@ -65,7 +65,7 @@ func (b *bishop) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != b.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != b.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
 			}
 			break
@@ -83,7 +83,7 @@ func (b *bishop) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != b.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != b.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
 			}
 			break
@@ -101,7 +101,7 @@ func (b *bishop) getAvailableMoves(pos coords, game *Game) []coords {
 		}
 		targetSquare := game.Board.Squares[targetRow][targetCol]
 		if targetSquare.isOccupied {
-			if targetSquare.pieceAt.getPieceColor() != b.getPieceColor() {
+			if targetSquare.PieceAt.getPieceColor() != b.getPieceColor() {
 				moves = append(moves, coords{row: targetRow, col: targetCol})
 			}
 			break
@@ -121,7 +121,7 @@ func (b *bishop) getPieceColor() color {
 }
 
 func (b *bishop) getPieceRune() rune {
-	return b.pieceRune
+	return b.PieceRune
 }
 
 func (b *bishop) String() string {
