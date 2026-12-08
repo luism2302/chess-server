@@ -28,132 +28,132 @@ func newKing(color color) *king {
 	}
 }
 
-func (k *king) getAvailableMoves(pos coords, game *Game) []coords {
+func (k *king) GetAvailableMoves(pos Coords, game *Game) []Coords {
 	upOffset := -1
 	downOffset := 1
 	leftOffset := -1
 	rightOffset := 1
 
-	moves := []coords{}
+	moves := []Coords{}
 
 	// up
-	if pos.row+upOffset >= 0 {
-		targetSquare := game.Board.Squares[pos.row+upOffset][pos.col]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
-				moves = append(moves, coords{row: pos.row + upOffset, col: pos.col})
+	if pos.Row+upOffset >= 0 {
+		targetSquare := game.Board.Squares[pos.Row+upOffset][pos.Col]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != k.GetPieceColor() {
+				moves = append(moves, Coords{Row: pos.Row + upOffset, Col: pos.Col})
 			}
 		} else {
-			moves = append(moves, coords{row: pos.row + upOffset, col: pos.col})
+			moves = append(moves, Coords{Row: pos.Row + upOffset, Col: pos.Col})
 		}
 	}
 
 	// down
-	if pos.row+downOffset <= 7 {
-		targetSquare := game.Board.Squares[pos.row+downOffset][pos.col]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
-				moves = append(moves, coords{row: pos.row + downOffset, col: pos.col})
+	if pos.Row+downOffset <= 7 {
+		targetSquare := game.Board.Squares[pos.Row+downOffset][pos.Col]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != k.GetPieceColor() {
+				moves = append(moves, Coords{Row: pos.Row + downOffset, Col: pos.Col})
 			}
 		} else {
-			moves = append(moves, coords{row: pos.row + downOffset, col: pos.col})
+			moves = append(moves, Coords{Row: pos.Row + downOffset, Col: pos.Col})
 		}
 	}
 
 	// left
-	if pos.col+leftOffset >= 0 {
-		targetSquare := game.Board.Squares[pos.row][pos.col+leftOffset]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
-				moves = append(moves, coords{row: pos.row, col: pos.col + leftOffset})
+	if pos.Col+leftOffset >= 0 {
+		targetSquare := game.Board.Squares[pos.Row][pos.Col+leftOffset]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != k.GetPieceColor() {
+				moves = append(moves, Coords{Row: pos.Row, Col: pos.Col + leftOffset})
 			}
 		} else {
-			moves = append(moves, coords{row: pos.row, col: pos.col + leftOffset})
+			moves = append(moves, Coords{Row: pos.Row, Col: pos.Col + leftOffset})
 		}
 	}
 
 	// right
-	if pos.col+rightOffset <= 7 {
-		targetSquare := game.Board.Squares[pos.row][pos.col+rightOffset]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
-				moves = append(moves, coords{row: pos.row, col: pos.col + rightOffset})
+	if pos.Col+rightOffset <= 7 {
+		targetSquare := game.Board.Squares[pos.Row][pos.Col+rightOffset]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != k.GetPieceColor() {
+				moves = append(moves, Coords{Row: pos.Row, Col: pos.Col + rightOffset})
 			}
 		} else {
-			moves = append(moves, coords{row: pos.row, col: pos.col + rightOffset})
+			moves = append(moves, Coords{Row: pos.Row, Col: pos.Col + rightOffset})
 		}
 	}
 
 	// upRight diag
-	if pos.col+rightOffset <= 7 && pos.row+upOffset >= 0 {
-		targetSquare := game.Board.Squares[pos.row+upOffset][pos.col+rightOffset]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
-				moves = append(moves, coords{row: pos.row + upOffset, col: pos.col + rightOffset})
+	if pos.Col+rightOffset <= 7 && pos.Row+upOffset >= 0 {
+		targetSquare := game.Board.Squares[pos.Row+upOffset][pos.Col+rightOffset]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != k.GetPieceColor() {
+				moves = append(moves, Coords{Row: pos.Row + upOffset, Col: pos.Col + rightOffset})
 			}
 		} else {
-			moves = append(moves, coords{row: pos.row + upOffset, col: pos.col + rightOffset})
+			moves = append(moves, Coords{Row: pos.Row + upOffset, Col: pos.Col + rightOffset})
 		}
 	}
 
 	// downRight diag
-	if pos.col+rightOffset <= 7 && pos.row+downOffset <= 7 {
-		targetSquare := game.Board.Squares[pos.row+downOffset][pos.col+rightOffset]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
-				moves = append(moves, coords{row: pos.row + downOffset, col: pos.col + rightOffset})
+	if pos.Col+rightOffset <= 7 && pos.Row+downOffset <= 7 {
+		targetSquare := game.Board.Squares[pos.Row+downOffset][pos.Col+rightOffset]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != k.GetPieceColor() {
+				moves = append(moves, Coords{Row: pos.Row + downOffset, Col: pos.Col + rightOffset})
 			}
 		} else {
-			moves = append(moves, coords{row: pos.row + downOffset, col: pos.col + rightOffset})
+			moves = append(moves, Coords{Row: pos.Row + downOffset, Col: pos.Col + rightOffset})
 		}
 	}
 
 	// upLeft diag
-	if pos.col+leftOffset >= 0 && pos.row+upOffset >= 0 {
-		targetSquare := game.Board.Squares[pos.row+upOffset][pos.col+leftOffset]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
-				moves = append(moves, coords{row: pos.row + upOffset, col: pos.col + leftOffset})
+	if pos.Col+leftOffset >= 0 && pos.Row+upOffset >= 0 {
+		targetSquare := game.Board.Squares[pos.Row+upOffset][pos.Col+leftOffset]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != k.GetPieceColor() {
+				moves = append(moves, Coords{Row: pos.Row + upOffset, Col: pos.Col + leftOffset})
 			}
 		} else {
-			moves = append(moves, coords{row: pos.row + upOffset, col: pos.col + leftOffset})
+			moves = append(moves, Coords{Row: pos.Row + upOffset, Col: pos.Col + leftOffset})
 		}
 	}
 
 	// downLeft diag
-	if pos.col+leftOffset >= 0 && pos.row+downOffset <= 7 {
-		targetSquare := game.Board.Squares[pos.row+downOffset][pos.col+leftOffset]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != k.getPieceColor() {
-				moves = append(moves, coords{row: pos.row + downOffset, col: pos.col + leftOffset})
+	if pos.Col+leftOffset >= 0 && pos.Row+downOffset <= 7 {
+		targetSquare := game.Board.Squares[pos.Row+downOffset][pos.Col+leftOffset]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != k.GetPieceColor() {
+				moves = append(moves, Coords{Row: pos.Row + downOffset, Col: pos.Col + leftOffset})
 			}
 		} else {
-			moves = append(moves, coords{row: pos.row + downOffset, col: pos.col + leftOffset})
+			moves = append(moves, Coords{Row: pos.Row + downOffset, Col: pos.Col + leftOffset})
 		}
 	}
 
 	// castling
-	switch k.getPieceColor() {
+	switch k.GetPieceColor() {
 	case white:
 		if game.whiteCastlingRights.canQueenSide {
-			if pos.col+2*leftOffset >= 0 && !game.Board.Squares[pos.row][pos.col+leftOffset].isOccupied && !game.Board.Squares[pos.row][pos.col+2*leftOffset].isOccupied && !game.Board.Squares[pos.row][pos.col+3*leftOffset].isOccupied {
-				moves = append(moves, coords{row: 7, col: 2})
+			if pos.Col+2*leftOffset >= 0 && !game.Board.Squares[pos.Row][pos.Col+leftOffset].IsOccupied && !game.Board.Squares[pos.Row][pos.Col+2*leftOffset].IsOccupied && !game.Board.Squares[pos.Row][pos.Col+3*leftOffset].IsOccupied {
+				moves = append(moves, Coords{Row: 7, Col: 2})
 			}
 		}
 		if game.whiteCastlingRights.canKingSide {
-			if pos.col+2*rightOffset >= 0 && !game.Board.Squares[pos.row][pos.col+rightOffset].isOccupied && !game.Board.Squares[pos.row][pos.col+2*rightOffset].isOccupied {
-				moves = append(moves, coords{row: 7, col: 6})
+			if pos.Col+2*rightOffset >= 0 && !game.Board.Squares[pos.Row][pos.Col+rightOffset].IsOccupied && !game.Board.Squares[pos.Row][pos.Col+2*rightOffset].IsOccupied {
+				moves = append(moves, Coords{Row: 7, Col: 6})
 			}
 		}
 	case black:
 		if game.blackCastlingRights.canQueenSide {
-			if pos.col+2*leftOffset >= 0 && !game.Board.Squares[pos.row][pos.col+leftOffset].isOccupied && !game.Board.Squares[pos.row][pos.col+2*leftOffset].isOccupied && !game.Board.Squares[pos.row][pos.col+3*leftOffset].isOccupied {
-				moves = append(moves, coords{row: 0, col: 2})
+			if pos.Col+2*leftOffset >= 0 && !game.Board.Squares[pos.Row][pos.Col+leftOffset].IsOccupied && !game.Board.Squares[pos.Row][pos.Col+2*leftOffset].IsOccupied && !game.Board.Squares[pos.Row][pos.Col+3*leftOffset].IsOccupied {
+				moves = append(moves, Coords{Row: 0, Col: 2})
 			}
 		}
 		if game.blackCastlingRights.canKingSide {
-			if pos.col+2*rightOffset >= 0 && !game.Board.Squares[pos.row][pos.col+rightOffset].isOccupied && !game.Board.Squares[pos.row][pos.col+2*rightOffset].isOccupied {
-				moves = append(moves, coords{row: 0, col: 6})
+			if pos.Col+2*rightOffset >= 0 && !game.Board.Squares[pos.Row][pos.Col+rightOffset].IsOccupied && !game.Board.Squares[pos.Row][pos.Col+2*rightOffset].IsOccupied {
+				moves = append(moves, Coords{Row: 0, Col: 6})
 			}
 		}
 
@@ -166,11 +166,11 @@ func (k *king) getPieceVal() int {
 	return k.val
 }
 
-func (k *king) getPieceColor() color {
+func (k *king) GetPieceColor() color {
 	return k.color
 }
 
-func (k *king) getPieceRune() rune {
+func (k *king) GetPieceRune() rune {
 	return k.PieceRune
 }
 

@@ -13,19 +13,19 @@ func TestValidateMove(t *testing.T) {
 	type testCase struct {
 		name                   string
 		moveInput              string
-		expectedStartingCoords coords
-		expectedEndingCoords   coords
+		expectedStartingCoords Coords
+		expectedEndingCoords   Coords
 		expectedError          bool
 	}
 
 	testCases := []testCase{
-		{name: "Invalid Row", moveInput: "a10-b2", expectedStartingCoords: coords{}, expectedEndingCoords: coords{}, expectedError: true},
-		{name: "Invalid Col", moveInput: "a2-p2", expectedStartingCoords: coords{}, expectedEndingCoords: coords{}, expectedError: true},
-		{name: "Valid With Spaces", moveInput: "        b2      -     c3", expectedStartingCoords: coords{row: 6, col: 1}, expectedEndingCoords: coords{row: 5, col: 2}, expectedError: false},
-		{name: "Valid With No Spaces", moveInput: "h4-a1", expectedStartingCoords: coords{row: 4, col: 7}, expectedEndingCoords: coords{row: 7, col: 0}, expectedError: false},
-		{name: "Valid Edges", moveInput: "a8-h1", expectedStartingCoords: coords{row: 0, col: 0}, expectedEndingCoords: coords{row: 7, col: 7}, expectedError: false},
-		{name: "All Spaces", moveInput: "         ", expectedStartingCoords: coords{}, expectedEndingCoords: coords{}, expectedError: true},
-		{name: "Blank", moveInput: "", expectedStartingCoords: coords{}, expectedEndingCoords: coords{}, expectedError: true},
+		{name: "Invalid Row", moveInput: "a10-b2", expectedStartingCoords: Coords{}, expectedEndingCoords: Coords{}, expectedError: true},
+		{name: "Invalid Col", moveInput: "a2-p2", expectedStartingCoords: Coords{}, expectedEndingCoords: Coords{}, expectedError: true},
+		{name: "Valid With Spaces", moveInput: "        b2      -     c3", expectedStartingCoords: Coords{Row: 6, Col: 1}, expectedEndingCoords: Coords{Row: 5, Col: 2}, expectedError: false},
+		{name: "Valid With No Spaces", moveInput: "h4-a1", expectedStartingCoords: Coords{Row: 4, Col: 7}, expectedEndingCoords: Coords{Row: 7, Col: 0}, expectedError: false},
+		{name: "Valid Edges", moveInput: "a8-h1", expectedStartingCoords: Coords{Row: 0, Col: 0}, expectedEndingCoords: Coords{Row: 7, Col: 7}, expectedError: false},
+		{name: "All Spaces", moveInput: "         ", expectedStartingCoords: Coords{}, expectedEndingCoords: Coords{}, expectedError: true},
+		{name: "Blank", moveInput: "", expectedStartingCoords: Coords{}, expectedEndingCoords: Coords{}, expectedError: true},
 	}
 
 	for _, tc := range testCases {
@@ -40,8 +40,8 @@ func TestValidateMove(t *testing.T) {
 				assert.Error(t, err, "expected an error, but got nil")
 			} else {
 				assert.NoError(t, err, "expected a nil error")
-				assert.Equal(t, tc.expectedStartingCoords, gotStartingCoords, fmt.Sprintf("expected starting coords: %v, but got: %v", tc.expectedStartingCoords, gotStartingCoords))
-				assert.Equal(t, tc.expectedEndingCoords, gotEndingCoords, fmt.Sprintf("expected ending coords: %v, but got: %v", tc.expectedEndingCoords, gotEndingCoords))
+				assert.Equal(t, tc.expectedStartingCoords, gotStartingCoords, fmt.Sprintf("expected starting Coords: %v, but got: %v", tc.expectedStartingCoords, gotStartingCoords))
+				assert.Equal(t, tc.expectedEndingCoords, gotEndingCoords, fmt.Sprintf("expected ending Coords: %v, but got: %v", tc.expectedEndingCoords, gotEndingCoords))
 			}
 		})
 	}
@@ -60,14 +60,14 @@ func TestParseFENRank(t *testing.T) {
 			name:         "initial Board, black",
 			inputFENRank: "rnbqkbnr",
 			expectedRank: []Square{
-				{PieceAt: newRook(black), isOccupied: true},
-				{PieceAt: newKnight(black), isOccupied: true},
-				{PieceAt: newBishop(black), isOccupied: true},
-				{PieceAt: newQueen(black), isOccupied: true},
-				{PieceAt: newKing(black), isOccupied: true},
-				{PieceAt: newBishop(black), isOccupied: true},
-				{PieceAt: newKnight(black), isOccupied: true},
-				{PieceAt: newRook(black), isOccupied: true},
+				{PieceAt: newRook(black), IsOccupied: true},
+				{PieceAt: newKnight(black), IsOccupied: true},
+				{PieceAt: newBishop(black), IsOccupied: true},
+				{PieceAt: newQueen(black), IsOccupied: true},
+				{PieceAt: newKing(black), IsOccupied: true},
+				{PieceAt: newBishop(black), IsOccupied: true},
+				{PieceAt: newKnight(black), IsOccupied: true},
+				{PieceAt: newRook(black), IsOccupied: true},
 			},
 			expectedErr: false,
 		},
@@ -75,14 +75,14 @@ func TestParseFENRank(t *testing.T) {
 			name:         "initial Board, white",
 			inputFENRank: "RNBQKBNR",
 			expectedRank: []Square{
-				{PieceAt: newRook(white), isOccupied: true},
-				{PieceAt: newKnight(white), isOccupied: true},
-				{PieceAt: newBishop(white), isOccupied: true},
-				{PieceAt: newQueen(white), isOccupied: true},
-				{PieceAt: newKing(white), isOccupied: true},
-				{PieceAt: newBishop(white), isOccupied: true},
-				{PieceAt: newKnight(white), isOccupied: true},
-				{PieceAt: newRook(white), isOccupied: true},
+				{PieceAt: newRook(white), IsOccupied: true},
+				{PieceAt: newKnight(white), IsOccupied: true},
+				{PieceAt: newBishop(white), IsOccupied: true},
+				{PieceAt: newQueen(white), IsOccupied: true},
+				{PieceAt: newKing(white), IsOccupied: true},
+				{PieceAt: newBishop(white), IsOccupied: true},
+				{PieceAt: newKnight(white), IsOccupied: true},
+				{PieceAt: newRook(white), IsOccupied: true},
 			},
 			expectedErr: false,
 		},
@@ -90,14 +90,14 @@ func TestParseFENRank(t *testing.T) {
 			name:         "all empty",
 			inputFENRank: "8",
 			expectedRank: []Square{
-				{PieceAt: newEmpty(), isOccupied: false},
-				{PieceAt: newEmpty(), isOccupied: false},
-				{PieceAt: newEmpty(), isOccupied: false},
-				{PieceAt: newEmpty(), isOccupied: false},
-				{PieceAt: newEmpty(), isOccupied: false},
-				{PieceAt: newEmpty(), isOccupied: false},
-				{PieceAt: newEmpty(), isOccupied: false},
-				{PieceAt: newEmpty(), isOccupied: false},
+				{PieceAt: newEmpty(), IsOccupied: false},
+				{PieceAt: newEmpty(), IsOccupied: false},
+				{PieceAt: newEmpty(), IsOccupied: false},
+				{PieceAt: newEmpty(), IsOccupied: false},
+				{PieceAt: newEmpty(), IsOccupied: false},
+				{PieceAt: newEmpty(), IsOccupied: false},
+				{PieceAt: newEmpty(), IsOccupied: false},
+				{PieceAt: newEmpty(), IsOccupied: false},
 			},
 			expectedErr: false,
 		},
@@ -123,14 +123,14 @@ func TestParseFENRank(t *testing.T) {
 			name:         "valid row, rand position",
 			inputFENRank: "pQ1r1nPP",
 			expectedRank: []Square{
-				{PieceAt: newPawn(black), isOccupied: true},
-				{PieceAt: newQueen(white), isOccupied: true},
-				{PieceAt: newEmpty(), isOccupied: false},
-				{PieceAt: newRook(black), isOccupied: true},
-				{PieceAt: newEmpty(), isOccupied: false},
-				{PieceAt: newKnight(black), isOccupied: true},
-				{PieceAt: newPawn(white), isOccupied: true},
-				{PieceAt: newPawn(white), isOccupied: true},
+				{PieceAt: newPawn(black), IsOccupied: true},
+				{PieceAt: newQueen(white), IsOccupied: true},
+				{PieceAt: newEmpty(), IsOccupied: false},
+				{PieceAt: newRook(black), IsOccupied: true},
+				{PieceAt: newEmpty(), IsOccupied: false},
+				{PieceAt: newKnight(black), IsOccupied: true},
+				{PieceAt: newPawn(white), IsOccupied: true},
+				{PieceAt: newPawn(white), IsOccupied: true},
 			},
 			expectedErr: false,
 		},
@@ -354,21 +354,21 @@ func TestEnPassantFromFEN(t *testing.T) {
 				t.Fatal(err.Error())
 			}
 
-			takeToSquareCoords := game.Board.coords[tc.takeSquare]
-			attackerSquareCoords := game.Board.coords[tc.attackerPawnSquare]
-			defenderSquareCoords := game.Board.coords[tc.defenderPawnSquare]
+			takeToSquareCoords := game.Board.Coords[tc.takeSquare]
+			attackerSquareCoords := game.Board.Coords[tc.attackerPawnSquare]
+			defenderSquareCoords := game.Board.Coords[tc.defenderPawnSquare]
 
-			takeToSquare := game.Board.Squares[takeToSquareCoords.row][takeToSquareCoords.col]
-			attackerSquare := game.Board.Squares[attackerSquareCoords.row][attackerSquareCoords.col]
-			defenderSquare := game.Board.Squares[defenderSquareCoords.row][defenderSquareCoords.col]
+			takeToSquare := game.Board.Squares[takeToSquareCoords.Row][takeToSquareCoords.Col]
+			attackerSquare := game.Board.Squares[attackerSquareCoords.Row][attackerSquareCoords.Col]
+			defenderSquare := game.Board.Squares[defenderSquareCoords.Row][defenderSquareCoords.Col]
 
 			if !tc.validEnPassant { // nothing should happen
 				// Square where attacker pawn will end up
 				assert.Equal(t, newEmpty(), takeToSquare.PieceAt, "no enpassant, expected en passant Square to be an empty Square")
-				assert.False(t, takeToSquare.isOccupied, "no enpassant, expected enpassant sSquare to not be occupied")
+				assert.False(t, takeToSquare.IsOccupied, "no enpassant, expected enpassant sSquare to not be occupied")
 				// Square where attacker starts
 				assert.Equal(t, newPawn(tc.turnAfterEnPassant), defenderSquare.PieceAt, "no enpasant, expected defender Square to be the same")
-				assert.True(t, defenderSquare.isOccupied, "no enpassant, expected defender Square to not be occupied")
+				assert.True(t, defenderSquare.IsOccupied, "no enpassant, expected defender Square to not be occupied")
 
 			} else {
 				// Square where attacker pawn will end up
@@ -377,13 +377,13 @@ func TestEnPassantFromFEN(t *testing.T) {
 					testColor = black
 				}
 				assert.Equal(t, newPawn(testColor), takeToSquare.PieceAt)
-				assert.True(t, takeToSquare.isOccupied)
+				assert.True(t, takeToSquare.IsOccupied)
 				// Square where attacker starts
 				assert.Equal(t, newEmpty(), attackerSquare.PieceAt)
-				assert.False(t, attackerSquare.isOccupied)
+				assert.False(t, attackerSquare.IsOccupied)
 				// Square where defender starts
 				assert.Equal(t, newEmpty(), defenderSquare.PieceAt)
-				assert.False(t, defenderSquare.isOccupied)
+				assert.False(t, defenderSquare.IsOccupied)
 				assert.True(t, game.enPassantSquare == "")
 			}
 		})
@@ -667,17 +667,17 @@ func TestUpdate(t *testing.T) {
 			if tc.expectedPass {
 				assert.NoError(t, err, "expected a nil error")
 				moveParts := strings.Split(tc.moveToTest, "-")
-				startingCoords := gameToUpdate.Board.coords[moveParts[0]]
-				endingCoords := gameToUpdate.Board.coords[moveParts[1]]
+				startingCoords := gameToUpdate.Board.Coords[moveParts[0]]
+				endingCoords := gameToUpdate.Board.Coords[moveParts[1]]
 
 				// Piece is at ending
-				assert.Equal(t, gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col].PieceAt, tc.PieceMoved, "Piece moved not at ending coords")
-				assert.True(t, gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col].isOccupied, "ending coords are empty")
+				assert.Equal(t, gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col].PieceAt, tc.PieceMoved, "Piece moved not at ending Coords")
+				assert.True(t, gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col].IsOccupied, "ending Coords are empty")
 				// starting Square is empty
-				assert.Equal(t, gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col].PieceAt, newEmpty(), "starting Square is not empty")
-				assert.False(t, gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col].isOccupied, "starting Square is occupied")
+				assert.Equal(t, gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col].PieceAt, newEmpty(), "starting Square is not empty")
+				assert.False(t, gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col].IsOccupied, "starting Square is occupied")
 				// turn changed
-				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didnt change")
+				assert.NotEqual(t, tc.PieceMoved.GetPieceColor(), gameToUpdate.ColorTurn, "turn didnt change")
 				// chech enPassant Square
 				assert.Equal(t, tc.expectedEnPassantSquare, gameToUpdate.enPassantSquare, "expected different enpassant Square")
 
@@ -702,52 +702,52 @@ func TestGetMovesKnight(t *testing.T) {
 	type testCase struct {
 		name                   string
 		startingFen            string
-		startingCoords         coords
-		expectedAvailableMoves []coords
+		startingCoords         Coords
+		expectedAvailableMoves []Coords
 	}
 
 	testCases := []testCase{
 		{
 			name:                   "b1 white knight starting moves",
 			startingFen:            "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-			startingCoords:         coords{row: 7, col: 1},
-			expectedAvailableMoves: []coords{{row: 5, col: 0}, {row: 5, col: 2}},
+			startingCoords:         Coords{Row: 7, Col: 1},
+			expectedAvailableMoves: []Coords{{Row: 5, Col: 0}, {Row: 5, Col: 2}},
 		},
 		{
 			name:                   "g1 white knight starting moves",
 			startingFen:            "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-			startingCoords:         coords{row: 7, col: 6},
-			expectedAvailableMoves: []coords{{row: 5, col: 5}, {row: 5, col: 7}},
+			startingCoords:         Coords{Row: 7, Col: 6},
+			expectedAvailableMoves: []Coords{{Row: 5, Col: 5}, {Row: 5, Col: 7}},
 		},
 		{
 			name:                   "b8 knight starting moves",
 			startingFen:            "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
-			startingCoords:         coords{row: 0, col: 1},
-			expectedAvailableMoves: []coords{{row: 2, col: 0}, {row: 2, col: 2}},
+			startingCoords:         Coords{Row: 0, Col: 1},
+			expectedAvailableMoves: []Coords{{Row: 2, Col: 0}, {Row: 2, Col: 2}},
 		},
 		{
 			name:                   "g8 knight starting moves",
 			startingFen:            "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
-			startingCoords:         coords{row: 0, col: 6},
-			expectedAvailableMoves: []coords{{row: 2, col: 5}, {row: 2, col: 7}},
+			startingCoords:         Coords{Row: 0, Col: 6},
+			expectedAvailableMoves: []Coords{{Row: 2, Col: 5}, {Row: 2, Col: 7}},
 		},
 		{
 			name:                   "white knight in the middle, all moves available",
 			startingFen:            "rnbqkbnr/pppppp2/8/3N2pp/8/8/PPPPPPPP/R1BQKBNR w KQkq g6 0 1",
-			startingCoords:         coords{row: 3, col: 3},
-			expectedAvailableMoves: []coords{{row: 1, col: 2}, {row: 2, col: 1}, {row: 1, col: 4}, {row: 4, col: 1}, {row: 5, col: 2}, {row: 5, col: 4}, {row: 4, col: 5}, {row: 2, col: 5}},
+			startingCoords:         Coords{Row: 3, Col: 3},
+			expectedAvailableMoves: []Coords{{Row: 1, Col: 2}, {Row: 2, Col: 1}, {Row: 1, Col: 4}, {Row: 4, Col: 1}, {Row: 5, Col: 2}, {Row: 5, Col: 4}, {Row: 4, Col: 5}, {Row: 2, Col: 5}},
 		},
 		{
 			name:                   "black knight in the middle, some moves available",
 			startingFen:            "rnbqkbr1/pppp1p1p/5n2/8/2P1p1p1/1PNPP3/PBQ2PPP/R3KBNR b KQq - 0 1",
-			startingCoords:         coords{row: 2, col: 5},
-			expectedAvailableMoves: []coords{{row: 3, col: 3}, {row: 3, col: 7}},
+			startingCoords:         Coords{Row: 2, Col: 5},
+			expectedAvailableMoves: []Coords{{Row: 3, Col: 3}, {Row: 3, Col: 7}},
 		},
 		{
 			name:                   "black knight at the edge of Board",
 			startingFen:            "rnbqkb1r/pppppppp/7n/8/5P2/8/PPPPP1PP/RNBQKBNR w KQkq - 0 1",
-			startingCoords:         coords{row: 2, col: 7},
-			expectedAvailableMoves: []coords{{row: 0, col: 6}, {row: 3, col: 5}, {row: 4, col: 6}},
+			startingCoords:         Coords{Row: 2, Col: 7},
+			expectedAvailableMoves: []Coords{{Row: 0, Col: 6}, {Row: 3, Col: 5}, {Row: 4, Col: 6}},
 		},
 	}
 
@@ -758,8 +758,8 @@ func TestGetMovesKnight(t *testing.T) {
 				t.Fatalf("error starting game: %s", err.Error())
 			}
 
-			knight := game.getPieceAtCoords(tc.startingCoords)
-			moves := knight.getAvailableMoves(tc.startingCoords, game)
+			knight := game.GetPieceAtCoords(tc.startingCoords)
+			moves := knight.GetAvailableMoves(tc.startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedAvailableMoves, moves, "expected different moves...")
 		})
@@ -922,18 +922,18 @@ func TestKnightUpdateGame(t *testing.T) {
 			} else {
 				assert.NoError(t, err, "expected a nil error")
 				moveParts := strings.Split(tc.move, "-")
-				startingCoords := gameToUpdate.Board.coords[moveParts[0]]
-				endingCoords := gameToUpdate.Board.coords[moveParts[1]]
-				// knight is at ending coords
-				endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
-				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+				startingCoords := gameToUpdate.Board.Coords[moveParts[0]]
+				endingCoords := gameToUpdate.Board.Coords[moveParts[1]]
+				// knight is at ending Coords
+				endingSquare := gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col]
+				assert.True(t, endingSquare.IsOccupied, "expected ending Square to be occupied")
 				assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the knight moved")
 				// starting Square is empty
-				startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
-				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+				startingSquare := gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col]
+				assert.False(t, startingSquare.IsOccupied, "expected starting Square to be empty")
 				assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 				// turn changed
-				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+				assert.NotEqual(t, tc.PieceMoved.GetPieceColor(), gameToUpdate.ColorTurn, "turn didn't change")
 
 				// knight moves always clear enpassant Square
 				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -973,25 +973,25 @@ func TestKnightTriesEnPassant(t *testing.T) {
 			gameToUpdate.Update(tc.move)
 
 			moveParts := strings.Split(tc.move, "-")
-			startingCoords := gameToUpdate.Board.coords[moveParts[0]]
-			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
-			// knight is at ending coords
-			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
-			assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+			startingCoords := gameToUpdate.Board.Coords[moveParts[0]]
+			endingCoords := gameToUpdate.Board.Coords[moveParts[1]]
+			// knight is at ending Coords
+			endingSquare := gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col]
+			assert.True(t, endingSquare.IsOccupied, "expected ending Square to be occupied")
 			assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the knight moved")
 			// starting Square is empty
-			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
-			assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+			startingSquare := gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col]
+			assert.False(t, startingSquare.IsOccupied, "expected starting Square to be empty")
 			assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 			// turn changed
-			assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+			assert.NotEqual(t, tc.PieceMoved.GetPieceColor(), gameToUpdate.ColorTurn, "turn didn't change")
 
 			// knight moves always clear enpassant Square
 			assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
 			// pawn still is at enpassant Square
-			pawnSquareCoords := gameToUpdate.Board.coords["b4"]
-			pawnSquare := gameToUpdate.Board.Squares[pawnSquareCoords.row][pawnSquareCoords.col]
-			assert.True(t, pawnSquare.isOccupied, "expected pawn Square to be occupied")
+			pawnSquareCoords := gameToUpdate.Board.Coords["b4"]
+			pawnSquare := gameToUpdate.Board.Squares[pawnSquareCoords.Row][pawnSquareCoords.Col]
+			assert.True(t, pawnSquare.IsOccupied, "expected pawn Square to be occupied")
 			assert.Equal(t, newPawn(white), pawnSquare.PieceAt, "expeted pawn Square to contain a pawn")
 		})
 	}
@@ -1002,7 +1002,7 @@ func TestGetAvailableMovesBishop(t *testing.T) {
 		name           string
 		startingFEN    string
 		startingSquare string
-		expectedMoves  []coords
+		expectedMoves  []Coords
 	}
 
 	testCases := []testCase{
@@ -1010,115 +1010,115 @@ func TestGetAvailableMovesBishop(t *testing.T) {
 			name:           "c1 bishop starting moves",
 			startingFEN:    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
 			startingSquare: "c1",
-			expectedMoves:  []coords{},
+			expectedMoves:  []Coords{},
 		},
 		{
 			name:           "c1 bishop with d2 not occupied",
 			startingFEN:    "rnbqkbnr/ppp1pppp/3p4/8/8/3P4/PPP1PPPP/RNBQKBNR w KQkq - 0 1",
 			startingSquare: "c1",
-			expectedMoves:  []coords{{row: 6, col: 3}, {row: 5, col: 4}, {row: 4, col: 5}, {row: 3, col: 6}, {row: 2, col: 7}},
+			expectedMoves:  []Coords{{Row: 6, Col: 3}, {Row: 5, Col: 4}, {Row: 4, Col: 5}, {Row: 3, Col: 6}, {Row: 2, Col: 7}},
 		},
 		{
 			name:           "c1 bishop with d2 not occupied, but own pawn blocking at f4",
 			startingFEN:    "rnbqkbnr/pppp2p1/4p2p/5p2/5P2/2PP4/PP2P1PP/RNBQKBNR w KQkq - 0 1",
 			startingSquare: "c1",
-			expectedMoves:  []coords{{row: 6, col: 3}, {row: 5, col: 4}},
+			expectedMoves:  []Coords{{Row: 6, Col: 3}, {Row: 5, Col: 4}},
 		},
 		{
 			name:           "c1 bishop with d2 not occupied, can take black pawn at g5",
 			startingFEN:    "rnbqkbnr/ppp2pp1/8/3p2p1/4p3/3P1N1P/PPP1PP2/RNBQKB1R w KQkq - 0 1",
 			startingSquare: "c1",
-			expectedMoves:  []coords{{row: 6, col: 3}, {row: 5, col: 4}, {row: 4, col: 5}, {row: 3, col: 6}},
+			expectedMoves:  []Coords{{Row: 6, Col: 3}, {Row: 5, Col: 4}, {Row: 4, Col: 5}, {Row: 3, Col: 6}},
 		},
 		{
 			name:           "c8 bishop starting moves",
 			startingFEN:    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
 			startingSquare: "c8",
-			expectedMoves:  []coords{},
+			expectedMoves:  []Coords{},
 		},
 		{
 			name:           "c8 bishop starting moves with d7 not occupied",
 			startingFEN:    "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3 0 1",
 			startingSquare: "c8",
-			expectedMoves:  []coords{{row: 1, col: 3}, {row: 2, col: 4}, {row: 3, col: 5}, {row: 4, col: 6}, {row: 5, col: 7}},
+			expectedMoves:  []Coords{{Row: 1, Col: 3}, {Row: 2, Col: 4}, {Row: 3, Col: 5}, {Row: 4, Col: 6}, {Row: 5, Col: 7}},
 		},
 		{
 			name:           "c8 bishop starting moves with d7 not occupied, but own pawn blocking at g4",
 			startingFEN:    "rnbqkbnr/ppp1pp1p/3p4/8/3P2p1/4P3/PPPN1PPP/RNBQKB1R b KQkq - 0 1",
 			startingSquare: "c8",
-			expectedMoves:  []coords{{row: 1, col: 3}, {row: 2, col: 4}, {row: 3, col: 5}},
+			expectedMoves:  []Coords{{Row: 1, Col: 3}, {Row: 2, Col: 4}, {Row: 3, Col: 5}},
 		},
 		{
 			name:           "c8 bishop starting moves with d7 not occupied, can take at g4",
 			startingFEN:    "rnbqkbnr/ppp1pp1p/3p4/8/3P2P1/P3P3/1PPN1PP1/RNBQKB1R b KQkq - 0 1",
 			startingSquare: "c8",
-			expectedMoves:  []coords{{row: 1, col: 3}, {row: 2, col: 4}, {row: 3, col: 5}, {row: 4, col: 6}},
+			expectedMoves:  []Coords{{Row: 1, Col: 3}, {Row: 2, Col: 4}, {Row: 3, Col: 5}, {Row: 4, Col: 6}},
 		},
 		{
 			name:           "f1 bishop starting moves with e2 not occuppied",
 			startingFEN:    "rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
 			startingSquare: "f1",
-			expectedMoves:  []coords{{row: 6, col: 4}, {row: 5, col: 3}, {row: 4, col: 2}, {row: 3, col: 1}, {row: 2, col: 0}},
+			expectedMoves:  []Coords{{Row: 6, Col: 4}, {Row: 5, Col: 3}, {Row: 4, Col: 2}, {Row: 3, Col: 1}, {Row: 2, Col: 0}},
 		},
 		{
 			name:           "f8 bishop starting moves with e7 not occuppied",
 			startingFEN:    "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3 0 1",
 			startingSquare: "f8",
-			expectedMoves:  []coords{{row: 1, col: 4}, {row: 2, col: 3}, {row: 3, col: 2}, {row: 4, col: 1}, {row: 5, col: 0}},
+			expectedMoves:  []Coords{{Row: 1, Col: 4}, {Row: 2, Col: 3}, {Row: 3, Col: 2}, {Row: 4, Col: 1}, {Row: 5, Col: 0}},
 		},
 		{
 			name:           "white bishop at c4, lots many moves available",
 			startingFEN:    "rnbqkb1r/ppp1p2p/3p1ppn/8/2B5/P3P2P/1PPP1PP1/RNBQK1NR w KQkq - 0 1",
 			startingSquare: "c4",
-			expectedMoves:  []coords{{row: 6, col: 0}, {row: 5, col: 1}, {row: 3, col: 3}, {row: 2, col: 4}, {row: 1, col: 5}, {row: 0, col: 6}, {row: 2, col: 0}, {row: 3, col: 1}, {row: 5, col: 3}, {row: 6, col: 4}, {row: 7, col: 5}},
+			expectedMoves:  []Coords{{Row: 6, Col: 0}, {Row: 5, Col: 1}, {Row: 3, Col: 3}, {Row: 2, Col: 4}, {Row: 1, Col: 5}, {Row: 0, Col: 6}, {Row: 2, Col: 0}, {Row: 3, Col: 1}, {Row: 5, Col: 3}, {Row: 6, Col: 4}, {Row: 7, Col: 5}},
 		},
 		{
 			name:           "black bishop at f5, lots many moves available",
 			startingFEN:    "rn1qkb1r/ppp1p2p/3p1ppn/5b2/2B3P1/P3P2P/1PPP1P2/RNBQK1NR b KQkq g3 0 1",
 			startingSquare: "f5",
-			expectedMoves:  []coords{{row: 6, col: 2}, {row: 5, col: 3}, {row: 4, col: 4}, {row: 0, col: 2}, {row: 1, col: 3}, {row: 2, col: 4}, {row: 4, col: 6}},
+			expectedMoves:  []Coords{{Row: 6, Col: 2}, {Row: 5, Col: 3}, {Row: 4, Col: 4}, {Row: 0, Col: 2}, {Row: 1, Col: 3}, {Row: 2, Col: 4}, {Row: 4, Col: 6}},
 		},
 		{
 			name:           "white bishop at d4, lots of moves available",
 			startingFEN:    "rnbqkbnr/p1pppppp/1p6/8/3B4/8/PPPPPPPP/RN1QKBNR w KQkq - 0 1",
 			startingSquare: "d4",
-			expectedMoves:  []coords{{row: 5, col: 2}, {row: 3, col: 4}, {row: 2, col: 5}, {row: 5, col: 4}, {row: 1, col: 6}, {row: 3, col: 2}, {row: 2, col: 1}},
+			expectedMoves:  []Coords{{Row: 5, Col: 2}, {Row: 3, Col: 4}, {Row: 2, Col: 5}, {Row: 5, Col: 4}, {Row: 1, Col: 6}, {Row: 3, Col: 2}, {Row: 2, Col: 1}},
 		},
 		{
 			name:           "white bishop at a1, whole diagonal free",
 			startingFEN:    "rnbqkbn1/p2ppp1r/1pp3pp/8/1P6/P7/R1PPPPPP/BN1QKBNR w Kq - 0 1",
 			startingSquare: "a1",
-			expectedMoves:  []coords{{row: 6, col: 1}, {row: 5, col: 2}, {row: 4, col: 3}, {row: 3, col: 4}, {row: 2, col: 5}, {row: 1, col: 6}, {row: 0, col: 7}},
+			expectedMoves:  []Coords{{Row: 6, Col: 1}, {Row: 5, Col: 2}, {Row: 4, Col: 3}, {Row: 3, Col: 4}, {Row: 2, Col: 5}, {Row: 1, Col: 6}, {Row: 0, Col: 7}},
 		},
 		{
 			name:           "white bishop at h1, whole diagonal free",
 			startingFEN:    "1nbqkbnr/r1pppppp/8/p7/1p6/6PP/PPPPPP1R/RNBQK1NB w Qk - 0 1",
 			startingSquare: "h1",
-			expectedMoves:  []coords{{row: 6, col: 6}, {row: 5, col: 5}, {row: 4, col: 4}, {row: 3, col: 3}, {row: 2, col: 2}, {row: 1, col: 1}, {row: 0, col: 0}},
+			expectedMoves:  []Coords{{Row: 6, Col: 6}, {Row: 5, Col: 5}, {Row: 4, Col: 4}, {Row: 3, Col: 3}, {Row: 2, Col: 2}, {Row: 1, Col: 1}, {Row: 0, Col: 0}},
 		},
 		{
 			name:           "black bishop at a8, whole diagonal free",
 			startingFEN:    "bn1qkbnr/2pppppp/rp6/p7/7P/2PP2P1/PP2PP1R/RNBQKBN1 w Qk - 0 1",
 			startingSquare: "a8",
-			expectedMoves:  []coords{{row: 6, col: 6}, {row: 5, col: 5}, {row: 4, col: 4}, {row: 3, col: 3}, {row: 2, col: 2}, {row: 1, col: 1}, {row: 7, col: 7}},
+			expectedMoves:  []Coords{{Row: 6, Col: 6}, {Row: 5, Col: 5}, {Row: 4, Col: 4}, {Row: 3, Col: 3}, {Row: 2, Col: 2}, {Row: 1, Col: 1}, {Row: 7, Col: 7}},
 		},
 		{
 			name:           "white bishop at h8, whole diagonal free",
 			startingFEN:    "rnbqk1nb/pppppp2/6pr/7p/P7/RP1P1P2/2P1P1PP/1NBQKBNR w Kq - 0 1",
 			startingSquare: "h8",
-			expectedMoves:  []coords{{row: 6, col: 1}, {row: 5, col: 2}, {row: 4, col: 3}, {row: 3, col: 4}, {row: 2, col: 5}, {row: 1, col: 6}, {row: 7, col: 0}},
+			expectedMoves:  []Coords{{Row: 6, Col: 1}, {Row: 5, Col: 2}, {Row: 4, Col: 3}, {Row: 3, Col: 4}, {Row: 2, Col: 5}, {Row: 1, Col: 6}, {Row: 7, Col: 0}},
 		},
 		{
 			name:           "white bishop in the middle, 4 moves available",
 			startingFEN:    "4k3/8/1P3P2/8/3B4/8/1P3P2/4K3 w - - 0 1",
 			startingSquare: "d4",
-			expectedMoves:  []coords{{row: 3, col: 2}, {row: 3, col: 4}, {row: 5, col: 2}, {row: 5, col: 4}},
+			expectedMoves:  []Coords{{Row: 3, Col: 2}, {Row: 3, Col: 4}, {Row: 5, Col: 2}, {Row: 5, Col: 4}},
 		},
 		{
 			name:           "black bishop in the middle, 4 moves available",
 			startingFEN:    "3k4/8/1p3p2/8/3b4/6N1/1p3p2/3K4 b - - 0 1",
 			startingSquare: "d4",
-			expectedMoves:  []coords{{row: 3, col: 2}, {row: 3, col: 4}, {row: 5, col: 2}, {row: 5, col: 4}},
+			expectedMoves:  []Coords{{Row: 3, Col: 2}, {Row: 3, Col: 4}, {Row: 5, Col: 2}, {Row: 5, Col: 4}},
 		},
 	}
 
@@ -1129,9 +1129,9 @@ func TestGetAvailableMovesBishop(t *testing.T) {
 				t.Fatalf("error starting game: %s", err.Error())
 			}
 
-			startingCoords := game.Board.coords[tc.startingSquare]
-			bishop := game.getPieceAtCoords(startingCoords)
-			gotMoves := bishop.getAvailableMoves(startingCoords, game)
+			startingCoords := game.Board.Coords[tc.startingSquare]
+			bishop := game.GetPieceAtCoords(startingCoords)
+			gotMoves := bishop.GetAvailableMoves(startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedMoves, gotMoves, "expected different moves")
 		})
@@ -1244,19 +1244,19 @@ func TestBishopUpdateGame(t *testing.T) {
 			}
 
 			moveParts := strings.Split(tc.move, "-")
-			startingCoords := gameToUpdate.Board.coords[moveParts[0]]
-			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
-			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
-			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
+			startingCoords := gameToUpdate.Board.Coords[moveParts[0]]
+			startingSquare := gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col]
+			endingCoords := gameToUpdate.Board.Coords[moveParts[1]]
+			endingSquare := gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col]
 
 			assert.IsType(t, &bishop{}, startingSquare.PieceAt, "expected a bishop at starting Square, before moving")
-			assert.Equal(t, tc.PieceMoved.getPieceColor(), startingSquare.PieceAt.getPieceColor())
+			assert.Equal(t, tc.PieceMoved.GetPieceColor(), startingSquare.PieceAt.GetPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
-			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
-			startingSquare = gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
-			endingCoords = gameToUpdate.Board.coords[moveParts[1]]
-			endingSquare = gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
+			startingCoords = gameToUpdate.Board.Coords[moveParts[0]]
+			startingSquare = gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col]
+			endingCoords = gameToUpdate.Board.Coords[moveParts[1]]
+			endingSquare = gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col]
 
 			if tc.expectedErr.expected {
 				assert.Error(t, err, "expected a non nil error")
@@ -1264,14 +1264,14 @@ func TestBishopUpdateGame(t *testing.T) {
 				assert.Equal(t, gameToCompareAgainst, gameToUpdate, "expected both games to be the same")
 			} else {
 				assert.NoError(t, err, "expected a nil error")
-				// knight is at ending coords
-				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+				// knight is at ending Coords
+				assert.True(t, endingSquare.IsOccupied, "expected ending Square to be occupied")
 				assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the bishop moved")
 				// starting Square is empty
-				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+				assert.False(t, startingSquare.IsOccupied, "expected starting Square to be empty")
 				assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 				// turn changed
-				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+				assert.NotEqual(t, tc.PieceMoved.GetPieceColor(), gameToUpdate.ColorTurn, "turn didn't change")
 
 				// bishop moves always clear enpassant Square
 				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -1285,7 +1285,7 @@ func TestGetAvailableMovesRook(t *testing.T) {
 		name           string
 		startingFEN    string
 		startingSquare string
-		expectedMoves  []coords
+		expectedMoves  []Coords
 	}
 
 	testCases := []testCase{
@@ -1293,97 +1293,97 @@ func TestGetAvailableMovesRook(t *testing.T) {
 			name:           "a1 white rook starting moves",
 			startingFEN:    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
 			startingSquare: "a1",
-			expectedMoves:  []coords{},
+			expectedMoves:  []Coords{},
 		},
 		{
 			name:           "h1 white rook starting moves",
 			startingFEN:    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
 			startingSquare: "h1",
-			expectedMoves:  []coords{},
+			expectedMoves:  []Coords{},
 		},
 		{
 			name:           "a8 white rook starting moves",
 			startingFEN:    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
 			startingSquare: "a8",
-			expectedMoves:  []coords{},
+			expectedMoves:  []Coords{},
 		},
 		{
 			name:           "h8 white rook starting moves",
 			startingFEN:    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
 			startingSquare: "h8",
-			expectedMoves:  []coords{},
+			expectedMoves:  []Coords{},
 		},
 		{
 			name:           "white rook in the middle, many moves available",
 			startingFEN:    "4k3/8/8/8/3R4/8/8/1K6 w - - 0 1",
 			startingSquare: "d4",
-			expectedMoves:  []coords{{row: 7, col: 3}, {row: 6, col: 3}, {row: 5, col: 3}, {row: 3, col: 3}, {row: 2, col: 3}, {row: 1, col: 3}, {row: 0, col: 3}, {row: 4, col: 0}, {row: 4, col: 1}, {row: 4, col: 2}, {row: 4, col: 4}, {row: 4, col: 5}, {row: 4, col: 6}, {row: 4, col: 7}},
+			expectedMoves:  []Coords{{Row: 7, Col: 3}, {Row: 6, Col: 3}, {Row: 5, Col: 3}, {Row: 3, Col: 3}, {Row: 2, Col: 3}, {Row: 1, Col: 3}, {Row: 0, Col: 3}, {Row: 4, Col: 0}, {Row: 4, Col: 1}, {Row: 4, Col: 2}, {Row: 4, Col: 4}, {Row: 4, Col: 5}, {Row: 4, Col: 6}, {Row: 4, Col: 7}},
 		},
 		{
 			name:           "black rook in the middle, many moves available",
 			startingFEN:    "4k3/8/8/8/3r4/5R2/8/1K6 b - - 0 1",
 			startingSquare: "d4",
-			expectedMoves:  []coords{{row: 7, col: 3}, {row: 6, col: 3}, {row: 5, col: 3}, {row: 3, col: 3}, {row: 2, col: 3}, {row: 1, col: 3}, {row: 0, col: 3}, {row: 4, col: 0}, {row: 4, col: 1}, {row: 4, col: 2}, {row: 4, col: 4}, {row: 4, col: 5}, {row: 4, col: 6}, {row: 4, col: 7}},
+			expectedMoves:  []Coords{{Row: 7, Col: 3}, {Row: 6, Col: 3}, {Row: 5, Col: 3}, {Row: 3, Col: 3}, {Row: 2, Col: 3}, {Row: 1, Col: 3}, {Row: 0, Col: 3}, {Row: 4, Col: 0}, {Row: 4, Col: 1}, {Row: 4, Col: 2}, {Row: 4, Col: 4}, {Row: 4, Col: 5}, {Row: 4, Col: 6}, {Row: 4, Col: 7}},
 		},
 		{
 			name:           "white rook at h8, all edges available",
 			startingFEN:    "7R/4k3/8/8/3r4/8/1K6/8 w - - 0 1",
 			startingSquare: "h8",
-			expectedMoves:  []coords{{row: 0, col: 0}, {row: 0, col: 1}, {row: 0, col: 2}, {row: 0, col: 3}, {row: 0, col: 4}, {row: 0, col: 5}, {row: 0, col: 6}, {row: 1, col: 7}, {row: 2, col: 7}, {row: 3, col: 7}, {row: 4, col: 7}, {row: 5, col: 7}, {row: 6, col: 7}, {row: 7, col: 7}},
+			expectedMoves:  []Coords{{Row: 0, Col: 0}, {Row: 0, Col: 1}, {Row: 0, Col: 2}, {Row: 0, Col: 3}, {Row: 0, Col: 4}, {Row: 0, Col: 5}, {Row: 0, Col: 6}, {Row: 1, Col: 7}, {Row: 2, Col: 7}, {Row: 3, Col: 7}, {Row: 4, Col: 7}, {Row: 5, Col: 7}, {Row: 6, Col: 7}, {Row: 7, Col: 7}},
 		},
 		{
 			name:           "white rook at a8, all edges available",
 			startingFEN:    "R7/4k3/8/8/8/3r4/1K6/8 w - - 0 1",
 			startingSquare: "a8",
-			expectedMoves:  []coords{{row: 0, col: 7}, {row: 0, col: 1}, {row: 0, col: 2}, {row: 0, col: 3}, {row: 0, col: 4}, {row: 0, col: 5}, {row: 0, col: 6}, {row: 1, col: 0}, {row: 2, col: 0}, {row: 3, col: 0}, {row: 4, col: 0}, {row: 5, col: 0}, {row: 6, col: 0}, {row: 7, col: 0}},
+			expectedMoves:  []Coords{{Row: 0, Col: 7}, {Row: 0, Col: 1}, {Row: 0, Col: 2}, {Row: 0, Col: 3}, {Row: 0, Col: 4}, {Row: 0, Col: 5}, {Row: 0, Col: 6}, {Row: 1, Col: 0}, {Row: 2, Col: 0}, {Row: 3, Col: 0}, {Row: 4, Col: 0}, {Row: 5, Col: 0}, {Row: 6, Col: 0}, {Row: 7, Col: 0}},
 		},
 		{
 			name:           "black rook at a1, all edges available",
 			startingFEN:    "8/4k3/6R1/8/8/8/1K6/r7 b - - 0 1",
 			startingSquare: "a1",
-			expectedMoves:  []coords{{row: 7, col: 7}, {row: 7, col: 1}, {row: 7, col: 2}, {row: 7, col: 3}, {row: 7, col: 4}, {row: 7, col: 5}, {row: 7, col: 6}, {row: 1, col: 0}, {row: 2, col: 0}, {row: 3, col: 0}, {row: 4, col: 0}, {row: 5, col: 0}, {row: 6, col: 0}, {row: 0, col: 0}},
+			expectedMoves:  []Coords{{Row: 7, Col: 7}, {Row: 7, Col: 1}, {Row: 7, Col: 2}, {Row: 7, Col: 3}, {Row: 7, Col: 4}, {Row: 7, Col: 5}, {Row: 7, Col: 6}, {Row: 1, Col: 0}, {Row: 2, Col: 0}, {Row: 3, Col: 0}, {Row: 4, Col: 0}, {Row: 5, Col: 0}, {Row: 6, Col: 0}, {Row: 0, Col: 0}},
 		},
 		{
 			name:           "white rook in the middle, take available in four directions",
 			startingFEN:    "8/4k3/4p3/8/2n1R1b1/8/1K2pr2/8 w - - 0 1",
 			startingSquare: "e4",
-			expectedMoves:  []coords{{row: 2, col: 4}, {row: 3, col: 4}, {row: 5, col: 4}, {row: 6, col: 4}, {row: 4, col: 2}, {row: 4, col: 3}, {row: 4, col: 5}, {row: 4, col: 6}},
+			expectedMoves:  []Coords{{Row: 2, Col: 4}, {Row: 3, Col: 4}, {Row: 5, Col: 4}, {Row: 6, Col: 4}, {Row: 4, Col: 2}, {Row: 4, Col: 3}, {Row: 4, Col: 5}, {Row: 4, Col: 6}},
 		},
 		{
 			name:           "black rook in the middle, take available in four directions",
 			startingFEN:    "8/1k6/5P2/8/3P1r1P/8/1K3P2/8 b - - 0 1",
 			startingSquare: "f4",
-			expectedMoves:  []coords{{row: 4, col: 3}, {row: 4, col: 4}, {row: 4, col: 6}, {row: 4, col: 7}, {row: 2, col: 5}, {row: 3, col: 5}, {row: 5, col: 5}, {row: 6, col: 5}},
+			expectedMoves:  []Coords{{Row: 4, Col: 3}, {Row: 4, Col: 4}, {Row: 4, Col: 6}, {Row: 4, Col: 7}, {Row: 2, Col: 5}, {Row: 3, Col: 5}, {Row: 5, Col: 5}, {Row: 6, Col: 5}},
 		},
 		{
 			name:           "white rook in the middle, surrounded by allies",
 			startingFEN:    "8/3P1K2/8/1P1R3P/8/8/1k1P4/8 w - - 0 1",
 			startingSquare: "d5",
-			expectedMoves:  []coords{{row: 3, col: 2}, {row: 3, col: 4}, {row: 3, col: 5}, {row: 3, col: 6}, {row: 2, col: 3}, {row: 4, col: 3}, {row: 5, col: 3}},
+			expectedMoves:  []Coords{{Row: 3, Col: 2}, {Row: 3, Col: 4}, {Row: 3, Col: 5}, {Row: 3, Col: 6}, {Row: 2, Col: 3}, {Row: 4, Col: 3}, {Row: 5, Col: 3}},
 		},
 		{
 			name:           "black rook in the middle, surrounded by allies",
 			startingFEN:    "8/5k2/4b3/8/2q1r2n/8/1K6/4n3 b - - 0 1",
 			startingSquare: "e4",
-			expectedMoves:  []coords{{row: 4, col: 3}, {row: 4, col: 5}, {row: 4, col: 6}, {row: 3, col: 4}, {row: 5, col: 4}, {row: 6, col: 4}},
+			expectedMoves:  []Coords{{Row: 4, Col: 3}, {Row: 4, Col: 5}, {Row: 4, Col: 6}, {Row: 3, Col: 4}, {Row: 5, Col: 4}, {Row: 6, Col: 4}},
 		},
 		{
 			name:           "white rook surrounded by enemy pawns",
 			startingFEN:    "2k5/8/8/4p3/3pRp2/4p3/1K6/8 w - - 0 1",
 			startingSquare: "e4",
-			expectedMoves:  []coords{{row: 4, col: 3}, {row: 4, col: 5}, {row: 3, col: 4}, {row: 5, col: 4}},
+			expectedMoves:  []Coords{{Row: 4, Col: 3}, {Row: 4, Col: 5}, {Row: 3, Col: 4}, {Row: 5, Col: 4}},
 		},
 		{
 			name:           "black rook surrounded by enemy pawns",
 			startingFEN:    "2k5/5P2/4PrP1/5P2/8/8/1K6/8 b - - 0 1",
 			startingSquare: "f6",
-			expectedMoves:  []coords{{row: 2, col: 4}, {row: 2, col: 6}, {row: 1, col: 5}, {row: 3, col: 5}},
+			expectedMoves:  []Coords{{Row: 2, Col: 4}, {Row: 2, Col: 6}, {Row: 1, Col: 5}, {Row: 3, Col: 5}},
 		},
 		{
 			name:           "white rook in the middle, with ally pawn at the right",
 			startingFEN:    "4k3/8/8/8/3RP3/8/8/1K6 w - - 0 1",
 			startingSquare: "d4",
-			expectedMoves:  []coords{{row: 0, col: 3}, {row: 1, col: 3}, {row: 2, col: 3}, {row: 3, col: 3}, {row: 5, col: 3}, {row: 6, col: 3}, {row: 7, col: 3}, {row: 4, col: 0}, {row: 4, col: 1}, {row: 4, col: 2}},
+			expectedMoves:  []Coords{{Row: 0, Col: 3}, {Row: 1, Col: 3}, {Row: 2, Col: 3}, {Row: 3, Col: 3}, {Row: 5, Col: 3}, {Row: 6, Col: 3}, {Row: 7, Col: 3}, {Row: 4, Col: 0}, {Row: 4, Col: 1}, {Row: 4, Col: 2}},
 		},
 	}
 
@@ -1394,11 +1394,11 @@ func TestGetAvailableMovesRook(t *testing.T) {
 				t.Fatalf("error starting game: %s", err.Error())
 			}
 
-			startingCoords := game.Board.coords[tc.startingSquare]
-			r := game.getPieceAtCoords(startingCoords)
+			startingCoords := game.Board.Coords[tc.startingSquare]
+			r := game.GetPieceAtCoords(startingCoords)
 
 			assert.IsType(t, &rook{}, r, "expected a rook as Piece in starting Square")
-			gotMoves := r.getAvailableMoves(startingCoords, game)
+			gotMoves := r.GetAvailableMoves(startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedMoves, gotMoves, "expected different moves")
 		})
@@ -1598,19 +1598,19 @@ func TestRookUpdateGame(t *testing.T) {
 			}
 
 			moveParts := strings.Split(tc.move, "-")
-			startingCoords := gameToUpdate.Board.coords[moveParts[0]]
-			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
-			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
-			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
+			startingCoords := gameToUpdate.Board.Coords[moveParts[0]]
+			startingSquare := gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col]
+			endingCoords := gameToUpdate.Board.Coords[moveParts[1]]
+			endingSquare := gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col]
 
 			assert.IsType(t, &rook{}, startingSquare.PieceAt, "expected a rook at starting Square, before moving")
-			assert.Equal(t, tc.PieceMoved.getPieceColor(), startingSquare.PieceAt.getPieceColor())
+			assert.Equal(t, tc.PieceMoved.GetPieceColor(), startingSquare.PieceAt.GetPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
-			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
-			startingSquare = gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
-			endingCoords = gameToUpdate.Board.coords[moveParts[1]]
-			endingSquare = gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
+			startingCoords = gameToUpdate.Board.Coords[moveParts[0]]
+			startingSquare = gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col]
+			endingCoords = gameToUpdate.Board.Coords[moveParts[1]]
+			endingSquare = gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col]
 
 			if tc.expectedErr.expected {
 				assert.Error(t, err, "expected a non nil error")
@@ -1618,14 +1618,14 @@ func TestRookUpdateGame(t *testing.T) {
 				assert.Equal(t, gameToCompareAgainst, gameToUpdate, "expected both games to be the same")
 			} else {
 				assert.NoError(t, err, "expected a nil error")
-				// knight is at ending coords
-				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+				// knight is at ending Coords
+				assert.True(t, endingSquare.IsOccupied, "expected ending Square to be occupied")
 				assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the rook moved")
 				// starting Square is empty
-				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+				assert.False(t, startingSquare.IsOccupied, "expected starting Square to be empty")
 				assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 				// turn changed
-				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+				assert.NotEqual(t, tc.PieceMoved.GetPieceColor(), gameToUpdate.ColorTurn, "turn didn't change")
 
 				// rook moves always clear enpassant Square
 				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -1643,7 +1643,7 @@ func TestGetAvailableMovesQueen(t *testing.T) {
 		name           string
 		startingFEN    string
 		startingSquare string
-		expectedMoves  []coords
+		expectedMoves  []Coords
 	}
 
 	testCases := []testCase{
@@ -1651,154 +1651,154 @@ func TestGetAvailableMovesQueen(t *testing.T) {
 			name:           "white queen in the middle, surrounded by enemies",
 			startingFEN:    "6k1/8/2npp3/2pQp3/2ppn3/8/8/K7 w - - 0 1",
 			startingSquare: "d5",
-			expectedMoves:  []coords{{row: 2, col: 2}, {row: 2, col: 3}, {row: 2, col: 4}, {row: 3, col: 2}, {row: 3, col: 4}, {row: 4, col: 2}, {row: 4, col: 3}, {row: 4, col: 4}},
+			expectedMoves:  []Coords{{Row: 2, Col: 2}, {Row: 2, Col: 3}, {Row: 2, Col: 4}, {Row: 3, Col: 2}, {Row: 3, Col: 4}, {Row: 4, Col: 2}, {Row: 4, Col: 3}, {Row: 4, Col: 4}},
 		},
 		{
 			name:           "black queen in the middle, surrounded by enemies",
 			startingFEN:    "6k1/8/2NPN3/2RqR3/2PBP3/8/8/K7 b - - 0 1",
 			startingSquare: "d5",
-			expectedMoves:  []coords{{row: 2, col: 2}, {row: 2, col: 3}, {row: 2, col: 4}, {row: 3, col: 2}, {row: 3, col: 4}, {row: 4, col: 2}, {row: 4, col: 3}, {row: 4, col: 4}},
+			expectedMoves:  []Coords{{Row: 2, Col: 2}, {Row: 2, Col: 3}, {Row: 2, Col: 4}, {Row: 3, Col: 2}, {Row: 3, Col: 4}, {Row: 4, Col: 2}, {Row: 4, Col: 3}, {Row: 4, Col: 4}},
 		},
 		{
 			name:           "white queen at a1, all moves available",
 			startingFEN:    "8/8/8/8/8/1k6/4K3/Q7 w - - 0 1",
 			startingSquare: "a1",
-			expectedMoves: []coords{
-				{row: 7, col: 1},
-				{row: 7, col: 2},
-				{row: 7, col: 3},
-				{row: 7, col: 4},
-				{row: 7, col: 5},
-				{row: 7, col: 6},
-				{row: 7, col: 7},
-				{row: 0, col: 0},
-				{row: 1, col: 0},
-				{row: 2, col: 0},
-				{row: 3, col: 0},
-				{row: 4, col: 0},
-				{row: 5, col: 0},
-				{row: 6, col: 0},
-				{row: 6, col: 1},
-				{row: 5, col: 2},
-				{row: 4, col: 3},
-				{row: 3, col: 4},
-				{row: 2, col: 5},
-				{row: 1, col: 6},
-				{row: 0, col: 7},
+			expectedMoves: []Coords{
+				{Row: 7, Col: 1},
+				{Row: 7, Col: 2},
+				{Row: 7, Col: 3},
+				{Row: 7, Col: 4},
+				{Row: 7, Col: 5},
+				{Row: 7, Col: 6},
+				{Row: 7, Col: 7},
+				{Row: 0, Col: 0},
+				{Row: 1, Col: 0},
+				{Row: 2, Col: 0},
+				{Row: 3, Col: 0},
+				{Row: 4, Col: 0},
+				{Row: 5, Col: 0},
+				{Row: 6, Col: 0},
+				{Row: 6, Col: 1},
+				{Row: 5, Col: 2},
+				{Row: 4, Col: 3},
+				{Row: 3, Col: 4},
+				{Row: 2, Col: 5},
+				{Row: 1, Col: 6},
+				{Row: 0, Col: 7},
 			},
 		},
 		{
 			name:           "black queen at a8, all moves available",
 			startingFEN:    "q7/8/8/8/8/1k6/4K3/8 b - - 0 1",
 			startingSquare: "a8",
-			expectedMoves: []coords{
-				{row: 0, col: 1},
-				{row: 0, col: 2},
-				{row: 0, col: 3},
-				{row: 0, col: 4},
-				{row: 0, col: 5},
-				{row: 0, col: 6},
-				{row: 0, col: 7},
-				{row: 1, col: 0},
-				{row: 2, col: 0},
-				{row: 3, col: 0},
-				{row: 4, col: 0},
-				{row: 5, col: 0},
-				{row: 6, col: 0},
-				{row: 7, col: 0},
-				{row: 1, col: 1},
-				{row: 2, col: 2},
-				{row: 3, col: 3},
-				{row: 4, col: 4},
-				{row: 5, col: 5},
-				{row: 6, col: 6},
-				{row: 7, col: 7},
+			expectedMoves: []Coords{
+				{Row: 0, Col: 1},
+				{Row: 0, Col: 2},
+				{Row: 0, Col: 3},
+				{Row: 0, Col: 4},
+				{Row: 0, Col: 5},
+				{Row: 0, Col: 6},
+				{Row: 0, Col: 7},
+				{Row: 1, Col: 0},
+				{Row: 2, Col: 0},
+				{Row: 3, Col: 0},
+				{Row: 4, Col: 0},
+				{Row: 5, Col: 0},
+				{Row: 6, Col: 0},
+				{Row: 7, Col: 0},
+				{Row: 1, Col: 1},
+				{Row: 2, Col: 2},
+				{Row: 3, Col: 3},
+				{Row: 4, Col: 4},
+				{Row: 5, Col: 5},
+				{Row: 6, Col: 6},
+				{Row: 7, Col: 7},
 			},
 		},
 		{
 			name:           "white queen at h8, all moves available",
 			startingFEN:    "7Q/8/8/8/8/1k6/4K3/8 w - - 0 1",
 			startingSquare: "h8",
-			expectedMoves: []coords{
-				{row: 0, col: 0},
-				{row: 0, col: 1},
-				{row: 0, col: 2},
-				{row: 0, col: 3},
-				{row: 0, col: 4},
-				{row: 0, col: 5},
-				{row: 0, col: 6},
-				{row: 1, col: 7},
-				{row: 2, col: 7},
-				{row: 3, col: 7},
-				{row: 4, col: 7},
-				{row: 5, col: 7},
-				{row: 6, col: 7},
-				{row: 7, col: 7},
-				{row: 1, col: 6},
-				{row: 2, col: 5},
-				{row: 3, col: 4},
-				{row: 4, col: 3},
-				{row: 5, col: 2},
-				{row: 6, col: 1},
-				{row: 7, col: 0},
+			expectedMoves: []Coords{
+				{Row: 0, Col: 0},
+				{Row: 0, Col: 1},
+				{Row: 0, Col: 2},
+				{Row: 0, Col: 3},
+				{Row: 0, Col: 4},
+				{Row: 0, Col: 5},
+				{Row: 0, Col: 6},
+				{Row: 1, Col: 7},
+				{Row: 2, Col: 7},
+				{Row: 3, Col: 7},
+				{Row: 4, Col: 7},
+				{Row: 5, Col: 7},
+				{Row: 6, Col: 7},
+				{Row: 7, Col: 7},
+				{Row: 1, Col: 6},
+				{Row: 2, Col: 5},
+				{Row: 3, Col: 4},
+				{Row: 4, Col: 3},
+				{Row: 5, Col: 2},
+				{Row: 6, Col: 1},
+				{Row: 7, Col: 0},
 			},
 		},
 		{
 			name:           "black queen at h1, all moves available",
 			startingFEN:    "8/8/8/8/8/1k6/4K3/7q b - - 0 1",
 			startingSquare: "h1",
-			expectedMoves: []coords{
-				{row: 7, col: 0},
-				{row: 7, col: 1},
-				{row: 7, col: 2},
-				{row: 7, col: 3},
-				{row: 7, col: 4},
-				{row: 7, col: 5},
-				{row: 7, col: 6},
-				{row: 0, col: 7},
-				{row: 1, col: 7},
-				{row: 2, col: 7},
-				{row: 3, col: 7},
-				{row: 4, col: 7},
-				{row: 5, col: 7},
-				{row: 6, col: 7},
-				{row: 0, col: 0},
-				{row: 1, col: 1},
-				{row: 2, col: 2},
-				{row: 3, col: 3},
-				{row: 4, col: 4},
-				{row: 5, col: 5},
-				{row: 6, col: 6},
+			expectedMoves: []Coords{
+				{Row: 7, Col: 0},
+				{Row: 7, Col: 1},
+				{Row: 7, Col: 2},
+				{Row: 7, Col: 3},
+				{Row: 7, Col: 4},
+				{Row: 7, Col: 5},
+				{Row: 7, Col: 6},
+				{Row: 0, Col: 7},
+				{Row: 1, Col: 7},
+				{Row: 2, Col: 7},
+				{Row: 3, Col: 7},
+				{Row: 4, Col: 7},
+				{Row: 5, Col: 7},
+				{Row: 6, Col: 7},
+				{Row: 0, Col: 0},
+				{Row: 1, Col: 1},
+				{Row: 2, Col: 2},
+				{Row: 3, Col: 3},
+				{Row: 4, Col: 4},
+				{Row: 5, Col: 5},
+				{Row: 6, Col: 6},
 			},
 		},
 		{
 			name:           "white queen in the middle, with allies one Square in each direction",
 			startingFEN:    "8/7k/1N1B1N2/8/1R1Q1R2/8/1N1B1N2/7K w - - 0 1",
 			startingSquare: "d4",
-			expectedMoves: []coords{
-				{row: 3, col: 2},
-				{row: 3, col: 3},
-				{row: 3, col: 4},
-				{row: 4, col: 2},
-				{row: 4, col: 4},
-				{row: 5, col: 2},
-				{row: 5, col: 3},
-				{row: 5, col: 4},
+			expectedMoves: []Coords{
+				{Row: 3, Col: 2},
+				{Row: 3, Col: 3},
+				{Row: 3, Col: 4},
+				{Row: 4, Col: 2},
+				{Row: 4, Col: 4},
+				{Row: 5, Col: 2},
+				{Row: 5, Col: 3},
+				{Row: 5, Col: 4},
 			},
 		},
 		{
 			name:           "black queen in the middle, with allies one Square in each direction",
 			startingFEN:    "8/7K/1n1b1n2/8/1r1q1r2/8/1n1b1n2/7k b - - 0 1",
 			startingSquare: "d4",
-			expectedMoves: []coords{
-				{row: 3, col: 2},
-				{row: 3, col: 3},
-				{row: 3, col: 4},
-				{row: 4, col: 2},
-				{row: 4, col: 4},
-				{row: 5, col: 2},
-				{row: 5, col: 3},
-				{row: 5, col: 4},
+			expectedMoves: []Coords{
+				{Row: 3, Col: 2},
+				{Row: 3, Col: 3},
+				{Row: 3, Col: 4},
+				{Row: 4, Col: 2},
+				{Row: 4, Col: 4},
+				{Row: 5, Col: 2},
+				{Row: 5, Col: 3},
+				{Row: 5, Col: 4},
 			},
 		},
 	}
@@ -1810,11 +1810,11 @@ func TestGetAvailableMovesQueen(t *testing.T) {
 				t.Fatalf("error starting game: %s", err.Error())
 			}
 
-			startingCoords := game.Board.coords[tc.startingSquare]
-			q := game.getPieceAtCoords(startingCoords)
+			startingCoords := game.Board.Coords[tc.startingSquare]
+			q := game.GetPieceAtCoords(startingCoords)
 
 			assert.IsType(t, &queen{}, q, "expected a queen as Piece in starting Square")
-			gotMoves := q.getAvailableMoves(startingCoords, game)
+			gotMoves := q.GetAvailableMoves(startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedMoves, gotMoves, "expected different moves")
 		})
@@ -2113,19 +2113,19 @@ func TestQueenUpdateGame(t *testing.T) {
 			}
 
 			moveParts := strings.Split(tc.move, "-")
-			startingCoords := gameToUpdate.Board.coords[moveParts[0]]
-			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
-			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
-			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
+			startingCoords := gameToUpdate.Board.Coords[moveParts[0]]
+			startingSquare := gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col]
+			endingCoords := gameToUpdate.Board.Coords[moveParts[1]]
+			endingSquare := gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col]
 
 			assert.IsType(t, &queen{}, startingSquare.PieceAt, "expected a queen at starting Square, before moving")
-			assert.Equal(t, tc.PieceMoved.getPieceColor(), startingSquare.PieceAt.getPieceColor())
+			assert.Equal(t, tc.PieceMoved.GetPieceColor(), startingSquare.PieceAt.GetPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
-			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
-			startingSquare = gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
-			endingCoords = gameToUpdate.Board.coords[moveParts[1]]
-			endingSquare = gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
+			startingCoords = gameToUpdate.Board.Coords[moveParts[0]]
+			startingSquare = gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col]
+			endingCoords = gameToUpdate.Board.Coords[moveParts[1]]
+			endingSquare = gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col]
 
 			if tc.expectedErr.expected {
 				assert.Error(t, err, "expected a non nil error")
@@ -2133,14 +2133,14 @@ func TestQueenUpdateGame(t *testing.T) {
 				assert.Equal(t, gameToCompareAgainst, gameToUpdate, "expected both games to be the same")
 			} else {
 				assert.NoError(t, err, "expected a nil error")
-				// knight is at ending coords
-				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+				// knight is at ending Coords
+				assert.True(t, endingSquare.IsOccupied, "expected ending Square to be occupied")
 				assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the queen moved")
 				// starting Square is empty
-				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+				assert.False(t, startingSquare.IsOccupied, "expected starting Square to be empty")
 				assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 				// turn changed
-				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+				assert.NotEqual(t, tc.PieceMoved.GetPieceColor(), gameToUpdate.ColorTurn, "turn didn't change")
 
 				// queen moves always clear enpassant Square
 				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -2158,7 +2158,7 @@ func TestGetAvailableMovesKing(t *testing.T) {
 		name           string
 		startingFEN    string
 		startingSquare string
-		expectedMoves  []coords
+		expectedMoves  []Coords
 	}
 
 	testCases := []testCase{
@@ -2166,175 +2166,175 @@ func TestGetAvailableMovesKing(t *testing.T) {
 			name:           "white king in the middle, all available moves",
 			startingFEN:    "8/8/5k2/8/2K5/8/8/r6R w - - 0 1",
 			startingSquare: "c4",
-			expectedMoves:  []coords{{row: 3, col: 1}, {row: 3, col: 2}, {row: 3, col: 3}, {row: 4, col: 1}, {row: 4, col: 3}, {row: 5, col: 1}, {row: 5, col: 2}, {row: 5, col: 3}},
+			expectedMoves:  []Coords{{Row: 3, Col: 1}, {Row: 3, Col: 2}, {Row: 3, Col: 3}, {Row: 4, Col: 1}, {Row: 4, Col: 3}, {Row: 5, Col: 1}, {Row: 5, Col: 2}, {Row: 5, Col: 3}},
 		},
 		{
 			name:           "black king in the middle, all available moves",
 			startingFEN:    "8/8/5k2/8/2K5/8/8/r6R b - - 0 1",
 			startingSquare: "f6",
-			expectedMoves:  []coords{{row: 1, col: 4}, {row: 1, col: 5}, {row: 1, col: 6}, {row: 2, col: 4}, {row: 2, col: 6}, {row: 3, col: 4}, {row: 3, col: 5}, {row: 3, col: 6}},
+			expectedMoves:  []Coords{{Row: 1, Col: 4}, {Row: 1, Col: 5}, {Row: 1, Col: 6}, {Row: 2, Col: 4}, {Row: 2, Col: 6}, {Row: 3, Col: 4}, {Row: 3, Col: 5}, {Row: 3, Col: 6}},
 		},
 		{
 			name:           "white king starting moves",
 			startingFEN:    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
 			startingSquare: "e1",
-			expectedMoves:  []coords{},
+			expectedMoves:  []Coords{},
 		},
 		{
 			name:           "black king starting moves",
 			startingFEN:    "rnbqkbnr/pppppppp/8/8/8/2N5/PPPPPPPP/R1BQKBNR b KQkq - 0 1",
 			startingSquare: "e8",
-			expectedMoves:  []coords{},
+			expectedMoves:  []Coords{},
 		},
 		{
 			name:           "white king with queen side castle available",
 			startingFEN:    "r3kbnr/pbpqpppp/1pnp4/8/8/1PNP1N2/PBPQPPPP/R3KB1R w KQkq - 0 1",
 			startingSquare: "e1",
-			expectedMoves:  []coords{{row: 7, col: 3}, {row: 7, col: 2}},
+			expectedMoves:  []Coords{{Row: 7, Col: 3}, {Row: 7, Col: 2}},
 		},
 		{
 			name:           "black king with queen side castle available",
 			startingFEN:    "r3kbnr/pbpqpppp/1pnp4/8/8/1PNP1NP1/PBPQPP1P/R3KB1R b KQkq - 0 1",
 			startingSquare: "e8",
-			expectedMoves:  []coords{{row: 0, col: 3}, {row: 0, col: 2}},
+			expectedMoves:  []Coords{{Row: 0, Col: 3}, {Row: 0, Col: 2}},
 		},
 		{
 			name:           "black king with both sides castle available",
 			startingFEN:    "r3k2r/pbpqppbp/1pnp1np1/8/4P3/1PNP1NPP/PBPQ1PB1/R3K2R b KQkq - 0 1",
 			startingSquare: "e8",
-			expectedMoves:  []coords{{row: 0, col: 3}, {row: 0, col: 2}, {row: 0, col: 5}, {row: 0, col: 6}},
+			expectedMoves:  []Coords{{Row: 0, Col: 3}, {Row: 0, Col: 2}, {Row: 0, Col: 5}, {Row: 0, Col: 6}},
 		},
 		{
 			name:           "black king with both sides castle available",
 			startingFEN:    "r3k2r/pbpqppbp/1p1p1np1/4n3/4P3/1PNP1NPP/PBPQ1PB1/R3K2R w KQkq - 0 1",
 			startingSquare: "e1",
-			expectedMoves:  []coords{{row: 7, col: 3}, {row: 7, col: 2}, {row: 7, col: 5}, {row: 7, col: 6}, {row: 6, col: 4}},
+			expectedMoves:  []Coords{{Row: 7, Col: 3}, {Row: 7, Col: 2}, {Row: 7, Col: 5}, {Row: 7, Col: 6}, {Row: 6, Col: 4}},
 		},
 		{
 			name:           "white king with only king side available",
 			startingFEN:    "1r2k2r/pbpqppbp/1p1p1np1/4n3/4P3/1PNP1NPP/PBPQ1PB1/1R2K2R w Kk - 0 1",
 			startingSquare: "e1",
-			expectedMoves:  []coords{{row: 7, col: 3}, {row: 7, col: 5}, {row: 7, col: 6}, {row: 6, col: 4}},
+			expectedMoves:  []Coords{{Row: 7, Col: 3}, {Row: 7, Col: 5}, {Row: 7, Col: 6}, {Row: 6, Col: 4}},
 		},
 		{
 			name:           "black king with only king side available",
 			startingFEN:    "1r2k2r/pbpqppbp/1p1p1np1/3Nn3/4P3/1P1P1NPP/PBPQ1PB1/1R2K2R b Kk - 0 1",
 			startingSquare: "e8",
-			expectedMoves:  []coords{{row: 0, col: 3}, {row: 0, col: 5}, {row: 0, col: 6}},
+			expectedMoves:  []Coords{{Row: 0, Col: 3}, {Row: 0, Col: 5}, {Row: 0, Col: 6}},
 		},
 		{
 			name:           "black king with enemies up, down, right, left",
 			startingFEN:    "8/8/3pNp2/3BkB2/3pNp2/8/8/K7 b - - 0 1",
 			startingSquare: "e5",
-			expectedMoves:  []coords{{row: 2, col: 4}, {row: 4, col: 4}, {row: 3, col: 3}, {row: 3, col: 5}},
+			expectedMoves:  []Coords{{Row: 2, Col: 4}, {Row: 4, Col: 4}, {Row: 3, Col: 3}, {Row: 3, Col: 5}},
 		},
 		{
 			name:           "white king with enemies up, down, right, left",
 			startingFEN:    "8/8/3PnP2/3bKb2/3PnP2/8/8/k7 w - - 0 1",
 			startingSquare: "e5",
-			expectedMoves:  []coords{{row: 2, col: 4}, {row: 4, col: 4}, {row: 3, col: 3}, {row: 3, col: 5}},
+			expectedMoves:  []Coords{{Row: 2, Col: 4}, {Row: 4, Col: 4}, {Row: 3, Col: 3}, {Row: 3, Col: 5}},
 		},
 		{
 			name:           "black king with enemies in all diagonals",
 			startingFEN:    "8/8/3PpP2/3pkp2/3PpP2/8/8/K7 b - - 0 1",
 			startingSquare: "e5",
-			expectedMoves:  []coords{{row: 2, col: 3}, {row: 2, col: 5}, {row: 4, col: 3}, {row: 4, col: 5}},
+			expectedMoves:  []Coords{{Row: 2, Col: 3}, {Row: 2, Col: 5}, {Row: 4, Col: 3}, {Row: 4, Col: 5}},
 		},
 		{
 			name:           "white king at h1, only 2 pseudo legal moves",
 			startingFEN:    "k7/8/8/8/8/8/6Pp/7K w - - 0 1",
 			startingSquare: "h1",
-			expectedMoves:  []coords{{row: 7, col: 6}, {row: 6, col: 7}},
+			expectedMoves:  []Coords{{Row: 7, Col: 6}, {Row: 6, Col: 7}},
 		},
 		{
 			name:           "white king at a1, only 2 pseudo legal moves",
 			startingFEN:    "k7/8/8/8/8/8/pP6/K7 w - - 0 1",
 			startingSquare: "a1",
-			expectedMoves:  []coords{{row: 6, col: 0}, {row: 7, col: 1}},
+			expectedMoves:  []Coords{{Row: 6, Col: 0}, {Row: 7, Col: 1}},
 		},
 		{
 			name:           "black king at a8, only 2 pseudo legal moves",
 			startingFEN:    "k7/Pp6/8/8/8/8/8/K7 b - - 0 1",
 			startingSquare: "a8",
-			expectedMoves:  []coords{{row: 1, col: 0}, {row: 0, col: 1}},
+			expectedMoves:  []Coords{{Row: 1, Col: 0}, {Row: 0, Col: 1}},
 		},
 		{
 			name:           "black king at h8, only 2 pseudo legal moves",
 			startingFEN:    "7k/6pP/8/8/8/8/8/K7 b - - 0 1",
 			startingSquare: "h8",
-			expectedMoves:  []coords{{row: 1, col: 7}, {row: 0, col: 6}},
+			expectedMoves:  []Coords{{Row: 1, Col: 7}, {Row: 0, Col: 6}},
 		},
 		{
 			name:           "black king at g7, all moves available",
 			startingFEN:    "8/6k1/8/8/8/8/1K6/8 b - - 0 1",
 			startingSquare: "g7",
-			expectedMoves:  []coords{{row: 0, col: 5}, {row: 0, col: 6}, {row: 0, col: 7}, {row: 1, col: 5}, {row: 1, col: 7}, {row: 2, col: 5}, {row: 2, col: 6}, {row: 2, col: 7}},
+			expectedMoves:  []Coords{{Row: 0, Col: 5}, {Row: 0, Col: 6}, {Row: 0, Col: 7}, {Row: 1, Col: 5}, {Row: 1, Col: 7}, {Row: 2, Col: 5}, {Row: 2, Col: 6}, {Row: 2, Col: 7}},
 		},
 		{
 			name:           "white king at g7, all moves available",
 			startingFEN:    "8/6k1/8/8/8/8/1K6/8 w - - 0 1",
 			startingSquare: "b2",
-			expectedMoves:  []coords{{row: 5, col: 0}, {row: 5, col: 1}, {row: 5, col: 2}, {row: 6, col: 0}, {row: 6, col: 2}, {row: 7, col: 0}, {row: 7, col: 1}, {row: 7, col: 2}},
+			expectedMoves:  []Coords{{Row: 5, Col: 0}, {Row: 5, Col: 1}, {Row: 5, Col: 2}, {Row: 6, Col: 0}, {Row: 6, Col: 2}, {Row: 7, Col: 0}, {Row: 7, Col: 1}, {Row: 7, Col: 2}},
 		},
 		{
 			name:           "white king at a5",
 			startingFEN:    "8/8/8/K6k/8/8/8/8 w - - 0 1",
 			startingSquare: "a5",
-			expectedMoves:  []coords{{row: 2, col: 0}, {row: 2, col: 1}, {row: 3, col: 1}, {row: 4, col: 0}, {row: 4, col: 1}},
+			expectedMoves:  []Coords{{Row: 2, Col: 0}, {Row: 2, Col: 1}, {Row: 3, Col: 1}, {Row: 4, Col: 0}, {Row: 4, Col: 1}},
 		},
 		{
 			name:           "black king at h5",
 			startingFEN:    "8/8/8/K6k/8/8/8/8 b - - 0 1",
 			startingSquare: "h5",
-			expectedMoves:  []coords{{row: 2, col: 7}, {row: 2, col: 6}, {row: 3, col: 6}, {row: 4, col: 7}, {row: 4, col: 6}},
+			expectedMoves:  []Coords{{Row: 2, Col: 7}, {Row: 2, Col: 6}, {Row: 3, Col: 6}, {Row: 4, Col: 7}, {Row: 4, Col: 6}},
 		},
 		{
 			name:           "white king at e1, with queen at d1. king side castle available",
 			startingFEN:    "r3k2r/8/8/8/8/8/8/R2QK2R w KQkq - 0 1",
 			startingSquare: "e1",
-			expectedMoves:  []coords{{row: 6, col: 3}, {row: 6, col: 4}, {row: 6, col: 5}, {row: 7, col: 5}, {row: 7, col: 6}},
+			expectedMoves:  []Coords{{Row: 6, Col: 3}, {Row: 6, Col: 4}, {Row: 6, Col: 5}, {Row: 7, Col: 5}, {Row: 7, Col: 6}},
 		},
 		{
 			name:           "white king at e1, with queen at c1. king side castle available",
 			startingFEN:    "r3k2r/8/8/8/8/8/8/R1Q1K2R w KQkq - 0 1",
 			startingSquare: "e1",
-			expectedMoves:  []coords{{row: 6, col: 3}, {row: 6, col: 4}, {row: 6, col: 5}, {row: 7, col: 5}, {row: 7, col: 6}, {row: 7, col: 3}},
+			expectedMoves:  []Coords{{Row: 6, Col: 3}, {Row: 6, Col: 4}, {Row: 6, Col: 5}, {Row: 7, Col: 5}, {Row: 7, Col: 6}, {Row: 7, Col: 3}},
 		},
 		{
 			name:           "white king at e1, with queen at g1. queen side castle available",
 			startingFEN:    "r3k2r/8/8/8/8/8/8/R3K1QR w KQkq - 0 1",
 			startingSquare: "e1",
-			expectedMoves:  []coords{{row: 6, col: 3}, {row: 6, col: 4}, {row: 6, col: 5}, {row: 7, col: 2}, {row: 7, col: 3}, {row: 7, col: 5}},
+			expectedMoves:  []Coords{{Row: 6, Col: 3}, {Row: 6, Col: 4}, {Row: 6, Col: 5}, {Row: 7, Col: 2}, {Row: 7, Col: 3}, {Row: 7, Col: 5}},
 		},
 		{
 			name:           "black king at e8, with queen at d8. king side castle available",
 			startingFEN:    "r2qk2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
 			startingSquare: "e8",
-			expectedMoves:  []coords{{row: 1, col: 3}, {row: 1, col: 4}, {row: 1, col: 5}, {row: 0, col: 5}, {row: 0, col: 6}},
+			expectedMoves:  []Coords{{Row: 1, Col: 3}, {Row: 1, Col: 4}, {Row: 1, Col: 5}, {Row: 0, Col: 5}, {Row: 0, Col: 6}},
 		},
 		{
 			name:           "black king at e8, with queen at c8. king side castle available",
 			startingFEN:    "r1q1k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
 			startingSquare: "e8",
-			expectedMoves:  []coords{{row: 1, col: 3}, {row: 1, col: 4}, {row: 1, col: 5}, {row: 0, col: 5}, {row: 0, col: 6}, {row: 0, col: 3}},
+			expectedMoves:  []Coords{{Row: 1, Col: 3}, {Row: 1, Col: 4}, {Row: 1, Col: 5}, {Row: 0, Col: 5}, {Row: 0, Col: 6}, {Row: 0, Col: 3}},
 		},
 		{
 			name:           "black king at e8, with queen at g8. queen side castle available",
 			startingFEN:    "r3k1qr/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
 			startingSquare: "e8",
-			expectedMoves:  []coords{{row: 1, col: 3}, {row: 1, col: 4}, {row: 1, col: 5}, {row: 0, col: 2}, {row: 0, col: 3}, {row: 0, col: 5}},
+			expectedMoves:  []Coords{{Row: 1, Col: 3}, {Row: 1, Col: 4}, {Row: 1, Col: 5}, {Row: 0, Col: 2}, {Row: 0, Col: 3}, {Row: 0, Col: 5}},
 		},
 		{
 			name:           "white king, no castling",
 			startingFEN:    "r3k2r/8/8/8/8/8/8/R3K2R w kq - 0 1",
 			startingSquare: "e1",
-			expectedMoves:  []coords{{row: 7, col: 3}, {row: 7, col: 5}, {row: 6, col: 3}, {row: 6, col: 4}, {row: 6, col: 5}},
+			expectedMoves:  []Coords{{Row: 7, Col: 3}, {Row: 7, Col: 5}, {Row: 6, Col: 3}, {Row: 6, Col: 4}, {Row: 6, Col: 5}},
 		},
 		{
 			name:           "black king, no castling",
 			startingFEN:    "r3k2r/8/8/8/8/8/8/R3K2R b KQ - 0 1",
 			startingSquare: "e8",
-			expectedMoves:  []coords{{row: 0, col: 3}, {row: 0, col: 5}, {row: 1, col: 3}, {row: 1, col: 4}, {row: 1, col: 5}},
+			expectedMoves:  []Coords{{Row: 0, Col: 3}, {Row: 0, Col: 5}, {Row: 1, Col: 3}, {Row: 1, Col: 4}, {Row: 1, Col: 5}},
 		},
 	}
 
@@ -2345,11 +2345,11 @@ func TestGetAvailableMovesKing(t *testing.T) {
 				t.Fatalf("error starting game: %s", err.Error())
 			}
 
-			startingCoords := game.Board.coords[tc.startingSquare]
-			k := game.getPieceAtCoords(startingCoords)
+			startingCoords := game.Board.Coords[tc.startingSquare]
+			k := game.GetPieceAtCoords(startingCoords)
 
 			assert.IsType(t, &king{}, k, "expected a king as Piece in starting Square")
-			gotMoves := k.getAvailableMoves(startingCoords, game)
+			gotMoves := k.GetAvailableMoves(startingCoords, game)
 
 			assert.ElementsMatch(t, tc.expectedMoves, gotMoves, "expected different moves")
 		})
@@ -2666,19 +2666,19 @@ func TestKingUpdateGame(t *testing.T) {
 			}
 
 			moveParts := strings.Split(tc.move, "-")
-			startingCoords := gameToUpdate.Board.coords[moveParts[0]]
-			startingSquare := gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
-			endingCoords := gameToUpdate.Board.coords[moveParts[1]]
-			endingSquare := gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
+			startingCoords := gameToUpdate.Board.Coords[moveParts[0]]
+			startingSquare := gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col]
+			endingCoords := gameToUpdate.Board.Coords[moveParts[1]]
+			endingSquare := gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col]
 
 			assert.IsType(t, &king{}, startingSquare.PieceAt, "expected a king at starting Square, before moving")
-			assert.Equal(t, tc.PieceMoved.getPieceColor(), startingSquare.PieceAt.getPieceColor())
+			assert.Equal(t, tc.PieceMoved.GetPieceColor(), startingSquare.PieceAt.GetPieceColor())
 			err = gameToUpdate.Update(tc.move)
 
-			startingCoords = gameToUpdate.Board.coords[moveParts[0]]
-			startingSquare = gameToUpdate.Board.Squares[startingCoords.row][startingCoords.col]
-			endingCoords = gameToUpdate.Board.coords[moveParts[1]]
-			endingSquare = gameToUpdate.Board.Squares[endingCoords.row][endingCoords.col]
+			startingCoords = gameToUpdate.Board.Coords[moveParts[0]]
+			startingSquare = gameToUpdate.Board.Squares[startingCoords.Row][startingCoords.Col]
+			endingCoords = gameToUpdate.Board.Coords[moveParts[1]]
+			endingSquare = gameToUpdate.Board.Squares[endingCoords.Row][endingCoords.Col]
 
 			if tc.expectedErr.expected {
 				assert.Error(t, err, "expected a non nil error")
@@ -2686,14 +2686,14 @@ func TestKingUpdateGame(t *testing.T) {
 				assert.Equal(t, gameToCompareAgainst, gameToUpdate, "expected both games to be the same")
 			} else {
 				assert.NoError(t, err, "expected a nil error")
-				// knight is at ending coords
-				assert.True(t, endingSquare.isOccupied, "expected ending Square to be occupied")
+				// knight is at ending Coords
+				assert.True(t, endingSquare.IsOccupied, "expected ending Square to be occupied")
 				assert.Equal(t, tc.PieceMoved, endingSquare.PieceAt, "expected ending Square to contain the king moved")
 				// starting Square is empty
-				assert.False(t, startingSquare.isOccupied, "expected starting Square to be empty")
+				assert.False(t, startingSquare.IsOccupied, "expected starting Square to be empty")
 				assert.Equal(t, newEmpty(), startingSquare.PieceAt, "expected starting Square to be an empty Square")
 				// turn changed
-				assert.NotEqual(t, tc.PieceMoved.getPieceColor(), gameToUpdate.colorTurn, "turn didn't change")
+				assert.NotEqual(t, tc.PieceMoved.GetPieceColor(), gameToUpdate.ColorTurn, "turn didn't change")
 
 				// king moves always clear enpassant Square
 				assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
@@ -2800,22 +2800,22 @@ func TestCastlingMovesRook(t *testing.T) {
 
 			// Board is read after Update, Squares are copied by value
 			for SquareName, expectedPiece := range tc.expectedOccupied {
-				SquareCoords, ok := gameToUpdate.Board.coords[SquareName]
+				SquareCoords, ok := gameToUpdate.Board.Coords[SquareName]
 				require.True(t, ok, "Square %s doesn't exist", SquareName)
-				Square := gameToUpdate.Board.Squares[SquareCoords.row][SquareCoords.col]
-				assert.True(t, Square.isOccupied, "expected %s to be occupied", SquareName)
+				Square := gameToUpdate.Board.Squares[SquareCoords.Row][SquareCoords.Col]
+				assert.True(t, Square.IsOccupied, "expected %s to be occupied", SquareName)
 				assert.Equal(t, expectedPiece, Square.PieceAt, "expected a different Piece at %s", SquareName)
 			}
 
 			for _, SquareName := range tc.expectedEmpty {
-				SquareCoords, ok := gameToUpdate.Board.coords[SquareName]
+				SquareCoords, ok := gameToUpdate.Board.Coords[SquareName]
 				require.True(t, ok, "Square %s doesn't exist", SquareName)
-				Square := gameToUpdate.Board.Squares[SquareCoords.row][SquareCoords.col]
-				assert.False(t, Square.isOccupied, "expected %s to be empty", SquareName)
+				Square := gameToUpdate.Board.Squares[SquareCoords.Row][SquareCoords.Col]
+				assert.False(t, Square.IsOccupied, "expected %s to be empty", SquareName)
 				assert.Equal(t, newEmpty(), Square.PieceAt, "expected an empty Square at %s", SquareName)
 			}
 
-			assert.Equal(t, tc.expectedTurn, gameToUpdate.colorTurn, "turn didn't change")
+			assert.Equal(t, tc.expectedTurn, gameToUpdate.ColorTurn, "turn didn't change")
 			assert.Equal(t, "", gameToUpdate.enPassantSquare, "enpassant Square didn't clear")
 			assert.Equal(t, tc.expectedWhiteCastlingRights, gameToUpdate.whiteCastlingRights, "expected white castling rights to be different")
 			assert.Equal(t, tc.expectedBlackCastlingRights, gameToUpdate.blackCastlingRights, "expected black castling rights to be different")

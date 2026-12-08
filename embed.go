@@ -4,5 +4,5 @@ import (
 	"embed"
 )
 
-//go:embed static/css
+//go:embed static
 var StaticFS embed.FS

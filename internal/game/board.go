@@ -8,17 +8,17 @@ import (
 
 type Board struct {
 	Squares [][]Square
-	coords  map[string]coords
+	Coords  map[string]Coords
 }
 
 type Square struct {
 	PieceAt    Piece
-	isOccupied bool
+	IsOccupied bool
 }
 
-type coords struct {
-	row int
-	col int
+type Coords struct {
+	Row int
+	Col int
 }
 
 var (
@@ -37,8 +37,8 @@ var letterToCol = map[rune]int{
 	'h': 7,
 }
 
-func initializeCoordsMap() map[string]coords {
-	m := make(map[string]coords)
+func initializeCoordsMap() map[string]Coords {
+	m := make(map[string]Coords)
 	var builder strings.Builder
 	for ch := 'a'; ch <= 'h'; ch++ {
 		colCoord := letterToCol[ch]
@@ -47,7 +47,7 @@ func initializeCoordsMap() map[string]coords {
 			builder.WriteRune(ch)
 			builder.WriteString(row)
 			key := builder.String()
-			m[key] = coords{row: 8 - rowCoord, col: colCoord}
+			m[key] = Coords{Row: 8 - rowCoord, Col: colCoord}
 			builder.Reset()
 		}
 	}
@@ -55,5 +55,5 @@ func initializeCoordsMap() map[string]coords {
 }
 
 func (s Square) String() string {
-	return fmt.Sprintf("Square{PieceAt: %s, isOccupied: %t}", s.PieceAt.String(), s.isOccupied)
+	return fmt.Sprintf("Square{PieceAt: %s, IsOccupied: %t}", s.PieceAt.String(), s.IsOccupied)
 }

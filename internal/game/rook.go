@@ -27,83 +27,83 @@ func newRook(color color) *rook {
 	}
 }
 
-func (r *rook) getAvailableMoves(pos coords, game *Game) []coords {
+func (r *rook) GetAvailableMoves(pos Coords, game *Game) []Coords {
 	lenBoard := 8
 	upOffset := -1
 	downOffset := 1
 	leftOffset := -1
 	rightOffset := 1
 
-	moves := []coords{}
+	moves := []Coords{}
 
 	// up
 	for i := 1; i < lenBoard; i++ {
-		targetRow := pos.row + i*upOffset
+		targetRow := pos.Row + i*upOffset
 
 		if targetRow < 0 {
 			break
 		}
 
-		targetSquare := game.Board.Squares[targetRow][pos.col]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != r.getPieceColor() {
-				moves = append(moves, coords{row: targetRow, col: pos.col})
+		targetSquare := game.Board.Squares[targetRow][pos.Col]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != r.GetPieceColor() {
+				moves = append(moves, Coords{Row: targetRow, Col: pos.Col})
 			}
 			break
 		}
-		moves = append(moves, coords{row: targetRow, col: pos.col})
+		moves = append(moves, Coords{Row: targetRow, Col: pos.Col})
 	}
 
 	// down
 	for i := 1; i < lenBoard; i++ {
-		targetRow := pos.row + i*downOffset
+		targetRow := pos.Row + i*downOffset
 
 		if targetRow > 7 {
 			break
 		}
 
-		targetSquare := game.Board.Squares[targetRow][pos.col]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != r.getPieceColor() {
-				moves = append(moves, coords{row: targetRow, col: pos.col})
+		targetSquare := game.Board.Squares[targetRow][pos.Col]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != r.GetPieceColor() {
+				moves = append(moves, Coords{Row: targetRow, Col: pos.Col})
 			}
 			break
 		}
-		moves = append(moves, coords{row: targetRow, col: pos.col})
+		moves = append(moves, Coords{Row: targetRow, Col: pos.Col})
 	}
 
 	// left
 	for i := 1; i < lenBoard; i++ {
-		targetCol := pos.col + i*leftOffset
+		targetCol := pos.Col + i*leftOffset
 
 		if targetCol < 0 {
 			break
 		}
-		targetSquare := game.Board.Squares[pos.row][targetCol]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != r.getPieceColor() {
-				moves = append(moves, coords{row: pos.row, col: targetCol})
+		targetSquare := game.Board.Squares[pos.Row][targetCol]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != r.GetPieceColor() {
+				moves = append(moves, Coords{Row: pos.Row, Col: targetCol})
 			}
 			break
 		}
-		moves = append(moves, coords{row: pos.row, col: targetCol})
+		moves = append(moves, Coords{Row: pos.Row, Col: targetCol})
 	}
 
 	// right
 	for i := 1; i < lenBoard; i++ {
-		targetCol := pos.col + i*rightOffset
+		targetCol := pos.Col + i*rightOffset
 
 		if targetCol > 7 {
 			break
 		}
-		targetSquare := game.Board.Squares[pos.row][targetCol]
-		if targetSquare.isOccupied {
-			if targetSquare.PieceAt.getPieceColor() != r.getPieceColor() {
-				moves = append(moves, coords{row: pos.row, col: targetCol})
+		targetSquare := game.Board.Squares[pos.Row][targetCol]
+		if targetSquare.IsOccupied {
+			if targetSquare.PieceAt.GetPieceColor() != r.GetPieceColor() {
+				moves = append(moves, Coords{Row: pos.Row, Col: targetCol})
 			}
 			break
 		}
-		moves = append(moves, coords{row: pos.row, col: targetCol})
+		moves = append(moves, Coords{Row: pos.Row, Col: targetCol})
 	}
 
 	return moves
@@ -113,11 +113,11 @@ func (r *rook) getPieceVal() int {
 	return r.val
 }
 
-func (r *rook) getPieceColor() color {
+func (r *rook) GetPieceColor() color {
 	return r.color
 }
 
-func (r *rook) getPieceRune() rune {
+func (r *rook) GetPieceRune() rune {
 	return r.PieceRune
 }
 

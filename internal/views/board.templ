@@ -1,33 +1,79 @@
 package views
 
-import "github.com/luism2302/chess-server/internal/game"
+import (
+	"fmt"
+	"github.com/luism2302/chess-server/internal/game"
+	"slices"
+)
 
-templ BoardPage(game *game.Game) {
+templ BoardPage(game *game.Game, availableMoves []game.Coords, selected game.Coords) {
 	@Layout(game) {
-		@Board(game)
+		@Board(game, availableMoves, selected)
 	}
 }
 
-templ Board(game *game.Game) {
-	<div class="grid grid-cols-8 grid-rows-8 gap-0 w-full max-w-[min(90vw,640px)] aspect-square mx-auto">
-		for r, row := range game.Board.Squares {
-			for c, square := range row {
-				if (r + c) % 2 == 0 {
-					@WhiteSquare(square, square.PieceAt)
-				} else {
-					@BlackSquare(square, square.PieceAt)
+templ Board(g *game.Game, availableMoves []game.Coords, selected game.Coords) {
+	<div class="mx-auto flex w-full max-w-[min(90vw,640px)] flex-col items-center" id="board">
+		<div class="grid aspect-square w-full grid-cols-8 grid-rows-8 gap-0">
+			for r, row := range g.Board.Squares {
+				for c, square := range row {
+					{{ markedSquare := false }}
+					{{ coord := game.Coords{Row: r, Col: c} }}
+					if slices.Contains(availableMoves, coord) {
+						{{ markedSquare = true }}
+					}
+					if (r + c) % 2 == 0 {
+						@BoardSquare("bg-[#F0D9B5]", square, square.PieceAt, r, c, markedSquare, selected)
+					} else {
+						@BoardSquare("bg-[#B58863]", square, square.PieceAt, r, c, markedSquare, selected)
+					}
 				}
+			}
+		</div>
+		<div class="mt-4 flex w-full flex-wrap items-center justify-center gap-3 md:mt-6">
+			<div class="flex min-h-11 max-w-full items-center rounded-md border border-[#B58863] bg-[#F0D9B5] px-4 py-2 text-center text-base font-semibold text-[#2B1D14] md:text-lg" role="status" aria-live="polite">
+				Turno: { fmt.Sprintf("%d", g.ColorTurn) }
+			</div>
+			<div>
+				<form hx-post="/reset" hx-target="#board">
+					@ResetButton()
+				</form>
+			</div>
+		</div>
+	</div>
+}
+
+templ BoardSquare(color string, square game.Square, piece game.Piece, row, col int, marked bool, selected game.Coords) {
+	<div
+		class={ fmt.Sprintf("relative flex aspect-square w-full min-w-0 items-center justify-center overflow-hidden %s", color) }
+		if marked {
+			hx-post="/move"
+			hx-vals={ fmt.Sprintf(`{"fromRow": %d, "fromCol": %d, "toRow": %d, "toCol": %d}`, selected.Row, selected.Col, row, col) }
+		} else {
+			hx-post="/moves"
+			hx-vals={ fmt.Sprintf(`{"row": %d, "col": %d}`, row, col) }
+		}
+		hx-swap="outerHTML"
+		hx-target="#board"
+	>
+		<div class="select-none text-[min(8vw,60px)] leading-none">
+			if square.IsOccupied {
+				{ string(piece.GetPieceRune()) }
+			}
+		</div>
+		if marked {
+			if square.IsOccupied {
+				<div class="pointer-events-none absolute inset-[4%] rounded-full border-[min(0.9vw,7px)] border-[#2B1D14]/25" aria-hidden="true"></div>
+			} else {
+				<div class="pointer-events-none absolute inset-0 m-auto size-1/3 rounded-full bg-[#2B1D14]/25" aria-hidden="true"></div>
 			}
 		}
 	</div>
 }
 
-templ WhiteSquare(square game.Square, piece game.Piece) {
-	<div class="aspect-square w-full min-w-0 bg-[#F0D9B5]">
-		<div>piece.getPie </div>
-	</div>
-}
-
-templ BlackSquare(square game.Square, piece game.Piece) {
-	<div class="aspect-square w-full min-w-0 bg-[#B58863]"></div>
+templ ResetButton() {
+	<button
+		type="submit"
+		class="min-h-11 cursor-pointer rounded-md bg-[#7A4E33] px-5 py-2 text-base font-semibold text-[#F0D9B5] shadow-sm transition-colors duration-150 hover:bg-[#6A4129] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B1D14] disabled:cursor-not-allowed disabled:bg-[#B58863]/50 md:text-lg"
+	>Reset</button>
 }

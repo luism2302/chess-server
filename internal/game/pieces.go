@@ -18,9 +18,9 @@ const (
 )
 
 type Piece interface {
-	getAvailableMoves(pos coords, game *Game) []coords
-	getPieceColor() color
+	GetAvailableMoves(pos Coords, game *Game) []Coords
+	GetPieceColor() color
 	getPieceVal() int
-	getPieceRune() rune
+	GetPieceRune() rune
 	String() string
 }

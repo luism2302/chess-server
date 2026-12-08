@@ -18,19 +18,19 @@ func newEmpty() *empty {
 	}
 }
 
-func (e *empty) getAvailableMoves(pos coords, game *Game) []coords {
-	return []coords{}
+func (e *empty) GetAvailableMoves(pos Coords, game *Game) []Coords {
+	return []Coords{}
 }
 
 func (e *empty) getPieceVal() int {
 	return e.val
 }
 
-func (e *empty) getPieceColor() color {
+func (e *empty) GetPieceColor() color {
 	return e.color
 }
 
-func (e *empty) getPieceRune() rune {
+func (e *empty) GetPieceRune() rune {
 	return e.PieceRune
 }
 
