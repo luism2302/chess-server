@@ -44,41 +44,42 @@ func parseAvailableMovesForm(request *http.Request) (views.AvailableMovesFormVal
 func parseMoveForm(request *http.Request) (views.MoveFormValues, *customError) {
 	err := request.ParseForm()
 	if err != nil {
-		return views.MoveFormValues{}, &ErrInvalidAvMovesForm
+		return views.MoveFormValues{}, &ErrInvalidMoveForm
 	}
 
 	fromRow := request.PostForm.Get("fromRow")
 	fromCol := request.PostForm.Get("fromCol")
 	toRow := request.PostForm.Get("toRow")
 	toCol := request.PostForm.Get("toCol")
+	pieceToPromoteTo := request.PostForm.Get("piece")
 
 	fromRowNum, err := strconv.Atoi(fromRow)
 	if err != nil {
-		return views.MoveFormValues{}, &ErrInvalidAvMovesForm
+		return views.MoveFormValues{}, &ErrInvalidMoveForm
 	}
 
 	fromColNum, err := strconv.Atoi(fromCol)
 	if err != nil {
-		return views.MoveFormValues{}, &ErrInvalidAvMovesForm
+		return views.MoveFormValues{}, &ErrInvalidMoveForm
 	}
 
 	toRowNum, err := strconv.Atoi(toRow)
 	if err != nil {
-		return views.MoveFormValues{}, &ErrInvalidAvMovesForm
+		return views.MoveFormValues{}, &ErrInvalidMoveForm
 	}
 
 	toColNum, err := strconv.Atoi(toCol)
 	if err != nil {
-		return views.MoveFormValues{}, &ErrInvalidAvMovesForm
+		return views.MoveFormValues{}, &ErrInvalidMoveForm
 	}
 
 	v := validator.New()
-	form := views.MoveFormValues{FromRow: fromRowNum, FromCol: fromColNum, ToRow: toRowNum, ToCol: toColNum}
+	form := views.MoveFormValues{FromRow: fromRowNum, FromCol: fromColNum, ToRow: toRowNum, ToCol: toColNum, Piece: pieceToPromoteTo}
 
 	v.ValidateMoveForm(form)
 
 	if !v.IsValid() {
-		return views.MoveFormValues{}, &ErrInvalidAvMovesForm
+		return views.MoveFormValues{}, &ErrInvalidMoveForm
 	}
 
 	return form, nil
@@ -96,6 +97,6 @@ func renderTemplate(responseWriter http.ResponseWriter, request *http.Request, t
 	return nil
 }
 
-func encodeMove(fromSquare, toSquare string) string {
-	return fmt.Sprintf("%s-%s", fromSquare, toSquare)
+func encodeMove(fromSquare, toSquare, pieceToPromoteTo string) string {
+	return fmt.Sprintf("%s-%s%s", fromSquare, toSquare, pieceToPromoteTo)
 }

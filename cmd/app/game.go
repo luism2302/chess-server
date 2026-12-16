@@ -21,6 +21,7 @@ func (app *application) handleGetAvailableMoves(responseWriter http.ResponseWrit
 	if err != nil {
 		return err
 	}
+
 	pieceClicked := app.game.GetPieceAtCoords(game.Coords{Row: form.Row, Col: form.Col})
 
 	if pieceClicked.GetPieceColor() != app.game.ColorTurn {
@@ -28,7 +29,8 @@ func (app *application) handleGetAvailableMoves(responseWriter http.ResponseWrit
 		return err
 	}
 
-	moves := pieceClicked.GetAvailableMoves(game.Coords{Row: form.Row, Col: form.Col}, app.game)
+	moves := app.game.LegalMoves(game.Coords{Row: form.Row, Col: form.Col}, pieceClicked)
+
 	err = renderTemplate(responseWriter, request, views.Board(app.game, moves, game.Coords{Row: form.Row, Col: form.Col}), http.StatusOK)
 
 	return err
@@ -52,8 +54,9 @@ func (app *application) handleMovePiece(responseWriter http.ResponseWriter, requ
 
 	startingSquare := app.game.CoordsToNotation(fromCoords)
 	endingSquare := app.game.CoordsToNotation(toCoords)
+	pieceToPromoteTo := form.Piece
 
-	move := encodeMove(startingSquare, endingSquare)
+	move := encodeMove(startingSquare, endingSquare, pieceToPromoteTo)
 
 	if err := app.game.Update(move); err != nil {
 		err := renderTemplate(responseWriter, request, views.Board(app.game, []game.Coords{}, game.Coords{}), http.StatusOK)

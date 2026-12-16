@@ -1,6 +1,8 @@
 package validator
 
 import (
+	"slices"
+
 	"github.com/luism2302/chess-server/internal/views"
 )
 
@@ -28,6 +30,10 @@ func (v *Validator) Check(key, msg string, condition bool) {
 	}
 }
 
+func IsInSet(values []string, value string) bool {
+	return slices.Contains(values, value)
+}
+
 func (v *Validator) ValidateAvailableMovesForm(form views.AvailableMovesFormValues) {
 	row := form.Row
 	col := form.Col
@@ -42,6 +48,7 @@ func (v *Validator) ValidateMoveForm(form views.MoveFormValues) {
 	fromCol := form.FromCol
 	toRow := form.ToRow
 	toCol := form.ToCol
+	piece := form.Piece
 
 	v.Check("fromRow", "must be 0 or greater", fromRow >= 0)
 	v.Check("fromRow", "must be 7 or less", fromRow <= 7)
@@ -52,4 +59,6 @@ func (v *Validator) ValidateMoveForm(form views.MoveFormValues) {
 	v.Check("toRow", "must be 7 or less", toRow <= 7)
 	v.Check("toCol", "must be 0 or greater", toCol >= 0)
 	v.Check("toCol", "must be 7 or less", toRow <= 7)
+
+	v.Check("piece", "must be a valid piece or an empty one", IsInSet([]string{"", "q", "r", "k", "b"}, piece))
 }

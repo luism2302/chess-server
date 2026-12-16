@@ -6,7 +6,7 @@ import (
 )
 
 var (
-	ErrInvalidAvMovesForm = customError{status: http.StatusUnprocessableEntity, msg: "couldn't parse available moves form", path: "/available_moves"}
+	ErrInvalidAvMovesForm = customError{status: http.StatusUnprocessableEntity, msg: "couldn't parse available moves form", path: "/moves"}
 	ErrInvalidMoveForm    = customError{status: http.StatusUnprocessableEntity, msg: "couldn't parse move form", path: "/move"}
 	ErrNewGame            = customError{status: http.StatusInternalServerError, msg: "couldn't create new game", path: "N/A"}
 )

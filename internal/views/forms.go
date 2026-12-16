@@ -10,4 +10,5 @@ type MoveFormValues struct {
 	FromCol int
 	ToRow   int
 	ToCol   int
+	Piece   string
 }

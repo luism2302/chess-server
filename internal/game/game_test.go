@@ -34,7 +34,7 @@ func TestValidateMove(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			gotStartingCoords, gotEndingCoords, err := game.validateMove(tc.moveInput)
+			gotStartingCoords, gotEndingCoords, _, err := game.validateMove(tc.moveInput)
 
 			if tc.expectedError {
 				assert.Error(t, err, "expected an error, but got nil")

@@ -17,15 +17,17 @@ templ Board(g *game.Game, availableMoves []game.Coords, selected game.Coords) {
 		<div class="grid aspect-square w-full grid-cols-8 grid-rows-8 gap-0">
 			for r, row := range g.Board.Squares {
 				for c, square := range row {
+					{{ var promotion bool }}
 					{{ markedSquare := false }}
 					{{ coord := game.Coords{Row: r, Col: c} }}
 					if slices.Contains(availableMoves, coord) {
 						{{ markedSquare = true }}
+						{{ promotion = g.IsPromotion(selected, coord) }}
 					}
 					if (r + c) % 2 == 0 {
-						@BoardSquare("bg-[#F0D9B5]", square, square.PieceAt, r, c, markedSquare, selected)
+						@BoardSquare("bg-[#F0D9B5]", square, square.PieceAt, r, c, markedSquare, selected, promotion)
 					} else {
-						@BoardSquare("bg-[#B58863]", square, square.PieceAt, r, c, markedSquare, selected)
+						@BoardSquare("bg-[#B58863]", square, square.PieceAt, r, c, markedSquare, selected, promotion)
 					}
 				}
 			}
@@ -43,13 +45,15 @@ templ Board(g *game.Game, availableMoves []game.Coords, selected game.Coords) {
 	</div>
 }
 
-templ BoardSquare(color string, square game.Square, piece game.Piece, row, col int, marked bool, selected game.Coords) {
+templ BoardSquare(color string, square game.Square, piece game.Piece, row, col int, marked bool, selected game.Coords, promotion bool) {
 	<div
 		class={ fmt.Sprintf("relative flex aspect-square w-full min-w-0 items-center justify-center overflow-hidden %s", color) }
-		if marked {
+		if marked && !promotion {
 			hx-post="/move"
 			hx-vals={ fmt.Sprintf(`{"fromRow": %d, "fromCol": %d, "toRow": %d, "toCol": %d}`, selected.Row, selected.Col, row, col) }
-		} else {
+		}
+		else
+		if !marked {
 			hx-post="/moves"
 			hx-vals={ fmt.Sprintf(`{"row": %d, "col": %d}`, row, col) }
 		}
@@ -61,7 +65,9 @@ templ BoardSquare(color string, square game.Square, piece game.Piece, row, col i
 				{ string(piece.GetPieceRune()) }
 			}
 		</div>
-		if marked {
+		if marked && promotion {
+			@PromotionMenu(selected, row, col)
+		} else if marked {
 			if square.IsOccupied {
 				<div class="pointer-events-none absolute inset-[4%] rounded-full border-[min(0.9vw,7px)] border-[#2B1D14]/25" aria-hidden="true"></div>
 			} else {
@@ -76,4 +82,17 @@ templ ResetButton() {
 		type="submit"
 		class="min-h-11 cursor-pointer rounded-md bg-[#7A4E33] px-5 py-2 text-base font-semibold text-[#F0D9B5] shadow-sm transition-colors duration-150 hover:bg-[#6A4129] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B1D14] disabled:cursor-not-allowed disabled:bg-[#B58863]/50 md:text-lg"
 	>Reset</button>
+}
+
+templ PromotionMenu(from game.Coords, toRow, toCol int) {
+	<form hx-post="/move">
+		<input type="hidden" name="fromRow" value={ fmt.Sprint(from.Row) }/>
+		<input type="hidden" name="fromCol" value={ fmt.Sprint(from.Col) }/>
+		<input type="hidden" name="toRow" value={ fmt.Sprint(toRow) }/>
+		<input type="hidden" name="toCol" value={ fmt.Sprint(toCol) }/>
+		<button type="submit" name="piece" value="q">♕</button>
+		<button type="submit" name="piece" value="r">♖</button>
+		<button type="submit" name="piece" value="b">♗</button>
+		<button type="submit" name="piece" value="k">♘</button>
+	</form>
 }
