@@ -19,12 +19,23 @@ type castlingRights struct {
 	canKingSide  bool
 	canQueenSide bool
 }
+
+type Status int
+
+const (
+	InProgress Status = iota
+	Check
+	CheckMate
+	StaleMate
+)
+
 type Game struct {
 	Board               Board
 	blackCastlingRights castlingRights
 	whiteCastlingRights castlingRights
 	enPassantSquare     string
 	ColorTurn           color
+	Status              Status
 }
 
 func New(fen string) (*Game, error) {
@@ -41,6 +52,7 @@ func New(fen string) (*Game, error) {
 	if err := game.parseFENPosition(fen); err != nil {
 		return nil, err
 	}
+	game.Status = InProgress
 	return game, nil
 }
 
@@ -90,7 +102,6 @@ func (g *Game) Update(move string) error {
 				}
 				enPassantSquareCoords := Coords{Row: endingCoords.Row + verticalOffset, Col: endingCoords.Col}
 				g.CoordsToSquareName(enPassantSquareCoords)
-				return nil
 			}
 		case *rook:
 			if v.GetPieceColor() == white {
@@ -137,7 +148,30 @@ func (g *Game) Update(move string) error {
 		return ErrInvalidMove
 	}
 
+	if !g.hasLegalMoves(g.ColorTurn) {
+		if g.isInCheck(g.ColorTurn) {
+			g.Status = CheckMate
+		} else {
+			g.Status = StaleMate
+		}
+	}
 	return nil
+}
+
+func (g *Game) hasLegalMoves(clr color) bool {
+	for r, row := range g.Board.Squares {
+		for c, square := range row {
+			if !square.IsOccupied || square.PieceAt.GetPieceColor() != clr {
+				continue
+			}
+			moves := g.LegalMoves(Coords{Row: r, Col: c}, square.PieceAt)
+			if len(moves) > 0 {
+				return true
+			}
+		}
+	}
+
+	return false
 }
 
 func (g *Game) validateMove(move string) (Coords, Coords, Piece, error) {

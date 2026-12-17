@@ -14,30 +14,34 @@ templ BoardPage(game *game.Game, availableMoves []game.Coords, selected game.Coo
 
 templ Board(g *game.Game, availableMoves []game.Coords, selected game.Coords) {
 	<div class="mx-auto flex w-full max-w-[min(90vw,640px)] flex-col items-center" id="board">
-		<div class="grid aspect-square w-full grid-cols-8 grid-rows-8 gap-0">
-			for r, row := range g.Board.Squares {
-				for c, square := range row {
-					{{ var promotion bool }}
-					{{ markedSquare := false }}
-					{{ coord := game.Coords{Row: r, Col: c} }}
-					if slices.Contains(availableMoves, coord) {
-						{{ markedSquare = true }}
-						{{ promotion = g.IsPromotion(selected, coord) }}
-					}
-					if (r + c) % 2 == 0 {
-						@BoardSquare("bg-[#F0D9B5]", square, square.PieceAt, r, c, markedSquare, selected, promotion)
-					} else {
-						@BoardSquare("bg-[#B58863]", square, square.PieceAt, r, c, markedSquare, selected, promotion)
+		<div class="relative w-full">
+			<div class="grid aspect-square w-full grid-cols-8 grid-rows-8 gap-0">
+				for r, row := range g.Board.Squares {
+					for c, square := range row {
+						{{ var promotion bool }}
+						{{ markedSquare := false }}
+						{{ coord := game.Coords{Row: r, Col: c} }}
+						if slices.Contains(availableMoves, coord) {
+							{{ markedSquare = true }}
+							{{ promotion = g.IsPromotion(selected, coord) }}
+						}
+						if (r + c) % 2 == 0 {
+							@BoardSquare("bg-[#F0D9B5]", square, square.PieceAt, r, c, markedSquare, selected, promotion)
+						} else {
+							@BoardSquare("bg-[#B58863]", square, square.PieceAt, r, c, markedSquare, selected, promotion)
+						}
 					}
 				}
+			</div>
+			if g.Status == game.CheckMate {
+				@CheckMateCard()
+			} else if g.Status == game.StaleMate {
+				@StaleMateCard()
 			}
 		</div>
 		<div class="mt-4 flex w-full flex-wrap items-center justify-center gap-3 md:mt-6">
-			<div class="flex min-h-11 max-w-full items-center rounded-md border border-[#B58863] bg-[#F0D9B5] px-4 py-2 text-center text-base font-semibold text-[#2B1D14] md:text-lg" role="status" aria-live="polite">
-				Turno: { fmt.Sprintf("%d", g.ColorTurn) }
-			</div>
 			<div>
-				<form hx-post="/reset" hx-target="#board">
+				<form hx-post="/reset" hx-target="#board" hx-swap="outerHTML">
 					@ResetButton()
 				</form>
 			</div>
@@ -94,5 +98,32 @@ templ PromotionMenu(from game.Coords, toRow, toCol int) {
 		<button type="submit" name="piece" value="r">♖</button>
 		<button type="submit" name="piece" value="b">♗</button>
 		<button type="submit" name="piece" value="k">♘</button>
+	</form>
+}
+
+templ CheckMateCard() {
+	@gameOverCard("game-over-title", "Check Mate!", "The game is over.", "border-t-[#D9534F]")
+}
+
+templ StaleMateCard() {
+	@gameOverCard("game-over-title", "Stale Mate!", "The game ends in a draw.", "border-t-[#B58863]")
+}
+
+templ gameOverCard(titleID, title, message, accent string) {
+	<form hx-post="/reset" hx-target="#board" hx-swap="outerHTML">
+		<div class="absolute inset-0 z-10 flex items-center justify-center bg-[#2B1D14]/40 p-3 sm:p-6">
+			<div
+				class={ "w-full max-w-xs rounded-lg border-x border-b border-t-4 border-x-[#B58863] border-b-[#B58863] bg-[#F0D9B5] px-5 py-6 text-center text-[#2B1D14] shadow-xl sm:max-w-sm sm:px-8 sm:py-8", accent }
+				role="alertdialog"
+				aria-labelledby={ titleID }
+				aria-describedby={ titleID + "-desc" }
+			>
+				<h2 id={ titleID } class="text-2xl font-bold tracking-wide sm:text-3xl">{ title }</h2>
+				<p id={ titleID + "-desc" } class="mt-2 text-base text-[#6A4129] sm:text-lg">{ message }</p>
+				<button
+					class="mt-6 min-h-11 w-full cursor-pointer rounded-md bg-[#7A4E33] px-5 py-2 text-base font-semibold text-[#F0D9B5] shadow-sm transition-colors duration-150 hover:bg-[#6A4129] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B1D14] sm:w-auto md:text-lg"
+				>Play Again</button>
+			</div>
+		</div>
 	</form>
 }
